@@ -85,7 +85,7 @@ jobs:
           set -o pipefail
           {
             echo 'Repository issue count:'
-            gh api --paginate --slurp 'repos/cnanaj-wq/bi-migration-framework/issues?state=all&per_page=100' --jq '[.[][] | select(has("pull_request") | not)] | length'
+            gh api --paginate --slurp 'repos/cnanaj-wq/bi-migration-framework/issues?state=all&per_page=100' | jq '[.[][] | select(has("pull_request") | not)] | length'
             echo 'Project items total:'
             gh project item-list 2 --owner cnanaj-wq --limit 1000 --format json --jq '.totalCount'
           } | tee reports/remote-counts.log
