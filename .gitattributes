@@ -1,0 +1,34 @@
+# Normalisation des fichiers texte
+* text=auto
+
+# Python
+*.py text eol=lf
+
+# Configuration
+*.toml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.env.example text eol=lf
+
+# Documentation
+*.md text eol=lf
+*.mmd text eol=lf
+
+# Scripts
+*.sh text eol=lf
+*.ps1 text eol=crlf
+
+# Architecture
+*.drawio text eol=lf
+*.svg text eol=lf
+
+# Fichiers binaires
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.zip binary
+
+# Docker
+Dockerfile text eol=lf
