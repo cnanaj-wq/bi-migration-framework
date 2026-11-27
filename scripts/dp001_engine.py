@@ -12,6 +12,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
+import preflight
 import yaml
 from backlog_contract import Backlog
 from jsonschema import Draft202012Validator, FormatChecker
@@ -268,9 +269,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
     report = ROOT / 'reports/dp001_quality.json'
     try:
+        # Preflight: every prerequisite is checked and reported before any collection.
+        preflight.ensure(preflight.local_findings('dp001', backlog=BACKLOG, contract=CONTRACT))
         schema = yaml.safe_load(CONTRACT.read_text(encoding='utf-8'))
         Draft202012Validator.check_schema(schema)
         backlog, revision = load_backlog()
+        preflight.ensure(preflight.remote_state(backlog, PROJECT, gh)[0])
         issues, items = collect_remote(backlog)
         snapshot, warnings = build_snapshot(backlog, issues, items, schema, revision)
         if args.publish:
@@ -289,7 +293,8 @@ def main(argv=None):
         print(f'Quality Gate PASS | warnings={len(warnings)} | published={args.publish}')
     except Exception as exc:
         # Avoid leaking arbitrary API payloads or source data.
-        reason = str(exc) if isinstance(exc, QualityError) else type(exc).__name__
+        known = (QualityError, preflight.PreflightError)
+        reason = str(exc) if isinstance(exc, known) else type(exc).__name__
         atomic_json(report, dict(status='FAIL', reason=reason, published=False))
         LOG.error('Quality Gate FAIL: %s', reason)
         return 1

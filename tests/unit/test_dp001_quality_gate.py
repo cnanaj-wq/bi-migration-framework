@@ -352,6 +352,7 @@ def engine(monkeypatch, tmp_path, schema):
     monkeypatch.setattr(dp, 'ROOT', tmp_path)
     monkeypatch.setattr(dp, 'load_backlog', lambda: (backlog(), REVISION))
     monkeypatch.setattr(dp, 'collect_remote', lambda data: ([issue()], [item()]))
+    monkeypatch.setattr(dp.preflight, 'remote_state', lambda *args: ([], {}, {}))
     return tmp_path / 'reports'
 
 
@@ -398,7 +399,10 @@ def test_main_hides_details_of_unexpected_errors(engine, monkeypatch, caplog):
 def test_main_fails_cleanly_when_contract_is_missing(engine, monkeypatch, tmp_path):
     monkeypatch.setattr(dp, 'CONTRACT', tmp_path / 'missing.yaml')
     assert dp.main([]) == 1
-    assert read(engine / 'dp001_quality.json')['reason'] == 'FileNotFoundError'
+    report = read(engine / 'dp001_quality.json')
+    assert report['status'] == 'FAIL' and report['published'] is False
+    # One clear preflight report instead of a bare exception name.
+    assert '[PF-01] missing.yaml: file not found' in report['reason']
 
 
 def test_module_entry_point(monkeypatch):
@@ -406,3 +410,12 @@ def test_module_entry_point(monkeypatch):
     with pytest.raises(SystemExit) as exc:
         runpy.run_path(dp.__file__, run_name='__main__')
     assert exc.value.code == 0
+
+
+def test_main_stops_on_remote_preflight_findings(engine, monkeypatch):
+    finding = dp.preflight.Finding('PF-10', 'GitHub authentication', 'gh call failed')
+    monkeypatch.setattr(dp.preflight, 'remote_state', lambda *args: ([finding], {}, {}))
+    monkeypatch.setattr(dp, 'collect_remote', lambda data: pytest.fail('must not collect'))
+    assert dp.main(['--publish']) == 1
+    assert '[PF-10] GitHub authentication' in read(engine / 'dp001_quality.json')['reason']
+    assert not (engine / 'project_progress.json').exists()

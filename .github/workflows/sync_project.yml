@@ -10,6 +10,7 @@ on:
     paths:
       - 'config/project_backlog.yaml'
       - 'scripts/**'
+      - 'data_products/**'
       - 'tests/**'
       - '.github/workflows/sync_project.yml'
 
@@ -65,6 +66,12 @@ jobs:
           python -m pip install 'pydantic>=2,<3' PyYAML jsonschema pytest pytest-cov ruff==0.17.6
           mkdir -p reports
 
+      # Fail fast with one clear report when a prerequisite is missing.
+      - name: Preflight - local prerequisites
+        run: |
+          set -o pipefail
+          python scripts/preflight.py --profile all --report reports/preflight-local.json | tee reports/preflight-local.log
+
       # Blocking static analysis: full rule set and formatting.
       - name: Ruff - blocking lint and format checks
         run: |
@@ -89,6 +96,7 @@ jobs:
           gh auth status
           gh api user --jq '.login'
           gh project view 2 --owner cnanaj-wq --format json --jq '.title'
+          python scripts/preflight.py --profile all --remote --project 2 --report reports/preflight-remote.json | tee reports/preflight-remote.log
           python scripts/sync_github_issues.py --project 2 | tee reports/dry-run.log
 
       # Remote writes are allowed only after explicit manual authorization.

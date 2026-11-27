@@ -108,6 +108,8 @@ class FakeGitHub:
 
     def __call__(self, *args):
         head = args[:2]
+        if head == ('api', 'user'):
+            return json.dumps({'login': OWNER})
         if head == ('project', 'field-list'):
             return json.dumps({'fields': self.fields})
         if head == ('project', 'view'):
@@ -477,6 +479,39 @@ def test_cli_turns_expected_failures_into_exit_code(monkeypatch, capsys, error):
     monkeypatch.setattr(sync, 'main', fail)
     assert sync.cli([]) == 1
     assert 'FAILED:' in capsys.readouterr().err
+
+
+def test_cli_prints_preflight_report_without_retry_advice(monkeypatch, capsys):
+    def fail(argv):
+        raise sync.preflight.PreflightError(
+            [sync.preflight.Finding('PF-01', 'config/project_backlog.yaml', 'file not found')]
+        )
+
+    monkeypatch.setattr(sync, 'main', fail)
+    assert sync.cli([]) == 1
+    err = capsys.readouterr().err
+    assert '[PF-01] config/project_backlog.yaml: file not found' in err
+    assert 'inspect remote state' not in err
+
+
+def test_missing_backlog_is_reported_before_any_call(monkeypatch, tmp_path):
+    monkeypatch.setattr(sync, 'BACKLOG', tmp_path / 'absent.yaml')
+    monkeypatch.setattr(sync, 'gh', lambda *a: pytest.fail('gh must not be called'))
+    with pytest.raises(sync.preflight.PreflightError, match='PF-01'):
+        sync.main(['--project', '2'])
+
+
+def test_authentication_failure_stops_before_any_write(run):
+    class Unauthenticated(FakeGitHub):
+        def __call__(self, *args):
+            if args[:2] == ('api', 'user'):
+                raise subprocess.CalledProcessError(1, ['gh'])
+            return super().__call__(*args)
+
+    github = Unauthenticated()
+    with pytest.raises(sync.preflight.PreflightError, match='PF-10'):
+        run(backlog(task('LAB00-001')), github, '--apply')
+    assert github.writes == []
 
 
 def test_cli_does_not_hide_unexpected_errors(monkeypatch):

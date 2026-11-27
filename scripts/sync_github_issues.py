@@ -7,6 +7,7 @@ import sys
 import time
 from pathlib import Path
 
+import preflight
 import yaml
 from backlog_contract import Backlog
 
@@ -150,6 +151,8 @@ def main(argv=None):
         parser.error('read attempts must be positive; backoff must be between 0 and 30 seconds')
     if args.limit is not None and args.limit < 1:
         parser.error('--limit must be positive')
+    # Local prerequisites first: nothing is sent to GitHub while the backlog is unusable.
+    preflight.ensure(preflight.local_findings('sync', backlog=BACKLOG))
     data = Backlog.model_validate(
         yaml.safe_load(BACKLOG.read_text(encoding='utf-8-sig'))
     ).model_dump()
@@ -157,39 +160,17 @@ def main(argv=None):
     owner = data['project']['owner']
     repo = owner + '/' + data['project']['repository']
     tasks = data['issues'][: args.limit]
-    fields = {
-        f['name']: f
-        for f in json.loads(
-            gh(
-                'project',
-                'field-list',
-                str(args.project),
-                '--owner',
-                owner,
-                '--format',
-                'json',
-                '--limit',
-                '100',
-            )
-        )['fields']
-    }
-    project = json.loads(
-        gh('project', 'view', str(args.project), '--owner', owner, '--format', 'json')
+    # Remote prerequisites: authentication, project identity, fields and options.
+    findings, project, fields = preflight.remote_state(
+        data, args.project, lambda *call: json.loads(gh(*call))
     )
-    if project['title'] != data['project']['name']:
-        raise ValueError('Project title does not match backlog')
+    preflight.ensure(findings)
     pid = project['id']
-    for key in ('Priority', 'Phase', 'Requirement ID', 'Validation Evidence', 'Status'):
-        if key not in fields:
-            raise ValueError(f'Missing field: {key}')
+    status_options = {x['name'] for x in fields['Status']['options']}
 
-    def normalize(field, value):
-        opts = {x['name']: x['id'] for x in fields[field]['options']}
-        if field == 'Status' and value == 'Backlog' and value not in opts:
-            value = 'Todo'
-        if value not in opts:
-            raise ValueError(f'Unknown option {field}: {value}')
-        return value
+    def normalize_status(value):
+        # The preflight guarantees every other needed option exists.
+        return 'Todo' if value == 'Backlog' and value not in status_options else value
 
     def edit(item, field, value):
         if field in ('Priority', 'Phase', 'Status'):
@@ -223,8 +204,7 @@ def main(argv=None):
         if not issue and any((i.get('title') or '').startswith(f'[{t["id"]}]') for i in existing):
             raise ValueError(f'Issue with matching title but missing marker: {t["id"]}')
         desired = desired_fields(t, issue['state'] if issue else None)
-        for key in ('Priority', 'Phase', 'Status'):
-            desired[key] = normalize(key, desired[key])
+        desired['Status'] = normalize_status(desired['Status'])
         item = items.get(issue['node_id']) if issue else None
         repairs, differences = field_plan(desired, item['values'] if item else {})
         plan.append((t, marker, issue, item, desired, repairs, differences))
@@ -312,6 +292,9 @@ def cli(argv=None):
     """Run main and turn every expected failure into exit code 1, never a traceback."""
     try:
         main(argv)
+    except preflight.PreflightError as exc:
+        print(exc, file=sys.stderr)
+        return 1
     except (ValueError, KeyError, OSError, yaml.YAMLError, subprocess.SubprocessError) as exc:
         print(f'FAILED: {exc}; inspect remote state before retry', file=sys.stderr)
         return 1
