@@ -1,4 +1,5 @@
 """Mocked read-after-write tests: no remote writes."""
+
 import sys
 from pathlib import Path
 from unittest.mock import Mock

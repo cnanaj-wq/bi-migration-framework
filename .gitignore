@@ -16,6 +16,7 @@ htmlcov/
 
 # Logs
 logs/
+reports/
 *.log
 
 # VS Code

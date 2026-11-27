@@ -1,4 +1,5 @@
 """Local reconciliation policy tests; no GitHub writes."""
+
 import sys
 from pathlib import Path
 
@@ -7,8 +8,13 @@ from sync_github_issues import desired_fields, field_plan  # noqa: E402
 
 
 def task():
-    return dict(priority='P0', phase='LAB 00', requirement_ids=['FR-013-01'],
-                validation_evidence=['commit'], initial_status='Done')
+    return dict(
+        priority='P0',
+        phase='LAB 00',
+        requirement_ids=['FR-013-01'],
+        validation_evidence=['commit'],
+        initial_status='Done',
+    )
 
 
 def test_missing_fields():
@@ -37,11 +43,17 @@ def test_existing_open_not_closed_from_seed():
 
 
 def test_preserve_existing_status():
-    assert field_plan({'Status': 'Done'}, {'Status': 'In Progress'}) == ({}, {'Status': ('In Progress', 'Done')})
+    assert field_plan({'Status': 'Done'}, {'Status': 'In Progress'}) == (
+        {},
+        {'Status': ('In Progress', 'Done')},
+    )
 
 
 def test_new_issue_default_status():
-    assert field_plan({'Status': 'In Progress'}, {'Status': 'Todo'}, new_issue=True) == ({'Status': 'In Progress'}, {})
+    assert field_plan({'Status': 'In Progress'}, {'Status': 'Todo'}, new_issue=True) == (
+        {'Status': 'In Progress'},
+        {},
+    )
 
 
 def test_repeated_repair_noop():

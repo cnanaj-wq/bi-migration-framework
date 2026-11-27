@@ -129,6 +129,3 @@ flowchart TD
 
     linkStyle default stroke:#94A3B8,stroke-width:1.5px
 ```
-
-
-[Consulter le document de référence](../architecture/diagrams/d0_solution_overview.md)

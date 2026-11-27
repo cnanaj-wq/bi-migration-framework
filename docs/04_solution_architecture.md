@@ -284,8 +284,6 @@ des contraintes réseau, d'authentification et de sécurité.
 
 ### 7.1. Diagramme Container
 
-### 7.1. Diagramme Container
-
 ![C2 — Container Architecture](../architecture/diagrams/c2_container_architecture.drawio.svg)
 
 [Consulter le document de référence](../architecture/diagrams/c2_container_architecture.md)
