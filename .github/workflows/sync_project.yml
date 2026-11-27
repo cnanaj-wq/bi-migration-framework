@@ -64,6 +64,9 @@ jobs:
           GH_TOKEN: ${{ secrets.PROJECT_AUTOMATION_TOKEN }}
         run: |
           set -o pipefail
+          gh --version
+          gh auth status
+          gh api user --jq '.login'
           gh project view 2 --owner cnanaj-wq --format json --jq '.title'
           python scripts/sync_github_issues.py --project 2 | tee reports/dry-run.log
 
