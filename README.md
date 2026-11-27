@@ -1,3 +1,50 @@
+
+## Project Management as Code
+
+Le pilotage du projet repose sur une approche automatisée
+intégrant GitHub Issues, GitHub Projects et GitHub Actions.
+
+Les objectifs sont les suivants :
+
+- Versionnement du backlog au format YAML.
+- Création et synchronisation automatique des tâches.
+- Pilotage dynamique du Kanban et de la roadmap.
+- Mise à jour automatique des indicateurs d'avancement.
+- Traçabilité des exigences et des livrables.
+
+### Architecture de l'automatisation
+
+```mermaid
+---
+config:
+  layout: elk
+---
+flowchart TD
+    R("GitHub Repository")
+    A("Backlog as Code - YAML") --> B("GitHub Actions")
+    B --> C("GitHub Issues")
+
+    R --> P("GitHub Project")
+    C --> P
+    C --> D("README - Progression<br/>automatique")
+
+    P --> K("Kanban")
+    P --> T("Table")
+    P --> M("Roadmap")
+
+    classDef automation fill:#163B65,color:#FFFFFF,stroke:#6489BB
+    classDef output fill:#DCEFE5,color:#185C37,stroke:#29845A
+
+    class A,B,C,R,P automation
+    class D,K,T,M output
+
+    linkStyle default stroke:#94A3B8,stroke-width:1.5px
+```
+
+[Documentation détaillée de l'automatisation](architecture/diagrams/d8_project_automation.md)
+
+**Statut :** architecture cible — implémentation en cours.
+
 ## État d'avancement — BI Migration & Data Governance Framework
 
 Le projet est organisé en plusieurs phases couvrant

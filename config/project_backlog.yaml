@@ -1,0 +1,1009 @@
+project:
+  name: BI Migration & Data Governance Framework
+  owner: cnanaj-wq
+  repository: bi-migration-framework
+  version: 0.1.0
+  description: Framework de migration BI, gouvernance et supervision Qlik Cloud, intégrant des contrôles
+    déterministes, Mistral Workflows, documentation générative, observabilité et maîtrise des coûts IA.
+  business_value: Fiabiliser les données décisionnelles, réduire les tâches manuelles et rendre les décisions
+    techniques auditables.
+  schema_version: '1.0'
+issues:
+- id: LAB00-001
+  title: Initialisation du projet Python
+  phase: LAB 00
+  priority: P0
+  initial_status: Done
+  requirement_ids:
+  - FR-013-01
+  description: Standardiser Python, Git et les dépendances de développement avec pyproject.toml et un
+    environnement isolé.
+  acceptance_criteria:
+  - Le commit initial et pyproject.toml sont présents et Python est utilisable.
+  validation_evidence:
+  - Commit 29a7335 ; pyproject.toml
+  business_value: Rendre les installations reproductibles.
+  tags:
+  - foundation
+  dependencies: []
+- id: LAB00-002
+  title: Configuration du dossier Architecture Solution
+  phase: LAB 00
+  priority: P0
+  initial_status: In Progress
+  requirement_ids:
+  - NFR-MNT-009
+  description: Décrire les couches, interfaces, zones de confiance et responsabilités via les vues C1
+    à C3 et les ADR.
+  acceptance_criteria:
+  - Les trois vues sont intégrées et les décisions structurantes documentées.
+  validation_evidence: []
+  business_value: Aligner les parties prenantes et réduire les risques d'intégration.
+  tags:
+  - foundation
+  dependencies:
+  - LAB00-001
+- id: LAB00-003
+  title: Valider BR, FR, NFR et glossaire
+  phase: LAB 00
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - NFR-MNT-009
+  description: Relire les exigences métier, fonctionnelles et non fonctionnelles ainsi que les définitions
+    du glossaire.
+  acceptance_criteria:
+  - Les incohérences sont recensées et les versions approuvées sont identifiées.
+  validation_evidence: []
+  business_value: Éviter les ambiguïtés de périmètre.
+  tags:
+  - foundation
+  dependencies: []
+- id: LAB00-004
+  title: Finaliser ADR et diagrammes
+  phase: LAB 00
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - NFR-MNT-009
+  description: Documenter les alternatives, conséquences et statuts des décisions et compléter les diagrammes
+    techniques.
+  acceptance_criteria:
+  - Chaque décision structurante dispose d'un ADR et les diagrammes référencés existent.
+  validation_evidence: []
+  business_value: Rendre les arbitrages vérifiables.
+  tags:
+  - foundation
+  dependencies: []
+- id: LAB00-005
+  title: Mettre en place GitHub Projects et synchronisation
+  phase: LAB 00
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-013-01
+  description: Synchroniser le backlog YAML avec les issues et le projet GitHub sans dupliquer les tickets
+    ni écraser les statuts.
+  acceptance_criteria:
+  - Deux exécutions sur le même lot ne créent aucun doublon et préservent les statuts.
+  validation_evidence: []
+  business_value: Réduire les saisies manuelles et fiabiliser le pilotage.
+  tags:
+  - foundation
+  dependencies: []
+- id: LAB00-006
+  title: Valider RTM et périmètre MVP
+  phase: LAB 00
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-009-01
+  description: Relier les exigences aux tests et sélectionner un périmètre MVP démontrable.
+  acceptance_criteria:
+  - La RTM identifie les exigences MVP et leurs critères de validation.
+  validation_evidence: []
+  business_value: Prioriser les livrables utiles et vérifiables.
+  tags:
+  - foundation
+  dependencies: []
+- id: LAB01-001
+  title: Valider SDK et runtime Mistral
+  phase: LAB 01
+  priority: P0
+  initial_status: Backlog
+  requirement_ids:
+  - FR-006-01
+  description: Vérifier le SDK, les dépendances et les conditions d'exécution de Mistral Workflows.
+  acceptance_criteria:
+  - Un workflow minimal s'exécute et ses contraintes sont documentées.
+  validation_evidence: []
+  business_value: Lever les incertitudes de faisabilité.
+  tags:
+  - integration
+  dependencies: []
+- id: LAB01-002
+  title: Authentifier Qlik Cloud en lecture seule
+  phase: LAB 01
+  priority: P0
+  initial_status: Backlog
+  requirement_ids:
+  - FR-014-02
+  description: Configurer une identité technique limitée aux lectures autorisées du tenant Qlik.
+  acceptance_criteria:
+  - Une lecture autorisée réussit et les permissions sont documentées sans secret.
+  validation_evidence: []
+  business_value: Protéger le patrimoine décisionnel.
+  tags:
+  - integration
+  dependencies: []
+- id: LAB01-003
+  title: Implémenter REST API et pagination
+  phase: LAB 01
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - NFR-SCA-003
+  description: Implémenter un adaptateur REST avec pagination, délais et gestion des erreurs.
+  acceptance_criteria:
+  - Un test multipage vérifie l'absence de doublons et d'omissions.
+  validation_evidence: []
+  business_value: Garantir une collecte complète et stable.
+  tags:
+  - integration
+  dependencies:
+  - LAB01-002
+- id: LAB01-004
+  title: Tester Engine API
+  phase: LAB 01
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-001-05
+  description: Vérifier les sessions JSON-RPC et les opérations Engine API nécessaires à la lecture des
+    métadonnées.
+  acceptance_criteria:
+  - Une lecture autorisée retourne des métadonnées vérifiables.
+  validation_evidence: []
+  business_value: Accéder aux structures applicatives pour les contrôles.
+  tags:
+  - integration
+  dependencies: []
+- id: LAB01-005
+  title: Implémenter LLM Gateway
+  phase: LAB 01
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-006-01
+  description: Centraliser les appels aux modèles, les politiques de sécurité et la collecte d'usage.
+  acceptance_criteria:
+  - Un appel de test traverse le gateway et produit une trace sans secret.
+  validation_evidence: []
+  business_value: Maîtriser les dépendances et la consommation IA.
+  tags:
+  - integration
+  dependencies: []
+- id: LAB02-001
+  title: Inventorier applications et espaces
+  phase: LAB 02
+  priority: P0
+  initial_status: Backlog
+  requirement_ids:
+  - FR-001-01
+  - FR-002-01
+  description: Collecter les identifiants, espaces et propriétés des applications visibles dans le tenant.
+  acceptance_criteria:
+  - L'inventaire est comparé aux applications accessibles et horodaté.
+  validation_evidence: []
+  business_value: Disposer d'une cartographie exploitable du patrimoine.
+  tags:
+  - monitoring
+  dependencies: []
+- id: LAB02-002
+  title: Collecter reloads et échecs
+  phase: LAB 02
+  priority: P0
+  initial_status: Backlog
+  requirement_ids:
+  - FR-001-02
+  - FR-001-03
+  description: Collecter les exécutions de rechargement et leurs statuts, durées et erreurs accessibles.
+  acceptance_criteria:
+  - Un rechargement réussi et un échec sont distingués dans le résultat.
+  validation_evidence: []
+  business_value: Détecter rapidement les indisponibilités de données.
+  tags:
+  - monitoring
+  dependencies: []
+- id: LAB02-003
+  title: Mesurer usage et performance
+  phase: LAB 02
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-001-04
+  - FR-001-05
+  description: Mesurer les signaux d'usage et de performance accessibles via les API et signaler les métriques
+    indisponibles.
+  acceptance_criteria:
+  - Les métriques disponibles sont sourcées et les absences explicites.
+  validation_evidence: []
+  business_value: Identifier les applications à optimiser.
+  tags:
+  - monitoring
+  dependencies: []
+- id: LAB02-004
+  title: Contrôler SLA et dérives
+  phase: LAB 02
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-007-04
+  - FR-001-06
+  description: Comparer les délais de disponibilité et durées aux seuils SLA versionnés.
+  acceptance_criteria:
+  - Un scénario hors seuil déclenche une anomalie horodatée.
+  validation_evidence: []
+  business_value: Détecter les écarts avant impact métier.
+  tags:
+  - monitoring
+  dependencies: []
+- id: LAB03-001
+  title: Déployer premier workflow Mistral
+  phase: LAB 03
+  priority: P0
+  initial_status: Backlog
+  requirement_ids:
+  - FR-008-01
+  - FR-008-02
+  description: Déployer un workflow minimal de collecte et suivre son exécution dans Mistral Studio.
+  acceptance_criteria:
+  - Une exécution réelle possède un identifiant et un résultat consultable.
+  validation_evidence: []
+  business_value: Valider l'orchestration de bout en bout.
+  tags:
+  - orchestration
+  dependencies:
+  - LAB01-001
+  - LAB01-003
+- id: LAB03-002
+  title: Planifier et tester webhooks
+  phase: LAB 03
+  priority: P0
+  initial_status: Backlog
+  requirement_ids:
+  - FR-008-03
+  - FR-008-04
+  description: Expérimenter les déclencheurs planifiés et webhooks autorisés avec contrôle d'accès.
+  acceptance_criteria:
+  - Une exécution de chaque mode accessible est tracée ou la limitation documentée.
+  validation_evidence: []
+  business_value: Automatiser les collectes récurrentes et événementielles.
+  tags:
+  - orchestration
+  dependencies: []
+- id: LAB03-003
+  title: Gérer dépendances, retries et timeouts
+  phase: LAB 03
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-008-05
+  - FR-008-06
+  description: Configurer les dépendances, tentatives limitées et timeouts des étapes.
+  acceptance_criteria:
+  - Un test d'erreur transitoire et un timeout produisent les statuts attendus.
+  validation_evidence: []
+  business_value: Réduire les échecs transitoires et blocages.
+  tags:
+  - orchestration
+  dependencies: []
+- id: LAB03-004
+  title: Tester idempotence et reprise
+  phase: LAB 03
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-008-07
+  - FR-015-06
+  description: Rejouer les traitements avec identifiants stables et sauvegarder les étapes critiques.
+  acceptance_criteria:
+  - Un rejeu contrôlé conserve l'intégrité des résultats.
+  validation_evidence: []
+  business_value: Éviter les doublons lors des reprises.
+  tags:
+  - orchestration
+  dependencies: []
+- id: LAB04-001
+  title: Contrôler ownership et nommage
+  phase: LAB 04
+  priority: P0
+  initial_status: Backlog
+  requirement_ids:
+  - FR-002-02
+  - FR-002-03
+  description: Vérifier les propriétaires et conventions de nommage des applications.
+  acceptance_criteria:
+  - Une application non conforme est signalée avec la règle appliquée.
+  validation_evidence: []
+  business_value: Clarifier les responsabilités et standardiser le patrimoine.
+  tags:
+  - data-governance
+  dependencies: []
+- id: LAB04-002
+  title: Construire catalogue et lineage
+  phase: LAB 04
+  priority: P0
+  initial_status: Backlog
+  requirement_ids:
+  - FR-002-05
+  - FR-002-06
+  description: Construire un catalogue de métadonnées et les liens de dépendance démontrables.
+  acceptance_criteria:
+  - Un objet catalogué possède une source et ses liens vérifiables.
+  validation_evidence: []
+  business_value: Faciliter la découverte et l'analyse d'impact.
+  tags:
+  - data-governance
+  dependencies: []
+- id: LAB04-003
+  title: Auditer habilitations et applications orphelines
+  phase: LAB 04
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-002-04
+  - FR-002-07
+  description: Examiner les rôles, espaces et propriétaires accessibles avec les permissions du lab.
+  acceptance_criteria:
+  - Les écarts sont documentés sans divulguer de données personnelles inutiles.
+  validation_evidence: []
+  business_value: Identifier les risques d'accès et d'absence de responsable.
+  tags:
+  - data-governance
+  dependencies: []
+- id: LAB04-004
+  title: Contrôler nulls, doublons, volumes et fraîcheur
+  phase: LAB 04
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-003-01
+  - FR-003-02
+  - FR-003-03
+  - FR-003-04
+  description: Exécuter des règles versionnées sur les valeurs nulles, doublons, volumes et dates métier.
+  acceptance_criteria:
+  - Des fixtures conformes et non conformes produisent les résultats attendus.
+  validation_evidence: []
+  business_value: Améliorer la confiance dans les données.
+  tags:
+  - data-governance
+  dependencies: []
+- id: LAB04-005
+  title: Tester intégrité et réconciliation
+  phase: LAB 04
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-003-05
+  - FR-003-06
+  description: Comparer les clés référentielles et les agrégats source et cible dans des tolérances définies.
+  acceptance_criteria:
+  - Les anomalies injectées sont détectées par les contrôles indépendants.
+  validation_evidence: []
+  business_value: Empêcher les écarts financiers non détectés.
+  tags:
+  - data-governance
+  dependencies: []
+- id: LAB04-006
+  title: Implémenter Quality Gate et exceptions
+  phase: LAB 04
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-004-01
+  - FR-004-02
+  - FR-004-06
+  description: Centraliser les décisions PASS, FAIL et REVIEW et gérer les exceptions approuvées.
+  acceptance_criteria:
+  - Un contrôle critique échoué ou absent bloque la publication.
+  validation_evidence: []
+  business_value: Bloquer les publications non conformes.
+  tags:
+  - data-governance
+  dependencies: []
+- id: LAB05-001
+  title: Instrumenter logs, métriques et correlation ID
+  phase: LAB 05
+  priority: P0
+  initial_status: Backlog
+  requirement_ids:
+  - FR-007-01
+  - FR-007-02
+  - FR-007-03
+  description: Produire des logs structurés, métriques et identifiants de corrélation sans secrets.
+  acceptance_criteria:
+  - Les événements d'un workflow sont corrélables et horodatés.
+  validation_evidence: []
+  business_value: Faciliter l'investigation des exécutions.
+  tags:
+  - observability
+  dependencies: []
+- id: LAB05-002
+  title: Historiser résultats et incidents
+  phase: LAB 05
+  priority: P0
+  initial_status: Backlog
+  requirement_ids:
+  - FR-007-06
+  description: Persister les résultats, erreurs et incidents avec leur provenance et leurs versions.
+  acceptance_criteria:
+  - Une exécution échouée et une réussie sont consultables après reprise.
+  validation_evidence: []
+  business_value: Conserver les preuves d'exploitation.
+  tags:
+  - observability
+  dependencies: []
+- id: LAB05-003
+  title: Tester alerting et supervision Grafana
+  phase: LAB 05
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-007-05
+  - FR-007-08
+  description: Configurer les alertes et visualiser les signaux disponibles dans Grafana.
+  acceptance_criteria:
+  - Un incident simulé est visible et la notification est tracée.
+  validation_evidence: []
+  business_value: Accélérer la détection des incidents.
+  tags:
+  - observability
+  dependencies: []
+- id: LAB05-004
+  title: Mesurer MTTR et MTBF
+  phase: LAB 05
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-015-07
+  description: Définir les fenêtres de mesure et calculer MTTR et MTBF à partir des événements disponibles.
+  acceptance_criteria:
+  - Les calculs sont reproductibles sur un historique de référence.
+  validation_evidence: []
+  business_value: Piloter la fiabilité opérationnelle.
+  tags:
+  - observability
+  dependencies: []
+- id: LAB06-001
+  title: Mesurer tokens et coûts par appel
+  phase: LAB 06
+  priority: P0
+  initial_status: Backlog
+  requirement_ids:
+  - FR-010-01
+  - FR-010-02
+  - FR-010-03
+  description: Capturer les tokens d'entrée et sortie, le modèle et les tarifs versionnés par appel.
+  acceptance_criteria:
+  - Un appel réel produit une mesure ou un statut indisponible explicite.
+  validation_evidence: []
+  business_value: Mesurer les coûts IA sans confondre absence et zéro.
+  tags:
+  - ai-finops
+  dependencies: []
+- id: LAB06-002
+  title: Consolider coûts par workflow et résultat valide
+  phase: LAB 06
+  priority: P0
+  initial_status: Backlog
+  requirement_ids:
+  - FR-010-04
+  - FR-010-10
+  description: Agréger les coûts par exécution et rapporter le coût aux résultats validés.
+  acceptance_criteria:
+  - Les agrégats concordent avec les événements élémentaires.
+  validation_evidence: []
+  business_value: Comparer les workflows sur leur valeur produite.
+  tags:
+  - ai-finops
+  dependencies:
+  - LAB06-001
+- id: LAB06-003
+  title: Appliquer budgets et limites
+  phase: LAB 06
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-010-05
+  - FR-010-06
+  description: Appliquer des plafonds prévisionnels, limites de génération et nombre maximal de tentatives.
+  acceptance_criteria:
+  - Un budget insuffisant bloque un nouvel appel et journalise la décision.
+  validation_evidence: []
+  business_value: Réduire les risques de dépassement.
+  tags:
+  - ai-finops
+  dependencies: []
+- id: LAB06-004
+  title: Tester cache et model routing
+  phase: LAB 06
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-010-07
+  - FR-010-08
+  description: Tester la réutilisation de résultats et la sélection de modèles selon des règles autorisées.
+  acceptance_criteria:
+  - Le cache et le routage sont testés avec invalidation et règles de sécurité.
+  validation_evidence: []
+  business_value: Réduire les appels inutiles sans dégrader la conformité.
+  tags:
+  - ai-finops
+  dependencies: []
+- id: LAB06-005
+  title: Comparer baseline et optimisations
+  phase: LAB 06
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-010-09
+  description: Comparer les optimisations de prompts, contexte et cache à une baseline reproductible.
+  acceptance_criteria:
+  - Le rapport compare coût, latence et exactitude sur les mêmes cas.
+  validation_evidence: []
+  business_value: Mesurer les économies sans sacrifier la qualité.
+  tags:
+  - ai-finops
+  dependencies: []
+- id: LAB07-001
+  title: Créer datasets de référence
+  phase: LAB 07
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-009-01
+  description: Constituer des jeux de référence versionnés avec résultats attendus et provenance.
+  acceptance_criteria:
+  - Les fixtures et résultats attendus sont accessibles aux tests.
+  validation_evidence: []
+  business_value: Permettre des évaluations reproductibles.
+  tags:
+  - test-harness
+  dependencies: []
+- id: LAB07-002
+  title: Automatiser tests de non-régression
+  phase: LAB 07
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-009-02
+  description: Automatiser les tests des conversions, contrôles et régressions critiques.
+  acceptance_criteria:
+  - Une régression injectée échoue dans le pipeline de test.
+  validation_evidence: []
+  business_value: Éviter la réintroduction d'erreurs.
+  tags:
+  - test-harness
+  dependencies: []
+- id: LAB07-003
+  title: Comparer Mistral et Gemini
+  phase: LAB 07
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-009-03
+  description: Comparer Mistral et Gemini sur des entrées autorisées et des critères identiques.
+  acceptance_criteria:
+  - Les paramètres, versions et restrictions de chaque essai sont documentés.
+  validation_evidence: []
+  business_value: Objectiver le choix des modèles.
+  tags:
+  - test-harness
+  dependencies: []
+- id: LAB07-004
+  title: Mesurer exactitude, latence et coûts
+  phase: LAB 07
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-009-04
+  - FR-009-05
+  description: Calculer exactitude, latence et coût des résultats sur un corpus commun.
+  acceptance_criteria:
+  - Le calcul des métriques est reproductible et traite les échecs.
+  validation_evidence: []
+  business_value: Arbitrer qualité, rapidité et dépenses.
+  tags:
+  - test-harness
+  dependencies: []
+- id: LAB07-005
+  title: Publier rapport de benchmark
+  phase: LAB 07
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-009-06
+  description: Rédiger un rapport avec protocole, résultats, limites et preuves du benchmark.
+  acceptance_criteria:
+  - Le rapport distingue résultats mesurés et hypothèses.
+  validation_evidence: []
+  business_value: Faciliter une décision technique argumentée.
+  tags:
+  - test-harness
+  dependencies: []
+- id: LAB08-001
+  title: Extraire inventaire Spotfire
+  phase: LAB 08
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-005-01
+  - FR-005-02
+  description: Extraire pages, expressions et dépendances des artefacts Spotfire disponibles.
+  acceptance_criteria:
+  - L'inventaire précise les éléments extraits et non supportés.
+  validation_evidence: []
+  business_value: Estimer la complexité de migration.
+  tags:
+  - bi-migration
+  dependencies: []
+- id: LAB08-002
+  title: Convertir expressions et générer objets Qlik
+  phase: LAB 08
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-005-03
+  - FR-005-04
+  description: Convertir les expressions selon des règles et l'IA si utile, puis générer des objets en
+    environnement de test.
+  acceptance_criteria:
+  - Les objets générés sont inventoriés et les conversions non supportées signalées.
+  validation_evidence: []
+  business_value: Accélérer la migration en conservant la logique métier.
+  tags:
+  - bi-migration
+  dependencies:
+  - LAB08-001
+- id: LAB08-003
+  title: Réconcilier résultats source et cible
+  phase: LAB 08
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-005-05
+  description: Comparer les résultats Spotfire et Qlik sur les mêmes données et contextes de filtre.
+  acceptance_criteria:
+  - Les écarts hors tolérance bloquent la validation.
+  validation_evidence: []
+  business_value: Préserver la confiance dans les indicateurs migrés.
+  tags:
+  - bi-migration
+  dependencies:
+  - LAB08-002
+- id: LAB08-004
+  title: Mesurer couverture et exceptions
+  phase: LAB 08
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-005-06
+  - FR-005-07
+  description: Calculer la couverture de conversion et lister les exceptions nécessitant une intervention
+    humaine.
+  acceptance_criteria:
+  - Le dénominateur, les succès et les exceptions sont explicites.
+  validation_evidence: []
+  business_value: Rendre l'effort résiduel visible.
+  tags:
+  - bi-migration
+  dependencies: []
+- id: LAB09-001
+  title: Créer agent de diagnostic
+  phase: LAB 09
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-006-05
+  description: Créer un agent en lecture seule analysant des signaux d'incident autorisés.
+  acceptance_criteria:
+  - Les recommandations citent des preuves et distinguent hypothèses et faits.
+  validation_evidence: []
+  business_value: Accélérer le diagnostic sans action destructive.
+  tags:
+  - ai-agents
+  dependencies: []
+- id: LAB09-002
+  title: Tester interrogation en langage naturel
+  phase: LAB 09
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-006-03
+  - FR-006-06
+  description: Interroger les données en langage naturel avec habilitations et réponses sourcées.
+  acceptance_criteria:
+  - Les tests vérifient exactitude et refus d'accès non autorisés.
+  validation_evidence: []
+  business_value: Faciliter l'accès métier aux informations fiables.
+  tags:
+  - ai-agents
+  dependencies: []
+- id: LAB09-003
+  title: Implémenter prompt-to-dashboard contrôlé
+  phase: LAB 09
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-012-01
+  - FR-012-02
+  - FR-012-03
+  - FR-012-04
+  - FR-012-05
+  - FR-012-06
+  description: Transformer une demande en spécification d'objets Qlik validée avant création en test.
+  acceptance_criteria:
+  - Les mesures et dimensions sont validées avant création et publication.
+  validation_evidence: []
+  business_value: Accélérer la conception de dashboards contrôlés.
+  tags:
+  - ai-agents
+  dependencies: []
+- id: LAB10-001
+  title: Générer fiches techniques et dictionnaire
+  phase: LAB 10
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-011-01
+  - FR-011-02
+  description: Générer des fiches applicatives et dictionnaires depuis des métadonnées autorisées.
+  acceptance_criteria:
+  - Les champs générés sont vérifiables dans les sources.
+  validation_evidence: []
+  business_value: Réduire la dette documentaire.
+  tags:
+  - generative-documentation
+  dependencies: []
+- id: LAB10-002
+  title: Documenter KPI et règles métier
+  phase: LAB 10
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-011-03
+  description: Documenter les définitions, expressions, grains et limites des KPI avec validation métier.
+  acceptance_criteria:
+  - Une fiche KPI est rapprochée de son expression et de sa définition validée.
+  validation_evidence: []
+  business_value: Harmoniser les interprétations des indicateurs.
+  tags:
+  - generative-documentation
+  dependencies: []
+- id: LAB10-003
+  title: Générer rapports incidents et migration
+  phase: LAB 10
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-011-04
+  - FR-011-05
+  description: Produire des rapports d'incidents et de migration à partir des preuves d'exécution.
+  acceptance_criteria:
+  - Les rapports distinguent faits, hypothèses et actions proposées.
+  validation_evidence: []
+  business_value: Accélérer la communication technique.
+  tags:
+  - generative-documentation
+  dependencies: []
+- id: LAB10-004
+  title: Détecter changements et générer incrémentalement
+  phase: LAB 10
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-011-06
+  - FR-011-07
+  description: Détecter les changements par empreinte et régénérer les sections documentaires impactées.
+  acceptance_criteria:
+  - Une modification ciblée ne régénère que le périmètre impacté.
+  validation_evidence: []
+  business_value: Réduire l'obsolescence et les tokens consommés.
+  tags:
+  - generative-documentation
+  dependencies: []
+- id: LAB10-005
+  title: Valider et publier documentation
+  phase: LAB 10
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-011-08
+  - FR-011-09
+  - FR-011-10
+  description: Contrôler les sources, les informations sensibles et les liens puis publier les documents
+    approuvés.
+  acceptance_criteria:
+  - Un document non conforme ne peut pas être publié.
+  validation_evidence: []
+  business_value: Maintenir une documentation fiable et accessible.
+  tags:
+  - generative-documentation
+  dependencies:
+  - LAB10-001
+- id: LAB11-001
+  title: Construire dashboards gouvernance et monitoring
+  phase: LAB 11
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-007-07
+  description: Construire une vue Qlik des applications, reloads, ownership et conformité.
+  acceptance_criteria:
+  - Les indicateurs correspondent aux données de supervision historisées.
+  validation_evidence: []
+  business_value: Donner une vision consolidée aux responsables BI.
+  tags:
+  - control-tower
+  dependencies: []
+- id: LAB11-002
+  title: Restituer qualité, incidents et coûts
+  phase: LAB 11
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-004-04
+  - FR-010-04
+  description: Restituer les contrôles qualité, incidents et coûts IA avec leur provenance.
+  acceptance_criteria:
+  - Les agrégats du dashboard concordent avec le référentiel.
+  validation_evidence: []
+  business_value: Aider les responsables à prioriser les actions correctives.
+  tags:
+  - control-tower
+  dependencies: []
+- id: LAB11-003
+  title: Restituer couverture migration et documentation
+  phase: LAB 11
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-005-06
+  - FR-011-08
+  description: Afficher la couverture de migration et de documentation avec statuts de validation.
+  acceptance_criteria:
+  - Les taux indiquent leur périmètre et leur dénominateur.
+  validation_evidence: []
+  business_value: Rendre visibles les livrables incomplets.
+  tags:
+  - control-tower
+  dependencies: []
+- id: LAB12-001
+  title: Configurer CI Ruff et Pytest
+  phase: LAB 12
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-013-02
+  - FR-013-03
+  description: Exécuter Ruff et Pytest sur les changements avec blocage des erreurs critiques.
+  acceptance_criteria:
+  - Une modification volontairement invalide fait échouer la CI.
+  validation_evidence: []
+  business_value: Prévenir les régressions avant fusion.
+  tags:
+  - devsecops
+  dependencies: []
+- id: LAB12-002
+  title: Séparer DEV UAT PROD et déployer
+  phase: LAB 12
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-013-04
+  - FR-013-05
+  description: Séparer les configurations, identités et secrets DEV, UAT et PROD selon les capacités disponibles.
+  acceptance_criteria:
+  - Les promotions et validations sont tracées et les limites d'isolation documentées.
+  validation_evidence: []
+  business_value: Limiter les impacts des changements.
+  tags:
+  - devsecops
+  dependencies: []
+- id: LAB12-003
+  title: Tester rollback
+  phase: LAB 12
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-013-06
+  description: Préparer et tester le retour à une version antérieure compatible avec les données.
+  acceptance_criteria:
+  - Un scénario de rollback restaure un état vérifié.
+  validation_evidence: []
+  business_value: Réduire les conséquences d'un déploiement défaillant.
+  tags:
+  - devsecops
+  dependencies: []
+- id: LAB12-004
+  title: Contrôler secrets, droits et données sensibles
+  phase: LAB 12
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-014-01
+  - FR-014-02
+  - FR-014-04
+  description: Vérifier secrets, permissions minimales et minimisation des données envoyées aux modèles.
+  acceptance_criteria:
+  - Les tests de secrets et d'accès non autorisés produisent les refus attendus.
+  validation_evidence: []
+  business_value: Réduire les risques de fuite et d'accès abusifs.
+  tags:
+  - devsecops
+  dependencies: []
+- id: LAB12-005
+  title: Formaliser politique de souveraineté et routage autorisé
+  phase: LAB 12
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-014-04
+  - FR-014-05
+  description: Définir la classification des données et les règles de routage selon les modèles et environnements
+    autorisés.
+  acceptance_criteria:
+  - Une entrée interdite est bloquée avant appel externe.
+  validation_evidence: []
+  business_value: Maîtriser la souveraineté et la confidentialité.
+  tags:
+  - devsecops
+  dependencies: []
+- id: LAB13-001
+  title: Recette fonctionnelle et technique
+  phase: LAB 13
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - FR-009-02
+  description: Exécuter la recette fonctionnelle et technique sur le périmètre validé.
+  acceptance_criteria:
+  - Les cas de recette disposent de statuts et preuves vérifiables.
+  validation_evidence: []
+  business_value: Démontrer la satisfaction des besoins prioritaires.
+  tags:
+  - validation
+  dependencies: []
+- id: LAB13-002
+  title: Valider NFR et preuves de recette
+  phase: LAB 13
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - NFR-MNT-002
+  description: Mesurer les exigences non fonctionnelles applicables et consolider les preuves dans la
+    RTM.
+  acceptance_criteria:
+  - Chaque NFR du périmètre possède un résultat ou une justification de non-validation.
+  validation_evidence: []
+  business_value: Rendre les limites et engagements transparents.
+  tags:
+  - validation
+  dependencies: []
+- id: LAB13-003
+  title: Publier bilan et release
+  phase: LAB 13
+  priority: P1
+  initial_status: Backlog
+  requirement_ids:
+  - NFR-CICD-004
+  description: Publier une release et un bilan distinguant résultats, limites et perspectives.
+  acceptance_criteria:
+  - La version, les preuves et les instructions de reproduction sont référencées.
+  validation_evidence: []
+  business_value: Rendre le démonstrateur reproductible et compréhensible.
+  tags:
+  - validation
+  dependencies: []

@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "AI-powered BI migration framework"
 requires-python = ">=3.11"
 dependencies = [
-    "python-dotenv"
+    "pydantic>=2,<3",
+    "python-dotenv",
+    "pyyaml>=6.0.4",
 ]
 
 [project.optional-dependencies]
