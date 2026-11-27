@@ -1,0 +1,28 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Tests et qualité
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs
+logs/
+*.log
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+
+# Build
+build/
+dist/
+*.egg-info/

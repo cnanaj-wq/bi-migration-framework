@@ -1,0 +1,197 @@
+## État d'avancement — BI Migration & Data Governance Framework
+
+Le projet est organisé en plusieurs phases couvrant
+le cadrage, l'architecture Solution, le développement,
+l'industrialisation et la validation du framework.
+
+## Architecture Solution
+
+Le framework adopte le modèle C4 pour documenter
+son architecture logique et technique.
+
+- [C1 — System Context](architecture/diagrams/c1_system_context.md)
+- [Dossier d'Architecture Solution](docs/04_solution_architecture.md)
+
+### Phase 00 — Cadrage & Solution Architecture
+
+- [x] Initialisation du projet Python et VS Code
+- [x] Configuration Ruff, Pytest et pyproject.toml
+- [x] Configuration Git et gestion des secrets locaux
+- [x] Création de l'arborescence du framework
+- [x] Business Requirements (BR)
+- [x] Functional Requirements (FR)
+- [x] Non-Functional Requirements (NFR)
+- [x] Glossaire métier et technique
+- [ ] Dossier d'Architecture Solution
+- [ ] Diagrammes d'architecture C4
+- [ ] Architecture Decision Records (ADR)
+- [ ] Politique de Data Governance
+- [ ] Stratégie Data Quality
+- [ ] Stratégie d'observabilité
+- [ ] Stratégie AI FinOps
+- [ ] Stratégie de tests et Test Harness
+- [ ] Stratégie de documentation générative
+- [ ] Matrice de traçabilité des exigences (RTM)
+- [ ] Critères d'acceptation
+- [ ] Roadmap et validation du périmètre MVP
+
+### Phase 01 — Integration & Connectivity
+
+- [ ] Installation du SDK Mistral Workflows
+- [ ] Configuration Mistral AI Studio
+- [ ] Authentification Qlik Cloud
+- [ ] Connecteur Qlik Cloud REST API
+- [ ] Connecteur Qlik Engine API
+- [ ] Connecteur Mistral AI
+- [ ] LLM Gateway
+- [ ] Validation des connexions et habilitations
+
+### Phase 02 — Qlik Cloud Monitoring
+
+- [ ] Inventaire des applications
+- [ ] Inventaire des espaces et utilisateurs
+- [ ] Historique des rechargements
+- [ ] Statistiques d'utilisation
+- [ ] Analyse des performances
+- [ ] Surveillance des SLA
+- [ ] Détection des anomalies
+- [ ] Historisation des métriques
+
+### Phase 03 — Workflow Orchestration
+
+- [ ] Premier workflow Mistral Studio
+- [ ] Executions
+- [ ] Deployments
+- [ ] Schedules
+- [ ] Triggers
+- [ ] Webhooks
+- [ ] Gestion des dépendances
+- [ ] Gestion des erreurs et retries
+- [ ] Idempotence et reprise sur incident
+
+### Phase 04 — Data Governance & Data Quality
+
+- [ ] Data Catalog
+- [ ] Data Lineage
+- [ ] Data Ownership
+- [ ] Audit des habilitations
+- [ ] Contrôles de conformité
+- [ ] Profilage des données
+- [ ] Contrôles de qualité automatisés
+- [ ] Réconciliation source / cible
+- [ ] Quality Gate bloquante
+- [ ] Validation humaine
+
+### Phase 05 — Observability & Supervision
+
+- [ ] Logs structurés
+- [ ] Correlation ID
+- [ ] Métriques d'exécution
+- [ ] Traces distribuées
+- [ ] Instrumentation OpenTelemetry
+- [ ] Référentiel PostgreSQL
+- [ ] Supervision Grafana
+- [ ] Alerting
+- [ ] Analyse des causes racines
+- [ ] Suivi MTTR et MTBF
+
+### Phase 06 — AI FinOps
+
+- [ ] Mesure des Input Tokens
+- [ ] Mesure des Output Tokens
+- [ ] Référentiel tarifaire des modèles
+- [ ] Calcul des coûts par appel LLM
+- [ ] Calcul des coûts par workflow
+- [ ] Calcul du coût par résultat valide
+- [ ] Gestion des budgets
+- [ ] Model Routing
+- [ ] Context Engineering
+- [ ] Prompt Engineering
+- [ ] Stratégie de caching
+- [ ] Benchmark avant / après optimisation
+
+### Phase 07 — Test Harness & Benchmarking
+
+- [ ] Datasets de référence
+- [ ] Tests unitaires
+- [ ] Tests d'intégration
+- [ ] Tests de non-régression
+- [ ] Tests de performance
+- [ ] Évaluation des réponses LLM
+- [ ] Benchmark Mistral vs Gemini
+- [ ] Benchmark IA vs approche déterministe
+- [ ] Mesure des gains de productivité
+- [ ] Rapport comparatif
+
+### Phase 08 — BI Migration Factory
+
+- [ ] Inventaire Spotfire
+- [ ] Extraction des métadonnées
+- [ ] Analyse des scripts et expressions
+- [ ] Conversion automatisée vers Qlik Sense
+- [ ] Génération des objets Qlik
+- [ ] Réconciliation des KPI
+- [ ] Contrôles de non-régression
+- [ ] Rapport de migration
+- [ ] Benchmark de la migration automatisée
+
+### Phase 09 — Generative AI & Agents
+
+- [ ] Agent de diagnostic des incidents
+- [ ] Agent de Data Governance
+- [ ] Agent d'analyse Data Quality
+- [ ] Agent d'optimisation des performances
+- [ ] Interaction conversationnelle avec les données
+- [ ] Prompt-to-dashboard
+- [ ] Contrôle des actions des agents
+- [ ] Human in the Loop
+
+### Phase 10 — Generative Documentation
+
+- [ ] Extraction des métadonnées documentaires
+- [ ] Génération des fiches techniques Qlik
+- [ ] Génération du dictionnaire de données
+- [ ] Documentation des KPI
+- [ ] Documentation des règles de gestion
+- [ ] Génération des rapports d'incidents
+- [ ] Génération des rapports de migration
+- [ ] Détection de l'obsolescence documentaire
+- [ ] Documentation générative incrémentale
+- [ ] Documentation Quality Gate
+- [ ] Portail documentaire MkDocs
+
+### Phase 11 — Qlik Cloud Control Tower
+
+- [ ] Dashboard Platform Monitoring
+- [ ] Dashboard Data Governance
+- [ ] Dashboard Data Quality
+- [ ] Dashboard Workflow Monitoring
+- [ ] Dashboard AI FinOps
+- [ ] Dashboard Migration Performance
+- [ ] Dashboard Documentation Coverage
+- [ ] Dashboard Executive Summary
+
+### Phase 12 — DataOps & DevSecOps
+
+- [ ] Conteneurisation Docker
+- [ ] Séparation DEV / UAT / PROD
+- [ ] GitHub Actions
+- [ ] Pipeline CI/CD
+- [ ] Analyse de sécurité
+- [ ] Déploiement automatisé
+- [ ] Quality Gate de déploiement
+- [ ] Stratégie de rollback
+- [ ] Tests de reprise
+
+### Phase 13 — Validation finale
+
+- [ ] Recette technique
+- [ ] Recette fonctionnelle
+- [ ] Validation des exigences non fonctionnelles
+- [ ] Matrice de traçabilité complète
+- [ ] Mesure des gains de productivité
+- [ ] Mesure des économies de tokens
+- [ ] Rapport final de benchmarking
+- [ ] Dossier d'Architecture Solution final
+- [ ] Démonstration de bout en bout
+- [ ] Publication de la release v1.0.0
