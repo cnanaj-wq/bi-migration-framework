@@ -1,3 +1,7 @@
+# Le framework intègre une démarche Project Management as Code
+# pour automatiser le pilotage, la traçabilité des exigences
+# et la synchronisation du backlog avec GitHub Projects.
+
 project:
   name: BI Migration & Data Governance Framework
   owner: cnanaj-wq
