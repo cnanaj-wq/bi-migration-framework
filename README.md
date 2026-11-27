@@ -45,6 +45,38 @@ flowchart TD
 
 **Statut :** architecture cible — implémentation en cours.
 
+### Dynamic README & Progress Generator
+
+Le reporting automatisé s'appuie sur le backlog YAML,
+GitHub Issues et GitHub Projects pour calculer les
+indicateurs de progression du projet.
+
+Une Data Quality Gate contrôle la cohérence des données
+avant la publication des indicateurs.
+
+![D9 — Dynamic README Architecture](architecture/diagrams/d9_dynamic_readme_architecture.drawio.svg)
+
+**Statut :** architecture cible — implémentation en cours.
+
+## Data Product Architecture
+
+Le framework adopte une approche Data as a Product
+afin de fournir des données fiables, documentées,
+gouvernées et réutilisables par différents consommateurs.
+
+Le premier Data Product, DP-001 — Project Delivery
+& Governance Metrics, est destiné au pilotage
+de l'avancement et de la qualité du projet.
+
+![D10 — Data Product Architecture](architecture/diagrams/d10_data_product_architecture.drawio.svg)
+
+### Documentation de référence
+
+- [Data Product Strategy](docs/16_data_product_strategy.md)
+- [ADR-015 — Data Product Architecture](architecture/adr/ADR-015-data-product-architecture.md)
+
+**Statut :** architecture cible — implémentation en cours.
+
 ## État d'avancement — BI Migration & Data Governance Framework
 
 Le projet est organisé en plusieurs phases couvrant
