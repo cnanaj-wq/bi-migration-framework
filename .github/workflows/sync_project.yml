@@ -1,18 +1,33 @@
 name: Project Management as Code - Sync
 
-# Manual first: dry run by default; writes require explicit approval via input.
+# Automatic validation when the project backlog changes.
+# Remote writes require explicit manual authorization.
+
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'config/project_backlog.yaml'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/sync_project.yml'
+
   workflow_dispatch:
     inputs:
       apply:
-        description: 'Autoriser la création et la réconciliation des Issues et des champs du Project'
+        description: >-
+          Autoriser la création et la réconciliation
+          des Issues et des champs du Project.
         type: boolean
         required: true
         default: false
 
+# Restrict permissions of the native GitHub Actions token.
 permissions:
   contents: read
 
+# Prevent concurrent synchronization workflows.
 concurrency:
   group: bi-framework-project-2-sync
   cancel-in-progress: false
@@ -23,13 +38,18 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
+
     env:
       PYTHONUTF8: '1'
       PYTHONUNBUFFERED: '1'
+
     defaults:
       run:
         shell: bash
+
     steps:
+
+      # Initialize the execution environment.
       - name: Checkout trusted branch
         uses: actions/checkout@v4
         with:
@@ -45,20 +65,23 @@ jobs:
           python -m pip install 'pydantic>=2,<3' PyYAML pytest ruff
           mkdir -p reports
 
-      # Legacy formatting is reported separately until the existing code is cleaned up.
+      # Blocking static analysis.
       - name: Ruff - blocking correctness checks
         run: |
           set -o pipefail
           python -m ruff check scripts/ tests/unit/ --select E9,F63,F7,F82 | tee reports/ruff.log
 
+      # Additional lint findings are currently advisory.
       - name: Ruff - full lint report (advisory)
         run: python -m ruff check scripts/ tests/unit/ --exit-zero > reports/ruff-full.log
 
+      # Validate the data contract, reconciliation and API resilience.
       - name: Pytest - Quality Gate
         run: |
           set -o pipefail
           python -m pytest tests/unit/ -v --junitxml=reports/pytest.xml | tee reports/pytest.log
 
+      # Verify authentication and simulate remote changes.
       - name: Verify access and simulate synchronization
         env:
           GH_TOKEN: ${{ secrets.PROJECT_AUTOMATION_TOKEN }}
@@ -70,14 +93,16 @@ jobs:
           gh project view 2 --owner cnanaj-wq --format json --jq '.title'
           python scripts/sync_github_issues.py --project 2 | tee reports/dry-run.log
 
+      # Remote writes are allowed only after explicit manual authorization.
       - name: Apply synchronization
-        if: inputs.apply == true
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.apply == true }}
         env:
           GH_TOKEN: ${{ secrets.PROJECT_AUTOMATION_TOKEN }}
         run: |
           set -o pipefail
           python scripts/sync_github_issues.py --project 2 --apply | tee reports/apply.log
 
+      # Read remote volumes for execution monitoring.
       - name: Read back remote counts
         env:
           GH_TOKEN: ${{ secrets.PROJECT_AUTOMATION_TOKEN }}
@@ -86,10 +111,12 @@ jobs:
           {
             echo 'Repository issue count:'
             gh api --paginate --slurp 'repos/cnanaj-wq/bi-migration-framework/issues?state=all&per_page=100' | jq '[.[][] | select(has("pull_request") | not)] | length'
+
             echo 'Project items total:'
             gh project item-list 2 --owner cnanaj-wq --limit 1000 --format json --jq '.totalCount'
           } | tee reports/remote-counts.log
 
+      # Preserve execution logs and validation evidence.
       - name: Preserve execution evidence
         if: always()
         uses: actions/upload-artifact@v4
