@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "AI-powered BI migration framework"
 requires-python = ">=3.11"
 dependencies = [
+    "jsonschema>=4.26.0",
     "pydantic>=2,<3",
     "python-dotenv",
     "pyyaml>=6.0.4",
@@ -27,8 +28,13 @@ quote-style = "single"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["scripts", "src"]
 addopts = "-v"
 
 [tool.coverage.run]
-source = ["src"]
+source = ["scripts"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true

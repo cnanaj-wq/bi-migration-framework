@@ -1,0 +1,303 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: DP-001 snapshot
+description: Contrat de sortie strict; les invariants inter-champs sont vérifiés par
+  la Quality Gate.
+type: object
+additionalProperties: false
+required:
+- product_id
+- schema_version
+- snapshot_at
+- run_id
+- source_revision
+- repository
+- project_number
+- records
+- metrics
+properties:
+  product_id:
+    type: string
+    description: Identifiant produit.
+    const: DP-001
+  schema_version:
+    type: string
+    description: Version du contrat.
+    const: 1.0.0
+  snapshot_at:
+    type: string
+    description: Horodatage UTC de collecte.
+    format: date-time
+    pattern: Z$
+  run_id:
+    type: string
+    description: Identifiant unique de collecte.
+    minLength: 1
+  source_revision:
+    type: string
+    description: SHA Git du backlog utilisé.
+    pattern: ^[a-f0-9]{40}$
+  repository:
+    type: string
+    description: Dépôt autorisé.
+    const: cnanaj-wq/bi-migration-framework
+  project_number:
+    type: integer
+    const: 2
+    description: Project autorisé.
+  records:
+    type: array
+    description: Une ligne par tâche attendue.
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - backlog_id
+      - issue_number
+      - issue_state
+      - status
+      - phase
+      - priority
+      - requirement_ids
+      - evidence_present
+      properties:
+        backlog_id:
+          type: string
+          description: Identifiant stable du YAML.
+          pattern: ^LAB\d{2}-\d{3}$
+        issue_number:
+          type: integer
+          minimum: 1
+          description: Numéro de l’issue du dépôt autorisé.
+        issue_state:
+          type: string
+          description: État GitHub Issue.
+          enum:
+          - OPEN
+          - CLOSED
+        status:
+          type: string
+          description: Statut opérationnel du Project.
+          enum:
+          - Todo
+          - In Progress
+          - Done
+          - Ready
+          - Review
+          - Blocked
+          - Backlog
+        phase:
+          type: string
+          description: Phase opérationnelle.
+          enum:
+          - LAB 00
+          - LAB 01
+          - LAB 02
+          - LAB 03
+          - LAB 04
+          - LAB 05
+          - LAB 06
+          - LAB 07
+          - LAB 08
+          - LAB 09
+          - LAB 10
+          - LAB 11
+          - LAB 12
+          - LAB 13
+        priority:
+          type: string
+          description: Priorité opérationnelle.
+          enum:
+          - P0
+          - P1
+          - P2
+        requirement_ids:
+          type: array
+          description: Références opérationnelles aux exigences.
+          uniqueItems: true
+          items:
+            type: string
+            description: Identifiant d’exigence.
+            pattern: ^(BR|FR|NFR)-[A-Z0-9-]+$
+        evidence_present:
+          type: boolean
+          description: Présence d’une référence de preuve, sans certification de sa
+            validité.
+  metrics:
+    type: object
+    additionalProperties: false
+    required:
+    - expected_count
+    - matched_count
+    - done_count
+    - evidence_done_count
+    - progress_ratio
+    - evidence_ratio
+    - by_status
+    - by_phase
+    - by_priority
+    properties:
+      expected_count:
+        type: integer
+        minimum: 0
+        description: Tâches attendues selon YAML.
+      matched_count:
+        type: integer
+        minimum: 0
+        description: Tâches appariées.
+      done_count:
+        type: integer
+        minimum: 0
+        description: Tâches au statut Done.
+      evidence_done_count:
+        type: integer
+        minimum: 0
+        description: Tâches Done avec référence de preuve.
+      progress_ratio:
+        type:
+        - number
+        - 'null'
+        minimum: 0
+        maximum: 1
+        description: Done / attendu; null si dénominateur nul.
+      evidence_ratio:
+        type:
+        - number
+        - 'null'
+        minimum: 0
+        maximum: 1
+        description: Done avec preuve / Done; null si dénominateur nul.
+      by_status:
+        type: object
+        additionalProperties: false
+        required:
+        - Todo
+        - In Progress
+        - Done
+        - Ready
+        - Review
+        - Blocked
+        - Backlog
+        properties:
+          Todo:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : Todo'
+          In Progress:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : In Progress'
+          Done:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : Done'
+          Ready:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : Ready'
+          Review:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : Review'
+          Blocked:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : Blocked'
+          Backlog:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : Backlog'
+      by_phase:
+        type: object
+        additionalProperties: false
+        required:
+        - LAB 00
+        - LAB 01
+        - LAB 02
+        - LAB 03
+        - LAB 04
+        - LAB 05
+        - LAB 06
+        - LAB 07
+        - LAB 08
+        - LAB 09
+        - LAB 10
+        - LAB 11
+        - LAB 12
+        - LAB 13
+        properties:
+          LAB 00:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : LAB 00'
+          LAB 01:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : LAB 01'
+          LAB 02:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : LAB 02'
+          LAB 03:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : LAB 03'
+          LAB 04:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : LAB 04'
+          LAB 05:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : LAB 05'
+          LAB 06:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : LAB 06'
+          LAB 07:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : LAB 07'
+          LAB 08:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : LAB 08'
+          LAB 09:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : LAB 09'
+          LAB 10:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : LAB 10'
+          LAB 11:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : LAB 11'
+          LAB 12:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : LAB 12'
+          LAB 13:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : LAB 13'
+      by_priority:
+        type: object
+        additionalProperties: false
+        required:
+        - P0
+        - P1
+        - P2
+        properties:
+          P0:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : P0'
+          P1:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : P1'
+          P2:
+            type: integer
+            minimum: 0
+            description: 'Nombre de tâches : P2'

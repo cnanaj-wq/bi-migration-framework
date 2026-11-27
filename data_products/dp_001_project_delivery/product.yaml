@@ -1,0 +1,62 @@
+product_id: DP-001
+name: Project Delivery & Governance Metrics
+version: 0.1.0
+status: draft
+description: Produit de données gouverné permettant de piloter les livraisons, la
+  progression, les priorités et les preuves de validation du framework.
+business_value: Éliminer la double saisie et fournir des indicateurs reproductibles
+  à partir des états opérationnels.
+domain: Project Delivery / DataOps
+ownership:
+  owner:
+    role: Responsable projet
+    status: à confirmer
+  steward:
+    role: Référent qualité
+    status: à confirmer
+  maintainer:
+    role: Tech Lead BI & Data
+    status: à confirmer
+consumers:
+- role: Tech Lead
+  description: Piloter les tâches et les anomalies.
+- role: Architecte Solution
+  description: Suivre les décisions et les exigences.
+- role: Project Manager
+  description: Suivre les livraisons et les priorités.
+classification: internal
+grain: Une tâche par backlog_id et snapshot UTC
+sources:
+- name: YAML
+  path: config/project_backlog.yaml
+  description: Périmètre et métadonnées attendus.
+- name: GitHub Issues
+  repository: cnanaj-wq/bi-migration-framework
+  description: Identité stable et état ouvert/fermé.
+- name: GitHub Projects
+  owner: cnanaj-wq
+  number: 2
+  description: Statut, phase, priorité et références de preuves opérationnels.
+interfaces:
+- name: JSON
+  path: reports/project_progress.json
+  status: planned
+  description: Snapshot validé pour consommateurs autorisés.
+- name: README
+  path: README.md
+  status: planned
+  description: Agrégats uniquement.
+- name: Qlik Cloud
+  status: future
+  description: Pilotage analytique.
+- name: Mistral
+  status: future
+  description: Documentation générative sur métadonnées autorisées.
+publication:
+  description: Ne publier que les snapshots validés; conserver le dernier valide en
+    cas d’échec.
+  external_publication: approval_required
+  retention_days_proposed: 14
+references:
+  strategy: ../../docs/16_data_product_strategy.md
+  adr: ../../architecture/adr/ADR-015-data-product-architecture.md

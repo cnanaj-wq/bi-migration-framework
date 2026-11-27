@@ -1,0 +1,48 @@
+product_id: DP-001
+version: 1.0.0
+description: Règles déterministes de validation avant publication; implémentation
+  à venir.
+rules:
+- id: DP001-DQ-01
+  name: Contrats conformes
+  severity: blocking
+  description: Valider le YAML via Pydantic et le snapshot via JSON Schema.
+- id: DP001-DQ-02
+  name: Unicité
+  severity: blocking
+  description: Vérifier unicité backlog_id et issue_number.
+- id: DP001-DQ-03
+  name: Réconciliation
+  severity: blocking
+  description: Correspondance exacte des identifiants attendus avec une Issue et un
+    item du Project autorisé; exclure et signaler les éléments hors périmètre.
+- id: DP001-DQ-04
+  name: Pagination
+  severity: blocking
+  description: Toutes les pages lues sans erreur; aucune réponse partielle acceptée.
+- id: DP001-DQ-05
+  name: Domaines de valeurs
+  severity: blocking
+  description: Statut, phase et priorité non vides et autorisés.
+- id: DP001-DQ-06
+  name: Dérive métadonnées
+  severity: warning
+  description: Comparer titre, description, phase, priorité et exigences au YAML;
+    conserver les valeurs opérationnelles. Identité ambiguë bloquante via DQ-03.
+- id: DP001-DQ-07
+  name: Cohérence état/statut
+  severity: warning
+  description: Signaler Done avec Issue ouverte ou Issue clôturée sans Done.
+- id: DP001-DQ-08
+  name: Agrégats
+  severity: blocking
+  description: Recalculer tous les KPI depuis records; vérifier sommes et ratios,
+    et matched_count = expected_count = len(records).
+- id: DP001-DQ-09
+  name: Confidentialité
+  severity: blocking
+  description: Contrôler liste blanche des champs et absence de secrets; aucune publication
+    externe sans revue.
+failure_policy:
+  description: Bloquer la nouvelle publication si contrôle bloquant échoué ou indisponible;
+    conserver le dernier snapshot valide et produire un rapport séparé.

@@ -54,3 +54,35 @@ def test_body(data):
     for key in ('description', 'business_value'):
         assert t[key] in body
     assert 'LAB00-001' in body
+
+
+def test_inconsistent_phase(data):
+    data['issues'][1]['phase'] = 'LAB 05'
+    with pytest.raises(ValidationError, match='inconsistent phase'):
+        Backlog.model_validate(data)
+
+
+def test_done_requires_evidence(data):
+    data['issues'][1]['initial_status'] = 'Done'
+    data['issues'][1]['validation_evidence'] = []
+    with pytest.raises(ValidationError, match='Done requires evidence'):
+        Backlog.model_validate(data)
+
+
+def test_duplicate_dependency(data):
+    data['issues'][1]['dependencies'] = ['LAB00-001', 'LAB00-001']
+    with pytest.raises(ValidationError, match='duplicate dependency'):
+        Backlog.model_validate(data)
+
+
+@pytest.mark.parametrize('field', ['priority', 'initial_status', 'id'])
+def test_invalid_value(data, field):
+    data['issues'][1][field] = 'invalid'
+    with pytest.raises(ValidationError):
+        Backlog.model_validate(data)
+
+
+def test_unknown_field_is_rejected(data):
+    data['issues'][1]['owner'] = 'someone'
+    with pytest.raises(ValidationError):
+        Backlog.model_validate(data)

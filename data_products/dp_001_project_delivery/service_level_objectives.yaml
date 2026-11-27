@@ -1,0 +1,28 @@
+product_id: DP-001
+version: 0.1.0
+status: proposed
+description: Objectifs expérimentaux, non contractuels.
+objectives:
+- id: DP001-SLO-01
+  name: Couverture
+  description: Nombre de tâches appariées / attendues.
+  target_ratio: 1.0
+- id: DP001-SLO-02
+  name: Fraîcheur
+  description: Âge depuis dernier snapshot valide, sans renouvellement en cas d’échec.
+  target_max_hours: 24
+- id: DP001-SLO-03
+  name: Preuves
+  description: Done avec référence / Done; N/A si aucun Done.
+  target_ratio: 1.0
+- id: DP001-SLO-04
+  name: Latence
+  description: Temps entre collecte et publication réussie.
+  target: null
+  status: baseline_required
+cadence:
+  description: Collecte quotidienne et manuelle; événements disponibles à étudier.
+  proposed: daily
+alerting:
+  description: Alerter sur échec de gate ou fraîcheur dépassée; destinataire et canal
+    à confirmer.

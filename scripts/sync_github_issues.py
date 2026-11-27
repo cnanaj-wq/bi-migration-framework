@@ -10,9 +10,16 @@ from pathlib import Path
 import yaml
 from backlog_contract import Backlog
 
+ROOT = Path(__file__).resolve().parents[1]
+BACKLOG = ROOT / 'config/project_backlog.yaml'
+# A hung gh call must fail the run instead of blocking it forever.
+GH_TIMEOUT = 120
+
 
 def gh(*args):
-    return subprocess.check_output(['gh', *args], text=True, encoding='utf-8').strip()
+    return subprocess.check_output(
+        ['gh', *args], text=True, encoding='utf-8', timeout=GH_TIMEOUT
+    ).strip()
 
 
 def build_body(t, marker):
@@ -80,9 +87,10 @@ def project_items(pid):
             result[issue_id] = item
         if not page['pageInfo']['hasNextPage']:
             return result
-        cursor = page['pageInfo']['endCursor']
-        if not cursor:
-            raise ValueError('Missing pagination cursor')
+        nxt = page['pageInfo']['endCursor']
+        if not nxt or nxt == cursor:
+            raise ValueError('Missing or repeated pagination cursor')
+        cursor = nxt
 
 
 def wait_for_project_item(pid, item_id, *, attempts=5, base_delay=1.0, sleep=time.sleep):
@@ -130,20 +138,20 @@ def field_plan(desired, current, *, new_issue=False):
     return repairs, differences
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--project', type=int, required=True)
     parser.add_argument('--limit', type=int)
     parser.add_argument('--apply', action='store_true')
     parser.add_argument('--read-attempts', type=int, default=5)
     parser.add_argument('--read-backoff', type=float, default=1.0)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.read_attempts < 1 or not 0 <= args.read_backoff <= 30:
         parser.error('read attempts must be positive; backoff must be between 0 and 30 seconds')
     if args.limit is not None and args.limit < 1:
         parser.error('--limit must be positive')
     data = Backlog.model_validate(
-        yaml.safe_load(Path('config/project_backlog.yaml').read_text(encoding='utf-8-sig'))
+        yaml.safe_load(BACKLOG.read_text(encoding='utf-8-sig'))
     ).model_dump()
     print(f'Contract valid: {len(data["issues"])} tickets', flush=True)
     owner = data['project']['owner']
@@ -300,9 +308,15 @@ def main():
     print('Applied' if args.apply else 'Dry run: no remote changes', flush=True)
 
 
-if __name__ == '__main__':
+def cli(argv=None):
+    """Run main and turn every expected failure into exit code 1, never a traceback."""
     try:
-        main()
-    except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as exc:
+        main(argv)
+    except (ValueError, KeyError, OSError, yaml.YAMLError, subprocess.SubprocessError) as exc:
         print(f'FAILED: {exc}; inspect remote state before retry', file=sys.stderr)
-        sys.exit(1)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(cli())
