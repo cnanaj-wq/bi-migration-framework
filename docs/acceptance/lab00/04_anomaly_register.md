@@ -24,7 +24,7 @@ Les statuts historiques ci-dessous ne remplacent pas la vérification sur la ver
 Section générée par `scripts/run_acceptance.py` à partir du journal des exécutions (`acceptance_journal.json`) : ne pas la modifier à la main. Chaque contrôle automatisé en échec ou bloqué y est enregistré avec la date et l’heure (UTC) de sa première et de sa dernière détection. Une anomalie n’est marquée résolue que lorsqu’une exécution ultérieure a vu ce même contrôle réussir.
 
 <!-- BEGIN:LAB00_AUTO_ANOMALIES -->
-Journal : 6 exécution(s) automatisée(s), la dernière le 2026-11-28T08:57:01Z.
+Journal : 7 exécution(s) automatisée(s), la dernière le 2026-11-28T09:10:53Z.
 
 Aucune anomalie détectée par les exécutions automatisées.
 <!-- END:LAB00_AUTO_ANOMALIES -->

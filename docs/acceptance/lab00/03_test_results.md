@@ -10,7 +10,7 @@ Les cas automatisés tirent leur verdict des contrôles exécutés. Les cas manu
 <!-- BEGIN:LAB00_ACCEPTANCE -->
 ![LAB 00 — Acceptance Dashboard](acceptance_dashboard.svg "Recette LAB 00 : 4 PASS, 0 FAIL, 0 BLOCKED, 6 NOT RUN.")
 
-**Baseline :** SHA `cda5b66c6814` · 2026-11-28T08:57:01Z · répertoire de travail propre
+**Baseline :** SHA `a691f78b9169` · 2026-11-28T09:10:53Z · répertoire de travail propre
 
 | Cas | Titre | Acceptance criteria | Validation | Verdict | Preuve |
 | --- | --- | --- | --- | --- | --- |

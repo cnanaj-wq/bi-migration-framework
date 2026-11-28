@@ -238,5 +238,45 @@
       ]
     ],
     "failures": []
+  },
+  {
+    "started_at": "2026-11-28T09:10:53Z",
+    "sha": "a691f78b91697a5384462affe9153bddf1ece9a4",
+    "dirty": false,
+    "passed": [
+      [
+        "REC-001",
+        "lock"
+      ],
+      [
+        "REC-001",
+        "preflight_local"
+      ],
+      [
+        "REC-005",
+        "preflight_remote"
+      ],
+      [
+        "REC-005",
+        "sync_dry_run"
+      ],
+      [
+        "REC-007",
+        "ruff_lint"
+      ],
+      [
+        "REC-007",
+        "ruff_format"
+      ],
+      [
+        "REC-007",
+        "pytest"
+      ],
+      [
+        "REC-008",
+        "dp001"
+      ]
+    ],
+    "failures": []
   }
 ]
