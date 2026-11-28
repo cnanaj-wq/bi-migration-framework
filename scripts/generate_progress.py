@@ -376,28 +376,28 @@ def render(dp):
     return '\n'.join(lines)
 
 
-def marker_span(original):
+def marker_span(original, begin=BEGIN, end=END):
     """(start, stop) of the text between the markers; each marker must be alone on one line."""
     positions = {}
     offset = 0
     for line in original.splitlines(keepends=True):
         text = line.strip()
-        for marker in (BEGIN, END):
+        for marker in (begin, end):
             if text == marker:
                 positions.setdefault(marker, []).append((offset, offset + len(line)))
         offset += len(line)
-    for marker in (BEGIN, END):
+    for marker in (begin, end):
         if len(positions.get(marker, [])) != 1 or original.count(marker) != 1:
-            raise ProgressError('README must contain exactly one marker pair, each on its own line')
-    start, stop = positions[BEGIN][0][1], positions[END][0][0]
+            raise ProgressError('File must contain exactly one marker pair, each on its own line')
+    start, stop = positions[begin][0][1], positions[end][0][0]
     if stop < start:
         raise ProgressError('Reversed markers')
     return start, stop
 
 
-def replace_section(original, section):
+def replace_section(original, section, begin=BEGIN, end=END):
     """Replace only the text between the markers, keeping the file's line endings."""
-    start, stop = marker_span(original)
+    start, stop = marker_span(original, begin, end)
     nl = '\r\n' if '\r\n' in original else '\n'
     head = original[:start]
     head = head if head.endswith('\n') else head + nl

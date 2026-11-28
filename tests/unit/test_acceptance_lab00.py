@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 
 import pytest
+import run_acceptance
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,7 +28,7 @@ REQUIRED_KEYS = {
     'result',
     'evidence',
 }
-OPTIONAL_KEYS = {'notes'}
+OPTIONAL_KEYS = {'notes', 'mode', 'checks'}
 PRIORITIES = ('P0', 'P1', 'P2')
 HISTORICAL = {'PASS_HISTORIQUE', 'PARTIEL', 'A_VALIDER'}
 RESULTS = {'NOT_RUN', 'PASS', 'FAIL', 'BLOCKED'}
@@ -104,9 +105,24 @@ def test_a_case_is_at_least_as_critical_as_its_tickets(cases, tickets):
         assert PRIORITIES.index(case['priority']) <= highest, case['id']
 
 
-def test_results_table_matches_the_cases(cases):
-    rows = re.findall(r'^\| (REC-\d{3}) \| (\w+) \|', read('03_test_results.md'), flags=re.M)
+def test_historical_table_matches_the_cases(cases):
+    historical = read('03_test_results.md').split('## État avant recette')[1]
+    rows = re.findall(r'^\| (REC-\d{3}) \| (\w+) \|', historical, flags=re.M)
     assert rows == [(case['id'], case['historical_status']) for case in cases]
+
+
+def test_generated_table_lists_every_case_once(cases):
+    text = read('03_test_results.md')
+    block = text[text.index(run_acceptance.BEGIN) : text.index(run_acceptance.END)]
+    rows = re.findall(r'^\| (REC-\d{3}) \|', block, flags=re.M)
+    assert rows in ([], [case['id'] for case in cases])
+
+
+def test_cases_file_is_accepted_by_the_runner(cases):
+    loaded = run_acceptance.load_cases(PACK / '02_test_cases.yaml')
+    assert [case['id'] for case in loaded] == [case['id'] for case in cases]
+    automated = [case for case in loaded if case.get('mode') == run_acceptance.AUTOMATED]
+    assert automated, 'at least one case must be automated'
 
 
 def test_anomaly_identifiers_are_unique_and_sequential(anomalies):
@@ -120,7 +136,8 @@ def test_cited_anomalies_exist_in_the_register(name, anomalies):
 
 def test_plan_references_existing_files():
     cited = set(re.findall(r'`(0\d_[a-z_]+\.(?:md|yaml))`', read('01_test_plan.md')))
-    assert cited == {path.name for path in PACK.iterdir()} - {'01_test_plan.md'}
+    numbered = {path.name for path in PACK.iterdir() if re.match(r'0\d_', path.name)}
+    assert cited == numbered - {'01_test_plan.md'}
 
 
 def test_the_report_cannot_be_signed_while_cases_are_open(cases):

@@ -10,7 +10,7 @@ Les statuts historiques ci-dessous ne remplacent pas la vérification sur la ver
 | AN-002 | Association GitHub non visible immédiatement | P0 | Corrigé historiquement | Retry borné et reprise sans doublon |
 | AN-003 | Contrat DP-001 absent, huit erreurs de fixture | P0 | Corrigé historiquement | Preflight PF-01, arrêt consolidé |
 | AN-004 | PAT classic à portée `repo` large ; lecture et écriture partagent le secret `PROJECT_AUTOMATION_TOKEN`, utilisé par les deux workflows | P0 | Ouvert | Restreindre/segmenter les identités ou décision de risque explicite |
-| AN-005 | Actions référencées par étiquette (`@v4`, `@v5`, `@v6`) et non par SHA ; avertissement Node.js 20 sur `actions/checkout@v4`, `actions/setup-python@v5`, `actions/upload-artifact@v4` | P1 | Confirmé le 28/11/2026 (run 46091637355) | Relever les versions et épingler par SHA |
+| AN-005 | Actions référencées par étiquette et non par SHA. L’avertissement Node.js 20 (runs 46091637355 et 46093030536) est traité dans les fichiers : `actions/checkout@v5`, `actions/setup-python@v6`, `actions/upload-artifact@v6`, `astral-sh/setup-uv@v7`, toutes déclarées en Node.js 24 | P1 | Versions relevées le 28/11/2026, à vérifier sur un run ; épinglage par SHA non traité | Constater l’absence d’avertissement sur un run, puis épingler par SHA |
 | AN-006 | `sync_project.yml` installe ses dépendances avec `pip` sans verrou (seul Ruff est fixé) ; `update_progress.yml` utilise `uv sync --locked`. Les deux CI ne testent donc pas forcément les mêmes versions | P1 | Confirmé le 28/11/2026 | Installer depuis `uv.lock` dans les deux workflows |
 | AN-007 | Protection de `main` indisponible : GitHub la refuse pour un dépôt privé sans offre Pro (HTTP 403). Le workflow de reporting pousse directement sur `main` | P0 | Confirmé le 28/11/2026 | Contrôles compensatoires ou décision de risque |
 | AN-008 | RTM (`docs/13`) et critères d’acceptation (`docs/14`) vides ; un seul ADR (ADR-015) ; aucune vue C3 | P1 | Confirmé le 28/11/2026 | Revue REC-002/004/006 ; bloque les critères de LAB00-004 et LAB00-006 |
@@ -19,6 +19,15 @@ Les statuts historiques ci-dessous ne remplacent pas la vérification sur la ver
 | AN-011 | Capture `20_lab00_final_quality_gate.png` citée comme preuve mais absente du dépôt | P1 | Confirmé le 28/11/2026 | Ajouter la capture (sans secret ni chemin local) ou retirer la référence |
 | AN-012 | `architecture/diagrams/d8_project_automation.md` vide alors que le README y renvoie ; sept documents `docs/05` à `docs/11` vides | P2 | Confirmé le 28/11/2026 | Rédiger, ou retirer le lien et marquer les documents hors périmètre LAB 00 |
 | AN-013 | REC-007 à REC-010 (qualité, DP-001, README dynamique, sécurité) n’ont pas de ticket LAB00 dédié et sont rattachés par défaut à LAB00-004/005 | P1 | Ouvert | Créer les tickets manquants ou valider le rattachement |
+
+## Anomalies détectées automatiquement
+Section générée par `scripts/run_acceptance.py` à partir du journal des exécutions (`acceptance_journal.json`) : ne pas la modifier à la main. Chaque contrôle automatisé en échec ou bloqué y est enregistré avec la date et l’heure (UTC) de sa première et de sa dernière détection. Une anomalie n’est marquée résolue que lorsqu’une exécution ultérieure a vu ce même contrôle réussir.
+
+<!-- BEGIN:LAB00_AUTO_ANOMALIES -->
+Journal : 4 exécution(s) automatisée(s), la dernière le 2026-11-28T08:49:48Z.
+
+Aucune anomalie détectée par les exécutions automatisées.
+<!-- END:LAB00_AUTO_ANOMALIES -->
 
 ## Décision de traitement
 Pour chaque anomalie ouverte ou confirmée : responsable, ticket associé, échéance, impact, mesure compensatoire et décision du validateur à renseigner. Aucun risque n’est réputé accepté par ce document.

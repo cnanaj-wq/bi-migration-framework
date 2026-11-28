@@ -1,0 +1,162 @@
+[
+  {
+    "started_at": "2026-11-28T01:38:31Z",
+    "sha": "c6dc3dedac626b881b2c444b85bcc28c45218e1d",
+    "dirty": true,
+    "passed": [
+      [
+        "REC-001",
+        "lock"
+      ],
+      [
+        "REC-001",
+        "preflight_local"
+      ],
+      [
+        "REC-005",
+        "preflight_remote"
+      ],
+      [
+        "REC-005",
+        "sync_dry_run"
+      ],
+      [
+        "REC-007",
+        "ruff_lint"
+      ],
+      [
+        "REC-007",
+        "ruff_format"
+      ],
+      [
+        "REC-007",
+        "pytest"
+      ],
+      [
+        "REC-008",
+        "dp001"
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "started_at": "2026-11-28T08:37:22Z",
+    "sha": "c6dc3dedac626b881b2c444b85bcc28c45218e1d",
+    "dirty": true,
+    "passed": [
+      [
+        "REC-001",
+        "lock"
+      ],
+      [
+        "REC-001",
+        "preflight_local"
+      ],
+      [
+        "REC-005",
+        "preflight_remote"
+      ],
+      [
+        "REC-005",
+        "sync_dry_run"
+      ],
+      [
+        "REC-007",
+        "ruff_lint"
+      ],
+      [
+        "REC-007",
+        "ruff_format"
+      ],
+      [
+        "REC-007",
+        "pytest"
+      ],
+      [
+        "REC-008",
+        "dp001"
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "started_at": "2026-11-28T08:39:08Z",
+    "sha": "c6dc3dedac626b881b2c444b85bcc28c45218e1d",
+    "dirty": true,
+    "passed": [
+      [
+        "REC-001",
+        "lock"
+      ],
+      [
+        "REC-001",
+        "preflight_local"
+      ],
+      [
+        "REC-005",
+        "preflight_remote"
+      ],
+      [
+        "REC-005",
+        "sync_dry_run"
+      ],
+      [
+        "REC-007",
+        "ruff_lint"
+      ],
+      [
+        "REC-007",
+        "ruff_format"
+      ],
+      [
+        "REC-007",
+        "pytest"
+      ],
+      [
+        "REC-008",
+        "dp001"
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "started_at": "2026-11-28T08:49:48Z",
+    "sha": "c6dc3dedac626b881b2c444b85bcc28c45218e1d",
+    "dirty": true,
+    "passed": [
+      [
+        "REC-001",
+        "lock"
+      ],
+      [
+        "REC-001",
+        "preflight_local"
+      ],
+      [
+        "REC-005",
+        "preflight_remote"
+      ],
+      [
+        "REC-005",
+        "sync_dry_run"
+      ],
+      [
+        "REC-007",
+        "ruff_lint"
+      ],
+      [
+        "REC-007",
+        "ruff_format"
+      ],
+      [
+        "REC-007",
+        "pytest"
+      ],
+      [
+        "REC-008",
+        "dp001"
+      ]
+    ],
+    "failures": []
+  }
+]

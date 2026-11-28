@@ -52,12 +52,12 @@ jobs:
 
       # Initialize the execution environment.
       - name: Checkout trusted branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           persist-credentials: false
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -125,7 +125,7 @@ jobs:
       # Preserve execution logs and validation evidence.
       - name: Preserve execution evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: project-sync-${{ github.run_id }}-${{ github.run_attempt }}
           path: reports/

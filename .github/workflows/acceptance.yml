@@ -1,0 +1,105 @@
+name: LAB 00 - Acceptance
+
+# The acceptance button: runs every automated acceptance case, journals the outcome with
+# date and time, and commits the regenerated results, anomaly register and report.
+# GitHub is only read: no Issue and no Project field is modified.
+
+on:
+  workflow_dispatch:
+
+# The native token only pushes the acceptance pack; GitHub Projects is read with a secret.
+permissions:
+  contents: write
+
+concurrency:
+  group: lab00-acceptance
+  cancel-in-progress: false
+
+jobs:
+  acceptance:
+    name: Run acceptance and publish results
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      PYTHONUTF8: '1'
+      PYTHONUNBUFFERED: '1'
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v5
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: '3.12'
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --extra dev
+
+      # Exit code 1 means a FAIL or BLOCKED case: results are still published, then the
+      # job fails in the last step. Exit code 2 means the pack itself is unusable.
+      - name: Run acceptance
+        id: acceptance
+        env:
+          GH_TOKEN: ${{ secrets.PROJECT_AUTOMATION_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo '::error::Secret PROJECT_AUTOMATION_TOKEN is missing or empty.'
+            exit 1
+          fi
+          set +e
+          uv run python scripts/run_acceptance.py
+          code=$?
+          set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ge 2 ]; then
+            echo '::error::Acceptance pack is unusable; nothing was published.'
+            exit "$code"
+          fi
+
+      # Only the generated acceptance files may be committed by this workflow.
+      - name: Publish acceptance results
+        run: |
+          pack=docs/acceptance/lab00
+          git add "$pack/03_test_results.md" "$pack/04_anomaly_register.md" \
+            "$pack/05_acceptance_report.md" "$pack/acceptance_dashboard.svg" \
+            "$pack/acceptance_run.json" "$pack/acceptance_journal.json"
+          if git diff --cached --quiet; then
+            echo 'Acceptance results unchanged: nothing to commit.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'docs: record LAB 00 acceptance run'
+          # main may have moved while the job was running.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt): rebasing on main."
+            git pull --rebase origin main
+          done
+          echo '::error::Acceptance results could not be pushed after 3 attempts.'
+          exit 1
+
+      - name: Preserve execution logs
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: lab00-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/acceptance/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Fail when a case failed or is blocked
+        if: steps.acceptance.outputs.code == '1'
+        run: |
+          echo '::error::At least one acceptance case is FAIL or BLOCKED; see 03_test_results.md.'
+          exit 1

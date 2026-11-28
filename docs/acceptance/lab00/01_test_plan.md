@@ -38,6 +38,12 @@ uv run python scripts/preflight.py --profile all
 ```
 L’option `--extra dev` est obligatoire : Ruff et Pytest ne font pas partie des dépendances d’exécution et ne sont pas installés sans elle. `git status --short` doit ne rien afficher : une recette ne s’exécute pas sur un répertoire de travail modifié.
 
+Les cas automatisés (REC-001, 005, 007, 008) s’exécutent d’une seule commande, qui alimente ensuite les résultats, le registre des anomalies et le PV :
+```powershell
+uv run python scripts/run_acceptance.py
+```
+Le même traitement se lance depuis GitHub Actions avec le workflow « LAB 00 - Acceptance », sur un répertoire de travail propre. Les cas manuels (REC-002, 003, 004, 006, 009, 010) se saisissent dans `02_test_cases.yaml`, puis `uv run python scripts/run_acceptance.py --render-only` régénère les documents.
+
 Arrêter en cas d’échec. Ne pas exécuter de synchronisation concurrente (AN-010). La collecte réelle et la publication font l’objet de REC-008/009, après contrôle des droits et des prérequis.
 
 ## 6. Preuves

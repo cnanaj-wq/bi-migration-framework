@@ -340,7 +340,7 @@ def test_line_endings_and_indentation_are_preserved():
 
 def test_begin_marker_on_the_last_line_gets_a_line_break(monkeypatch):
     # Cannot happen with a well-formed pair; the guard keeps the output valid anyway.
-    monkeypatch.setattr(gp, 'marker_span', lambda original: (len(original), len(original)))
+    monkeypatch.setattr(gp, 'marker_span', lambda text, *markers: (len(text), len(text)))
     assert replace_section(BEGIN, 'new') == f'{BEGIN}\nnew\n'
 
 

@@ -1,3 +1,12 @@
+# Source de vérité des cas de recette LAB 00.
+#
+# mode: automated -> le verdict est calculé par scripts/run_acceptance.py à partir des
+#                    contrôles nommés dans "checks"; "result" et "evidence" sont ignorés.
+# mode absent     -> cas manuel: le validateur renseigne lui-même "result"
+#                    (NOT_RUN, PASS, FAIL, BLOCKED) et "evidence"; PASS et FAIL exigent
+#                    au moins une preuve.
+#
+# Après toute modification:  uv run python scripts/run_acceptance.py --render-only
 description: Cas de recette du socle LAB 00; résultats historiques distincts de la
   recette courante.
 version: 0.1.0
@@ -13,6 +22,10 @@ cases:
   priority: P0
   historical_status: PASS_HISTORIQUE
   historical_evidence: Commit initial 29a7335 et CI Ubuntu réussie
+  mode: automated
+  checks:
+  - lock
+  - preflight_local
   steps:
   - Vérifier git status, git rev-parse HEAD, uv sync --locked puis uv run python --version.
   acceptance_criteria:
@@ -85,6 +98,10 @@ cases:
   historical_status: PASS_HISTORIQUE
   historical_evidence: 62 Issues et 62 items; 59 créés en 709,54 s; run Apply 46073637878
     sans écriture
+  mode: automated
+  checks:
+  - preflight_remote
+  - sync_dry_run
   steps:
   - Contrôler les identifiants stables du YAML et des Issues/Project; relancer un
     Dry Run; consulter les preuves de reprise et de réconciliation.
@@ -124,6 +141,11 @@ cases:
     couverture lignes et branches 100 % (artefact pytest.log)
   notes: Aucun ticket LAB00 dédié à la qualité logicielle; rattachement à LAB00-005
     à confirmer par le responsable (AN-013).
+  mode: automated
+  checks:
+  - ruff_lint
+  - ruff_format
+  - pytest
   steps:
   - Exécuter Ruff et Pytest avec couverture de branches sur le SHA de recette; comparer
     au run 46091637355 si le SHA est 1076eef, sinon relancer la CI.
@@ -144,6 +166,9 @@ cases:
   historical_evidence: Publication locale PASS, 62/62, zéro avertissement, published=True
   notes: Aucun ticket LAB00 dédié à DP-001; rattachement à LAB00-005 à confirmer par
     le responsable (AN-013).
+  mode: automated
+  checks:
+  - dp001
   steps:
   - Exécuter le moteur sans publication puis --publish si PASS; contrôler contrat,
     snapshot, run_id, source_revision et rapports; vérifier un test négatif sans écrasement

@@ -1,0 +1,68 @@
+{
+  "lab": "LAB 00",
+  "started_at": "2026-11-28T08:49:48Z",
+  "sha": "c6dc3dedac626b881b2c444b85bcc28c45218e1d",
+  "dirty": true,
+  "cases": {
+    "REC-001": {
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "lock",
+          "outcome": "PASS",
+          "exit_code": 0
+        },
+        {
+          "name": "preflight_local",
+          "outcome": "PASS",
+          "exit_code": 0
+        }
+      ]
+    },
+    "REC-005": {
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "preflight_remote",
+          "outcome": "PASS",
+          "exit_code": 0
+        },
+        {
+          "name": "sync_dry_run",
+          "outcome": "PASS",
+          "exit_code": 0
+        }
+      ]
+    },
+    "REC-007": {
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "ruff_lint",
+          "outcome": "PASS",
+          "exit_code": 0
+        },
+        {
+          "name": "ruff_format",
+          "outcome": "PASS",
+          "exit_code": 0
+        },
+        {
+          "name": "pytest",
+          "outcome": "PASS",
+          "exit_code": 0
+        }
+      ]
+    },
+    "REC-008": {
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "dp001",
+          "outcome": "PASS",
+          "exit_code": 0
+        }
+      ]
+    }
+  }
+}

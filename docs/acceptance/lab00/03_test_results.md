@@ -1,23 +1,46 @@
 # Résultats de recette — LAB 00
 
-**Statut :** recette non exécutée sur une baseline unique.
-**SHA de recette :** à renseigner.
-**Date / exécutant :** à renseigner.
+Le tableau de bord et le tableau ci-dessous sont générés : ne pas les modifier à la main, tout ce qui se trouve entre les deux marqueurs est réécrit à chaque exécution.
 
-Les cas, leurs critères et leur état historique sont définis dans `02_test_cases.yaml`, qui fait foi. Ce tableau en est le résumé ; la cohérence des identifiants et des états est contrôlée par `tests/unit/test_acceptance_lab00.py`.
+- Lancer la recette (contrôles automatisés, puis régénération) : `uv run python scripts/run_acceptance.py`
+- Régénérer après avoir saisi un verdict manuel dans `02_test_cases.yaml` : `uv run python scripts/run_acceptance.py --render-only`
 
-| Cas | État historique | Preuve disponible | Résultat de recette |
-|---|---|---|---|
-| REC-001 | PASS_HISTORIQUE | Commit initial 29a7335 et CI Ubuntu réussie | À exécuter |
-| REC-002 | A_VALIDER | D0, C1 et C2 présents ; aucune vue C3 dans le dépôt (AN-008) | À exécuter |
-| REC-003 | A_VALIDER | BR, FR, NFR et glossaire rédigés | À exécuter |
-| REC-004 | A_VALIDER | ADR-015 seul ADR présent (AN-008) | À exécuter |
-| REC-005 | PASS_HISTORIQUE | 62 Issues et 62 items ; 59 créés en 709,54 s ; run Apply 46073637878 sans écriture | À exécuter |
-| REC-006 | A_VALIDER | RTM et critères d’acceptation vides, 0 octet (AN-008) | À exécuter |
-| REC-007 | PASS_HISTORIQUE | CI 46091637355 sur 1076eef : 279 tests, couverture 100 % | À exécuter |
-| REC-008 | PASS_HISTORIQUE | Publication locale PASS, 62/62, zéro avertissement, published=True | À exécuter |
-| REC-009 | PARTIEL | Trois runs manuels réussis, commit automatique 778a3df ; aucun run planifié observé | À exécuter |
-| REC-010 | A_VALIDER | PAT classic et secret configurés ; risques résiduels AN-004 à AN-007 | À exécuter |
+Les cas automatisés tirent leur verdict des contrôles exécutés. Les cas manuels gardent le verdict saisi par le validateur ; le script ne décide jamais à sa place.
+
+<!-- BEGIN:LAB00_ACCEPTANCE -->
+![LAB 00 — Acceptance Dashboard](acceptance_dashboard.svg "Recette LAB 00 : 4 PASS, 0 FAIL, 0 BLOCKED, 6 NOT RUN.")
+
+**Baseline :** SHA `c6dc3dedac62` · 2026-11-28T08:49:48Z · répertoire de travail modifié
+
+| Cas | Titre | Mode | Verdict | Preuve |
+| --- | --- | --- | --- | --- |
+| REC-001 | Python &amp; Git Foundation | automatisé | PASS | lock: PASS, preflight_local: PASS |
+| REC-002 | Solution Architecture | manuel | NOT RUN | — |
+| REC-003 | Requirements Engineering | manuel | NOT RUN | — |
+| REC-004 | Architecture Decisions | manuel | NOT RUN | — |
+| REC-005 | Project Management as Code | automatisé | PASS | preflight_remote: PASS, sync_dry_run: PASS |
+| REC-006 | Requirements Traceability &amp; MVP | manuel | NOT RUN | — |
+| REC-007 | Quality Engineering | automatisé | PASS | ruff_lint: PASS, ruff_format: PASS, pytest: PASS |
+| REC-008 | Data Product DP-001 | automatisé | PASS | dp001: PASS |
+| REC-009 | Dynamic README | manuel | NOT RUN | — |
+| REC-010 | Security &amp; Governance | manuel | NOT RUN | — |
+<!-- END:LAB00_ACCEPTANCE -->
+
+## État avant recette
+Constats relevés le 28/11/2026, avant toute exécution ; ils ne valent pas verdict.
+
+| Cas | État historique | Preuve disponible |
+|---|---|---|
+| REC-001 | PASS_HISTORIQUE | Commit initial 29a7335 et CI Ubuntu réussie |
+| REC-002 | A_VALIDER | D0, C1 et C2 présents ; aucune vue C3 dans le dépôt (AN-008) |
+| REC-003 | A_VALIDER | BR, FR, NFR et glossaire rédigés |
+| REC-004 | A_VALIDER | ADR-015 seul ADR présent (AN-008) |
+| REC-005 | PASS_HISTORIQUE | 62 Issues et 62 items ; 59 créés en 709,54 s ; run Apply 46073637878 sans écriture |
+| REC-006 | A_VALIDER | RTM et critères d’acceptation vides, 0 octet (AN-008) |
+| REC-007 | PASS_HISTORIQUE | CI 46091637355 sur 1076eef : 279 tests, couverture 100 % |
+| REC-008 | PASS_HISTORIQUE | Publication locale PASS, 62/62, zéro avertissement, published=True |
+| REC-009 | PARTIEL | Trois runs manuels réussis, commit automatique 778a3df ; aucun run planifié observé |
+| REC-010 | A_VALIDER | PAT classic et secret configurés ; risques résiduels AN-004 à AN-007 |
 
 ## Preuves de CI
 Vérifiées sur GitHub le 28/11/2026.
@@ -26,7 +49,7 @@ Vérifiées sur GitHub le 28/11/2026.
 - [Run de reporting 46090047597](https://github.com/cnanaj-wq/bi-migration-framework/actions/runs/46090047597) (n°3) : succès sur le SHA `b163b34`, déclenchement manuel.
 - Capture `20_lab00_final_quality_gate.png` : citée comme preuve visuelle mais absente du dépôt (AN-011).
 
-## Fiche de résultat à dupliquer pour chaque cas
+## Fiche de résultat à dupliquer pour chaque cas manuel
 - ID / SHA / date :
 - Commande ou action :
 - Attendu / observé :

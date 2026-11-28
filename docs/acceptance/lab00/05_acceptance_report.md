@@ -4,16 +4,21 @@
 **Statut :** PROJET — NON SIGNÉ  
 **Décision :** EN ATTENTE (aucune clôture autorisée par ce document)
 
-## Baseline de recette
-- SHA : à renseigner
-- Date : à renseigner
+## Synthèse de recette
+Section générée par `scripts/run_acceptance.py` : ne pas la modifier à la main. Elle rapporte des faits ; la décision reste celle du validateur.
+
+<!-- BEGIN:LAB00_ACCEPTANCE_SUMMARY -->
+- Baseline : SHA `c6dc3dedac62` · 2026-11-28T08:49:48Z · répertoire de travail modifié
+- Cas exécutés : 4 / 10
+- PASS / FAIL / BLOCKED / NOT RUN : 4 / 0 / 0 / 6
+- Tickets dont tous les cas sont PASS : 1 / 6 (LAB00-001)
+- Anomalies automatiques ouvertes : 0
+- Condition de clôture sans réserve : non remplie (6 cas non exécuté(s) ; exécution automatisée absente ou hors d’un répertoire de travail propre)
+<!-- END:LAB00_ACCEPTANCE_SUMMARY -->
+
+## Compléments à renseigner par le validateur
 - Exécutant / validateur : à renseigner
 - Runs CI / reporting : à renseigner
-
-## Résultats
-- Cas exécutés : à renseigner / 10
-- PASS / FAIL / BLOCKED / NOT_RUN : à renseigner
-- Tickets LAB00 validés : à renseigner / 6
 - Nombre de tests et couverture lignes/branches : à renseigner sur le SHA de recette
 - Complétude DP-001 et avertissements : à renseigner
 
