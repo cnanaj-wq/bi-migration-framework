@@ -12,18 +12,18 @@ Les cas automatisés tirent leur verdict des contrôles exécutés. Les cas manu
 
 **Baseline :** SHA `cda5b66c6814` · 2026-11-28T08:57:01Z · répertoire de travail propre
 
-| Cas | Titre | Mode | Verdict | Preuve |
-| --- | --- | --- | --- | --- |
-| REC-001 | Python &amp; Git Foundation | automatisé | PASS | lock: PASS, preflight_local: PASS |
-| REC-002 | Solution Architecture | manuel | NOT RUN | — |
-| REC-003 | Requirements Engineering | manuel | NOT RUN | — |
-| REC-004 | Architecture Decisions | manuel | NOT RUN | — |
-| REC-005 | Project Management as Code | automatisé | PASS | preflight_remote: PASS, sync_dry_run: PASS |
-| REC-006 | Requirements Traceability &amp; MVP | manuel | NOT RUN | — |
-| REC-007 | Quality Engineering | automatisé | PASS | ruff_lint: PASS, ruff_format: PASS, pytest: PASS |
-| REC-008 | Data Product DP-001 | automatisé | PASS | dp001: PASS |
-| REC-009 | Dynamic README | manuel | NOT RUN | — |
-| REC-010 | Security &amp; Governance | manuel | NOT RUN | — |
+| Cas | Titre | Acceptance criteria | Validation | Verdict | Preuve |
+| --- | --- | --- | --- | --- | --- |
+| REC-001 | Python &amp; Git Foundation | Installation reproductible depuis un checkout propre; commit et configuration identifiés. | Automatisée | PASS | lock: PASS, preflight_local: PASS |
+| REC-002 | Solution Architecture | Trois vues intégrées, cohérentes et décisions structurantes documentées. | Humaine | NOT RUN | — |
+| REC-003 | Requirements Engineering | Exigences identifiées, non ambiguës, vérifiables; versions approuvées identifiées. | Humaine | NOT RUN | — |
+| REC-004 | Architecture Decisions | ADR individuels et diagrammes référencés disponibles; décisions ouvertes explicitement suivies. | Humaine | NOT RUN | — |
+| REC-005 | Project Management as Code | Même ensemble d’identifiants, aucun doublon, statuts préservés, aucune écriture en simulation. | Automatisée | PASS | preflight_remote: PASS, sync_dry_run: PASS |
+| REC-006 | Requirements Traceability &amp; MVP | Toutes les exigences MVP ont un test et un critère; hors périmètre et écarts documentés. | Humaine | NOT RUN | — |
+| REC-007 | Quality Engineering | Lint/format conformes, tous tests verts, couverture lignes et branches à 100 % selon seuil actuel. | Automatisée | PASS | ruff_lint: PASS, ruff_format: PASS, pytest: PASS |
+| REC-008 | Data Product DP-001 | Snapshot conforme, 62/62 pour baseline, aucun doublon, blocage sur erreur critique, traçabilité et confidentialité. | Automatisée | PASS | dp001: PASS |
+| REC-009 | Dynamic README | Changement de statut répercuté, source horodatée, SVG publié, actualisation planifiée confirmée ou réserve acceptée. | Humaine | NOT RUN | — |
+| REC-010 | Security &amp; Governance | Aucun secret exposé; risques critiques traités ou décision explicite de non-clôture; risques résiduels acceptés et suivis. | Humaine | NOT RUN | — |
 <!-- END:LAB00_ACCEPTANCE -->
 
 ## État avant recette

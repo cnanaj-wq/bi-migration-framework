@@ -1,91 +1,151 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="588" viewBox="0 0 920 588" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="776" viewBox="0 0 1120 776" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title id="t">LAB 00 — Acceptance Dashboard</title>
 <desc id="d">Recette LAB 00 : 4 PASS, 0 FAIL, 0 BLOCKED, 6 NOT RUN.</desc>
-<rect x="0.5" y="0.5" width="919" height="587" rx="12" fill="#fcfcfb" stroke="#e1e0d9"/>
+<rect x="0.5" y="0.5" width="1119" height="775" rx="12" fill="#fcfcfb" stroke="#e1e0d9"/>
 <text x="28" y="46" font-size="18" font-weight="600" fill="#0b0b0b" text-anchor="start">LAB 00 — Acceptance Dashboard</text>
 <text x="28" y="68" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">10 cas de recette · dernière exécution automatisée : 2026-11-28T08:57:01Z</text>
-<rect x="28" y="88" width="204" height="84" rx="8" fill="#f4f4f1"/>
+<rect x="28" y="88" width="254" height="84" rx="8" fill="#f4f4f1"/>
 <text x="44" y="114" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">PASS</text>
 <circle cx="54" cy="142" r="9" fill="#0ca30c"/>
 <path d="M50 142 l3 3 l5.5 -5.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="74" y="152" font-size="26" font-weight="600" fill="#0b0b0b" text-anchor="start">4</text>
-<rect x="248" y="88" width="204" height="84" rx="8" fill="#f4f4f1"/>
-<text x="264" y="114" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">FAIL</text>
-<circle cx="274" cy="142" r="9" fill="#d03b3b"/>
-<path d="M270.5 138.5 l7 7 M277.5 138.5 l-7 7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="294" y="152" font-size="26" font-weight="600" fill="#0b0b0b" text-anchor="start">0</text>
-<rect x="468" y="88" width="204" height="84" rx="8" fill="#f4f4f1"/>
-<text x="484" y="114" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">BLOCKED</text>
-<circle cx="494" cy="142" r="9" fill="#ec835a"/>
-<path d="M489.5 142 h9" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="514" y="152" font-size="26" font-weight="600" fill="#0b0b0b" text-anchor="start">0</text>
-<rect x="688" y="88" width="204" height="84" rx="8" fill="#f4f4f1"/>
-<text x="704" y="114" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">NOT RUN</text>
-<circle cx="714" cy="142" r="8" fill="none" stroke="#6f6e69" stroke-width="2"/>
-<text x="734" y="152" font-size="26" font-weight="600" fill="#0b0b0b" text-anchor="start">6</text>
-<rect x="28" y="204" width="864" height="1" rx="0" fill="#e1e0d9"/>
-<circle cx="38" cy="221" r="9" fill="#0ca30c"/>
-<path d="M34 221 l3 3 l5.5 -5.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="58" y="225" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-001</text>
-<text x="132" y="225" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Python &amp; Git Foundation</text>
-<text x="640" y="225" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">automatisé</text>
-<text x="892" y="225" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">PASS</text>
-<rect x="28" y="238" width="864" height="1" rx="0" fill="#e1e0d9"/>
-<circle cx="38" cy="255" r="8" fill="none" stroke="#6f6e69" stroke-width="2"/>
-<text x="58" y="259" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-002</text>
-<text x="132" y="259" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Solution Architecture</text>
-<text x="640" y="259" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">manuel</text>
-<text x="892" y="259" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">NOT RUN</text>
-<rect x="28" y="272" width="864" height="1" rx="0" fill="#e1e0d9"/>
-<circle cx="38" cy="289" r="8" fill="none" stroke="#6f6e69" stroke-width="2"/>
-<text x="58" y="293" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-003</text>
-<text x="132" y="293" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Requirements Engineering</text>
-<text x="640" y="293" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">manuel</text>
-<text x="892" y="293" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">NOT RUN</text>
-<rect x="28" y="306" width="864" height="1" rx="0" fill="#e1e0d9"/>
-<circle cx="38" cy="323" r="8" fill="none" stroke="#6f6e69" stroke-width="2"/>
-<text x="58" y="327" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-004</text>
-<text x="132" y="327" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Architecture Decisions</text>
-<text x="640" y="327" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">manuel</text>
-<text x="892" y="327" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">NOT RUN</text>
-<rect x="28" y="340" width="864" height="1" rx="0" fill="#e1e0d9"/>
-<circle cx="38" cy="357" r="9" fill="#0ca30c"/>
-<path d="M34 357 l3 3 l5.5 -5.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="58" y="361" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-005</text>
-<text x="132" y="361" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Project Management as Code</text>
-<text x="640" y="361" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">automatisé</text>
-<text x="892" y="361" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">PASS</text>
-<rect x="28" y="374" width="864" height="1" rx="0" fill="#e1e0d9"/>
-<circle cx="38" cy="391" r="8" fill="none" stroke="#6f6e69" stroke-width="2"/>
-<text x="58" y="395" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-006</text>
-<text x="132" y="395" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Requirements Traceability &amp; MVP</text>
-<text x="640" y="395" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">manuel</text>
-<text x="892" y="395" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">NOT RUN</text>
-<rect x="28" y="408" width="864" height="1" rx="0" fill="#e1e0d9"/>
-<circle cx="38" cy="425" r="9" fill="#0ca30c"/>
-<path d="M34 425 l3 3 l5.5 -5.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="58" y="429" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-007</text>
-<text x="132" y="429" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Quality Engineering</text>
-<text x="640" y="429" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">automatisé</text>
-<text x="892" y="429" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">PASS</text>
-<rect x="28" y="442" width="864" height="1" rx="0" fill="#e1e0d9"/>
-<circle cx="38" cy="459" r="9" fill="#0ca30c"/>
-<path d="M34 459 l3 3 l5.5 -5.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="58" y="463" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-008</text>
-<text x="132" y="463" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Data Product DP-001</text>
-<text x="640" y="463" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">automatisé</text>
-<text x="892" y="463" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">PASS</text>
-<rect x="28" y="476" width="864" height="1" rx="0" fill="#e1e0d9"/>
-<circle cx="38" cy="493" r="8" fill="none" stroke="#6f6e69" stroke-width="2"/>
-<text x="58" y="497" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-009</text>
-<text x="132" y="497" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Dynamic README</text>
-<text x="640" y="497" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">manuel</text>
-<text x="892" y="497" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">NOT RUN</text>
-<rect x="28" y="510" width="864" height="1" rx="0" fill="#e1e0d9"/>
-<circle cx="38" cy="527" r="8" fill="none" stroke="#6f6e69" stroke-width="2"/>
-<text x="58" y="531" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-010</text>
-<text x="132" y="531" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Security &amp; Governance</text>
-<text x="640" y="531" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">manuel</text>
-<text x="892" y="531" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">NOT RUN</text>
-<text x="28" y="570" font-size="12" font-weight="400" fill="#6f6e69" text-anchor="start">Source : 02_test_cases.yaml et acceptance_run.json</text>
+<rect x="298" y="88" width="254" height="84" rx="8" fill="#f4f4f1"/>
+<text x="314" y="114" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">FAIL</text>
+<circle cx="324" cy="142" r="9" fill="#d03b3b"/>
+<path d="M320.5 138.5 l7 7 M327.5 138.5 l-7 7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="344" y="152" font-size="26" font-weight="600" fill="#0b0b0b" text-anchor="start">0</text>
+<rect x="568" y="88" width="254" height="84" rx="8" fill="#f4f4f1"/>
+<text x="584" y="114" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">BLOCKED</text>
+<circle cx="594" cy="142" r="9" fill="#ec835a"/>
+<path d="M589.5 142 h9" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="614" y="152" font-size="26" font-weight="600" fill="#0b0b0b" text-anchor="start">0</text>
+<rect x="838" y="88" width="254" height="84" rx="8" fill="#f4f4f1"/>
+<text x="854" y="114" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">NOT RUN</text>
+<circle cx="864" cy="142" r="8" fill="none" stroke="#6f6e69" stroke-width="2"/>
+<text x="884" y="152" font-size="26" font-weight="600" fill="#0b0b0b" text-anchor="start">6</text>
+<path d="M37 198 l-5 7 h4 l-1 5 l5 -7 h-4 z" fill="#2a78d6"/>
+<text x="52" y="208" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">Validation automatisée</text>
+<text x="552" y="208" font-size="12" font-weight="400" fill="#52514e" text-anchor="end">4 / 4 cas avec verdict</text>
+<rect x="28" y="220" width="524" height="6" rx="3" fill="#e1e0d9"/>
+<rect x="28" y="220" width="524" height="6" rx="3" fill="#2a78d6"/>
+<circle cx="576" cy="201" r="2.6" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M571 210 a5 5 0 0 1 10 0" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="592" y="208" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">Validation humaine</text>
+<text x="1092" y="208" font-size="12" font-weight="400" fill="#52514e" text-anchor="end">0 / 6 cas avec verdict</text>
+<rect x="568" y="220" width="524" height="6" rx="3" fill="#e1e0d9"/>
+<text x="58" y="262" font-size="11" font-weight="400" fill="#6f6e69" text-anchor="start">Cas</text>
+<text x="132" y="262" font-size="11" font-weight="400" fill="#6f6e69" text-anchor="start">Titre</text>
+<text x="350" y="262" font-size="11" font-weight="400" fill="#6f6e69" text-anchor="start">Acceptance criteria</text>
+<text x="872" y="262" font-size="11" font-weight="400" fill="#6f6e69" text-anchor="start">Validation</text>
+<text x="1092" y="262" font-size="11" font-weight="400" fill="#6f6e69" text-anchor="end">Verdict</text>
+<rect x="28" y="272" width="1064" height="1" rx="0" fill="#e1e0d9"/>
+<circle cx="38" cy="295" r="9" fill="#0ca30c"/>
+<path d="M34 295 l3 3 l5.5 -5.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="58" y="299" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-001</text>
+<text x="132" y="299" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Python &amp; Git Foundation</text>
+<text x="350" y="291.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">Installation reproductible depuis un checkout propre; commit et</text>
+<text x="350" y="306.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">configuration identifiés.</text>
+<rect x="872" y="284" width="112" height="22" rx="11" fill="#f4f4f1"/>
+<path d="M888 289 l-5 7 h4 l-1 5 l5 -7 h-4 z" fill="#2a78d6"/>
+<text x="900" y="299" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Automatisée</text>
+<text x="1092" y="299" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">PASS</text>
+<rect x="28" y="318" width="1064" height="1" rx="0" fill="#e1e0d9"/>
+<circle cx="38" cy="341" r="8" fill="none" stroke="#6f6e69" stroke-width="2"/>
+<text x="58" y="345" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-002</text>
+<text x="132" y="345" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Solution Architecture</text>
+<text x="350" y="345" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">Trois vues intégrées, cohérentes et décisions structurantes documentées.</text>
+<rect x="872" y="330" width="112" height="22" rx="11" fill="#fcfcfb" stroke="#6f6e69"/>
+<circle cx="887" cy="338" r="2.6" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M882 347 a5 5 0 0 1 10 0" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="900" y="345" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Humaine</text>
+<text x="1092" y="345" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">NOT RUN</text>
+<rect x="28" y="364" width="1064" height="1" rx="0" fill="#e1e0d9"/>
+<circle cx="38" cy="387" r="8" fill="none" stroke="#6f6e69" stroke-width="2"/>
+<text x="58" y="391" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-003</text>
+<text x="132" y="391" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Requirements Engineering</text>
+<text x="350" y="383.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">Exigences identifiées, non ambiguës, vérifiables; versions approuvées</text>
+<text x="350" y="398.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">identifiées.</text>
+<rect x="872" y="376" width="112" height="22" rx="11" fill="#fcfcfb" stroke="#6f6e69"/>
+<circle cx="887" cy="384" r="2.6" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M882 393 a5 5 0 0 1 10 0" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="900" y="391" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Humaine</text>
+<text x="1092" y="391" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">NOT RUN</text>
+<rect x="28" y="410" width="1064" height="1" rx="0" fill="#e1e0d9"/>
+<circle cx="38" cy="433" r="8" fill="none" stroke="#6f6e69" stroke-width="2"/>
+<text x="58" y="437" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-004</text>
+<text x="132" y="437" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Architecture Decisions</text>
+<text x="350" y="429.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">ADR individuels et diagrammes référencés disponibles; décisions ouvertes</text>
+<text x="350" y="444.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">explicitement suivies.</text>
+<rect x="872" y="422" width="112" height="22" rx="11" fill="#fcfcfb" stroke="#6f6e69"/>
+<circle cx="887" cy="430" r="2.6" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M882 439 a5 5 0 0 1 10 0" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="900" y="437" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Humaine</text>
+<text x="1092" y="437" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">NOT RUN</text>
+<rect x="28" y="456" width="1064" height="1" rx="0" fill="#e1e0d9"/>
+<circle cx="38" cy="479" r="9" fill="#0ca30c"/>
+<path d="M34 479 l3 3 l5.5 -5.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="58" y="483" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-005</text>
+<text x="132" y="483" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Project Management as Code</text>
+<text x="350" y="475.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">Même ensemble d’identifiants, aucun doublon, statuts préservés, aucune</text>
+<text x="350" y="490.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">écriture en simulation.</text>
+<rect x="872" y="468" width="112" height="22" rx="11" fill="#f4f4f1"/>
+<path d="M888 473 l-5 7 h4 l-1 5 l5 -7 h-4 z" fill="#2a78d6"/>
+<text x="900" y="483" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Automatisée</text>
+<text x="1092" y="483" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">PASS</text>
+<rect x="28" y="502" width="1064" height="1" rx="0" fill="#e1e0d9"/>
+<circle cx="38" cy="525" r="8" fill="none" stroke="#6f6e69" stroke-width="2"/>
+<text x="58" y="529" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-006</text>
+<text x="132" y="529" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Requirements Traceability &amp; MVP</text>
+<text x="350" y="521.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">Toutes les exigences MVP ont un test et un critère; hors périmètre et</text>
+<text x="350" y="536.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">écarts documentés.</text>
+<rect x="872" y="514" width="112" height="22" rx="11" fill="#fcfcfb" stroke="#6f6e69"/>
+<circle cx="887" cy="522" r="2.6" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M882 531 a5 5 0 0 1 10 0" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="900" y="529" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Humaine</text>
+<text x="1092" y="529" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">NOT RUN</text>
+<rect x="28" y="548" width="1064" height="1" rx="0" fill="#e1e0d9"/>
+<circle cx="38" cy="571" r="9" fill="#0ca30c"/>
+<path d="M34 571 l3 3 l5.5 -5.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="58" y="575" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-007</text>
+<text x="132" y="575" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Quality Engineering</text>
+<text x="350" y="567.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">Lint/format conformes, tous tests verts, couverture lignes et branches à</text>
+<text x="350" y="582.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">100 % selon seuil actuel.</text>
+<rect x="872" y="560" width="112" height="22" rx="11" fill="#f4f4f1"/>
+<path d="M888 565 l-5 7 h4 l-1 5 l5 -7 h-4 z" fill="#2a78d6"/>
+<text x="900" y="575" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Automatisée</text>
+<text x="1092" y="575" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">PASS</text>
+<rect x="28" y="594" width="1064" height="1" rx="0" fill="#e1e0d9"/>
+<circle cx="38" cy="617" r="9" fill="#0ca30c"/>
+<path d="M34 617 l3 3 l5.5 -5.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="58" y="621" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-008</text>
+<text x="132" y="621" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Data Product DP-001</text>
+<text x="350" y="613.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">Snapshot conforme, 62/62 pour baseline, aucun doublon, blocage sur</text>
+<text x="350" y="628.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">erreur critique, traçabilité et confidentialité.</text>
+<rect x="872" y="606" width="112" height="22" rx="11" fill="#f4f4f1"/>
+<path d="M888 611 l-5 7 h4 l-1 5 l5 -7 h-4 z" fill="#2a78d6"/>
+<text x="900" y="621" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Automatisée</text>
+<text x="1092" y="621" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">PASS</text>
+<rect x="28" y="640" width="1064" height="1" rx="0" fill="#e1e0d9"/>
+<circle cx="38" cy="663" r="8" fill="none" stroke="#6f6e69" stroke-width="2"/>
+<text x="58" y="667" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-009</text>
+<text x="132" y="667" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Dynamic README</text>
+<text x="350" y="659.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">Changement de statut répercuté, source horodatée, SVG publié,</text>
+<text x="350" y="674.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">actualisation planifiée confirmée ou réserve acceptée.</text>
+<rect x="872" y="652" width="112" height="22" rx="11" fill="#fcfcfb" stroke="#6f6e69"/>
+<circle cx="887" cy="660" r="2.6" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M882 669 a5 5 0 0 1 10 0" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="900" y="667" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Humaine</text>
+<text x="1092" y="667" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">NOT RUN</text>
+<rect x="28" y="686" width="1064" height="1" rx="0" fill="#e1e0d9"/>
+<circle cx="38" cy="709" r="8" fill="none" stroke="#6f6e69" stroke-width="2"/>
+<text x="58" y="713" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">REC-010</text>
+<text x="132" y="713" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Security &amp; Governance</text>
+<text x="350" y="705.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">Aucun secret exposé; risques critiques traités ou décision explicite de</text>
+<text x="350" y="720.5" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">non-clôture; risques résiduels acceptés et suivis.</text>
+<rect x="872" y="698" width="112" height="22" rx="11" fill="#fcfcfb" stroke="#6f6e69"/>
+<circle cx="887" cy="706" r="2.6" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M882 715 a5 5 0 0 1 10 0" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="900" y="713" font-size="12" font-weight="400" fill="#0b0b0b" text-anchor="start">Humaine</text>
+<text x="1092" y="713" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">NOT RUN</text>
+<text x="28" y="758" font-size="12" font-weight="400" fill="#6f6e69" text-anchor="start">Source : 02_test_cases.yaml et acceptance_run.json</text>
 </svg>

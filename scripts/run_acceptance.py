@@ -46,7 +46,8 @@ PASS, FAIL, BLOCKED, NOT_RUN, SKIPPED = 'PASS', 'FAIL', 'BLOCKED', 'NOT_RUN', 'S
 VERDICTS = (PASS, FAIL, BLOCKED, NOT_RUN)
 NEEDS_EVIDENCE = (PASS, FAIL)
 AUTOMATED, MANUAL = 'automated', 'manual'
-MODES = {AUTOMATED: 'automatisé', MANUAL: 'manuel'}
+MODES = {AUTOMATED: 'automatisée', MANUAL: 'humaine'}
+NO_CRITERIA = '—'
 PY = sys.executable
 
 # name -> command. Every command is read-only for GitHub; dp001 publishes a local snapshot only.
@@ -63,14 +64,21 @@ CHECKS = {
 
 # Status colours are reserved for status and always come with an icon and a word.
 STATUS_COLOURS = {PASS: '#0ca30c', FAIL: '#d03b3b', BLOCKED: '#ec835a'}
-WIDTH = 920
+WIDTH = 1120
 PAD = 28
 TILE_TOP = 88
 TILE_HEIGHT = 84
 TILE_GAP = 16
-LIST_TOP = 204
-ROW = 34
-TITLE_CHARS = 52
+PROGRESS_TOP = 196
+HEADER_TOP = 262
+LIST_TOP = 272
+ROW = 46
+TITLE_CHARS = 32
+CRITERIA_CHARS = 72
+CRITERIA_LINES = 2
+# Column origins of the case list.
+COL_ID, COL_TITLE, COL_CRITERIA, COL_MODE = PAD + 30, PAD + 104, 350, 872
+BADGE_WIDTH = 112
 
 
 class AcceptanceError(ValueError):
@@ -217,10 +225,25 @@ def resolve(cases, record):
         else:
             verdict = case['result']
             evidence = ' ; '.join(str(item) for item in case['evidence'])
+        criteria = case.get('acceptance_criteria')
+        criteria = criteria if isinstance(criteria, list) else []
         rows.append(
-            dict(id=case['id'], title=case['title'], mode=mode, verdict=verdict, evidence=evidence)
+            dict(
+                id=case['id'],
+                title=case['title'],
+                mode=mode,
+                verdict=verdict,
+                evidence=evidence,
+                criteria=' ; '.join(str(item) for item in criteria),
+            )
         )
     return rows
+
+
+def progress(rows, mode):
+    """(cases with a verdict, cases) for one validation mode."""
+    mine = [row for row in rows if row['mode'] == mode]
+    return sum(row['verdict'] != NOT_RUN for row in mine), len(mine)
 
 
 def counts(rows):
@@ -269,8 +292,66 @@ def icon(cx, cy, verdict, c):
     ]
 
 
+def wrap(text, limit, lines=CRITERIA_LINES):
+    """Greedy word wrap on at most `lines` lines; the last one is shortened if needed."""
+    out, current = [], ''
+    for token in text.split():
+        candidate = f'{current} {token}'.strip()
+        if current and len(candidate) > limit:
+            out.append(current)
+            current = token
+        else:
+            current = candidate
+    out.append(current)
+    if len(out) > lines:
+        out = [*out[: lines - 1], ' '.join(out[lines - 1 :])]
+    return [gp.clip(line, limit) for line in out]
+
+
+def mode_mark(cx, cy, mode, c):
+    """Who validates: a filled bolt for the automated run, an outlined person for a human."""
+    if mode == AUTOMATED:
+        bolt = f'M{gp.num(cx + 1)} {gp.num(cy - 6)} l-5 7 h4 l-1 5 l5 -7 h-4 z'
+        return [f'<path d="{bolt}" fill="{c["series"]}"/>']
+    body = f'M{gp.num(cx - 5)} {gp.num(cy + 6)} a5 5 0 0 1 10 0'
+    stroke = f'fill="none" stroke="{c["ink"]}" stroke-width="1.6" stroke-linecap="round"'
+    return [
+        f'<circle cx="{gp.num(cx)}" cy="{gp.num(cy - 3)}" r="2.6" {stroke}/>',
+        f'<path d="{body}" {stroke}/>',
+    ]
+
+
+def badge(x, middle, mode, c):
+    """Validation pill: filled for automated, outlined for human, always with icon and word."""
+    fill, stroke = (c['tile'], None) if mode == AUTOMATED else (c['surface'], c['muted'])
+    return [
+        gp.box(x, middle - 11, BADGE_WIDTH, 22, fill, radius=11, stroke=stroke),
+        *mode_mark(x + 15, middle, mode, c),
+        gp.label(x + 28, middle + 4, MODES[mode].capitalize(), c['ink']),
+    ]
+
+
+def progress_blocks(rows, c):
+    """Two meters: how many automated and how many human cases already have a verdict."""
+    width = (WIDTH - 2 * PAD - TILE_GAP) / 2
+    parts = []
+    for index, mode in enumerate((AUTOMATED, MANUAL)):
+        x = PAD + index * (width + TILE_GAP)
+        done, total = progress(rows, mode)
+        parts += mode_mark(x + 8, PROGRESS_TOP + 8, mode, c)
+        title = f'Validation {MODES[mode]}'
+        parts.append(gp.label(x + 24, PROGRESS_TOP + 12, title, c['ink'], weight=600))
+        status = f'{done} / {total} cas avec verdict'
+        parts.append(gp.label(x + width, PROGRESS_TOP + 12, status, c['secondary'], anchor='end'))
+        parts.append(gp.box(x, PROGRESS_TOP + 24, width, 6, c['track'], radius=3))
+        if done:
+            filled = width * done / total
+            parts.append(gp.box(x, PROGRESS_TOP + 24, filled, 6, c['series'], radius=3))
+    return parts
+
+
 def dashboard(rows, record):
-    """Standalone SVG: verdict counters, then one line per case."""
+    """Standalone SVG: verdict counters, validation meters, then one line per case."""
     c = gp.THEMES[gp.THEME]
     totals = counts(rows)
     height = LIST_TOP + len(rows) * ROW + 44
@@ -295,14 +376,23 @@ def dashboard(rows, record):
         parts.append(
             gp.label(x + 46, TILE_TOP + 64, totals[verdict], c['ink'], size=26, weight=600)
         )
+    parts += progress_blocks(rows, c)
+    headers = ((COL_ID, 'Cas'), (COL_TITLE, 'Titre'), (COL_CRITERIA, 'Acceptance criteria'))
+    parts += [gp.label(x, HEADER_TOP, text, c['muted'], size=11) for x, text in headers]
+    parts.append(gp.label(COL_MODE, HEADER_TOP, 'Validation', c['muted'], size=11))
+    parts.append(gp.label(WIDTH - PAD, HEADER_TOP, 'Verdict', c['muted'], size=11, anchor='end'))
     for index, row in enumerate(rows):
         top = LIST_TOP + index * ROW
         middle = top + ROW / 2
         parts.append(gp.box(PAD, top, WIDTH - 2 * PAD, 1, c['track'], radius=0))
         parts += icon(PAD + 10, middle, row['verdict'], c)
-        parts.append(gp.label(PAD + 30, middle + 4, row['id'], c['ink'], weight=600))
-        parts.append(gp.label(PAD + 104, middle + 4, gp.clip(row['title'], TITLE_CHARS), c['ink']))
-        parts.append(gp.label(640, middle + 4, MODES[row['mode']], c['secondary']))
+        parts.append(gp.label(COL_ID, middle + 4, row['id'], c['ink'], weight=600))
+        parts.append(gp.label(COL_TITLE, middle + 4, gp.clip(row['title'], TITLE_CHARS), c['ink']))
+        criteria = wrap(row['criteria'] or NO_CRITERIA, CRITERIA_CHARS)
+        first = middle + 4 - 7.5 * (len(criteria) - 1)
+        for line, text in enumerate(criteria):
+            parts.append(gp.label(COL_CRITERIA, first + 15 * line, text, c['secondary']))
+        parts += badge(COL_MODE, middle, row['mode'], c)
         verdict = word(row['verdict'])
         parts.append(gp.label(WIDTH - PAD, middle + 4, verdict, c['ink'], weight=600, anchor='end'))
     footer = f'Source : 02_test_cases.yaml et {RECORD.name}'
@@ -320,11 +410,18 @@ def section(rows, record):
         '',
         f'**Baseline :** {baseline(record)}',
         '',
-        '| Cas | Titre | Mode | Verdict | Preuve |',
-        '| --- | --- | --- | --- | --- |',
+        '| Cas | Titre | Acceptance criteria | Validation | Verdict | Preuve |',
+        '| --- | --- | --- | --- | --- | --- |',
     ]
     for row in rows:
-        cells = (row['id'], row['title'], MODES[row['mode']], word(row['verdict']), row['evidence'])
+        cells = (
+            row['id'],
+            row['title'],
+            row['criteria'],
+            MODES[row['mode']].capitalize(),
+            word(row['verdict']),
+            row['evidence'],
+        )
         lines.append('| ' + ' | '.join(gp.safe(cell) or '—' for cell in cells) + ' |')
     return '\n'.join(lines) + '\n'
 

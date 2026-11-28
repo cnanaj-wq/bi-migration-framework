@@ -305,7 +305,7 @@ def test_dashboard_shows_counters_and_every_case(cases, pack):
     assert '4 cas de recette · dernière exécution automatisée : 2026-11-28T01:30:00Z' in found
     # Counter tiles: label then value, in the fixed verdict order.
     assert found[2:10] == ['PASS', '2', 'FAIL', '0', 'BLOCKED', '1', 'NOT RUN', '1']
-    for expected in ('REC-001', 'Title REC-004', 'automatisé', 'manuel'):
+    for expected in ('REC-001', 'Title REC-004', 'Automatisée', 'Humaine'):
         assert expected in found
     assert found.count('BLOCKED') == 2 and found.count('NOT RUN') == 2
     assert ra.STATUS_COLOURS['BLOCKED'] in svg and ra.STATUS_COLOURS['PASS'] in svg
@@ -336,11 +336,13 @@ def test_section_lists_the_cases_with_safe_cells(cases, pack):
     )
     assert lines[2].startswith('**Baseline :** SHA `aaaaaaaaaaaa`')
     assert (
-        lines[6]
-        == '| REC-001 | Title REC-001 | automatisé | PASS | lock: PASS, preflight_local: PASS |'
+        lines[6] == '| REC-001 | Title REC-001 | — | Automatisée | PASS | '
+        'lock: PASS, preflight_local: PASS |'
     )
-    assert lines[7] == '| REC-002 | Title REC-002 | manuel | NOT RUN | — |'
-    assert lines[9] == '| REC-004 | Title REC-004 | manuel | PASS | a&#124;b ; &lt;script&gt; |'
+    assert lines[7] == '| REC-002 | Title REC-002 | — | Humaine | NOT RUN | — |'
+    assert (
+        lines[9] == '| REC-004 | Title REC-004 | — | Humaine | PASS | a&#124;b ; &lt;script&gt; |'
+    )
 
 
 def test_build_prepares_every_generated_file_and_only_their_blocks(cases, pack):
@@ -536,7 +538,7 @@ def test_main_runs_records_and_renders(pack, capsys):
     record = json.loads(pack.record.read_text(encoding='utf-8'))
     assert record['sha'] == SHA and record['cases']['REC-003']['verdict'] == 'PASS'
     assert (
-        '| REC-003 | Title REC-003 | automatisé | PASS | pytest: PASS |'
+        '| REC-003 | Title REC-003 | — | Automatisée | PASS | pytest: PASS |'
         in pack.results.read_text(encoding='utf-8')
     )
     assert pack.image.is_file()
@@ -575,7 +577,7 @@ def test_render_only_runs_nothing_and_reuses_the_last_run(pack, capsys):
         capsys.readouterr().out.strip() == 'Recette LAB 00 : 3 PASS, 0 FAIL, 1 BLOCKED, 0 NOT RUN.'
     )
     assert pack.record.read_bytes() == recorded
-    assert '| REC-002 | Title REC-002 | manuel | BLOCKED | — |' in pack.results.read_text(
+    assert '| REC-002 | Title REC-002 | — | Humaine | BLOCKED | — |' in pack.results.read_text(
         encoding='utf-8'
     )
 
@@ -638,3 +640,39 @@ def test_script_entry_point(pack, monkeypatch):
     with pytest.raises(SystemExit) as exit_info:
         runpy.run_path(ra.__file__, run_name='__main__')
     assert exit_info.value.code == 0
+
+
+def test_dashboard_separates_automated_and_human_validation(cases, pack):
+    cases[1]['acceptance_criteria'] = ['Trois vues intégrées', 'décisions documentées']
+    record, _ = execute(cases, FakeRun(), pack)
+    rows = ra.resolve(cases, record)
+    assert rows[1]['criteria'] == 'Trois vues intégrées ; décisions documentées'
+    assert rows[0]['criteria'] == ''
+    assert ra.progress(rows, ra.AUTOMATED) == (2, 2)
+    assert ra.progress(rows, ra.MANUAL) == (1, 2)
+    found = texts(ra.dashboard(rows, record))
+    for expected in (
+        'Validation automatisée',
+        '2 / 2 cas avec verdict',
+        'Validation humaine',
+        '1 / 2 cas avec verdict',
+        'Acceptance criteria',
+        'Trois vues intégrées ; décisions documentées',
+        ra.NO_CRITERIA,
+    ):
+        assert expected in found
+    assert found.count('Automatisée') == 2 and found.count('Humaine') == 2
+    assert '| Trois vues intégrées ; décisions documentées | Humaine |' in ra.section(rows, record)
+
+
+def test_criteria_that_are_not_a_list_are_ignored(cases):
+    cases[1]['acceptance_criteria'] = 'texte libre'
+    assert ra.resolve(cases, ra.empty_record())[1]['criteria'] == ''
+
+
+def test_wrap_keeps_two_lines_and_shortens_the_overflow():
+    assert ra.wrap('', 10) == ['']
+    assert ra.wrap('un deux', 10) == ['un deux']
+    assert ra.wrap('un deux trois', 8) == ['un deux', 'trois']
+    assert ra.wrap('aaaa bbbb cccc dddd', 4) == ['aaaa', 'bbb…']
+    assert ra.wrap('x' * 12, 10) == ['x' * 9 + '…']
