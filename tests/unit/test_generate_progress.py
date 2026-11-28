@@ -2,10 +2,25 @@ import json
 import os
 import runpy
 import sys
+import xml.etree.ElementTree as ET
 
 import generate_progress as gp
 import pytest
-from generate_progress import BEGIN, END, ProgressError, generate, render, replace_section
+from generate_progress import (
+    BEGIN,
+    END,
+    ProgressError,
+    dashboard,
+    generate,
+    render,
+    replace_section,
+)
+
+ASSETS = ('dp001_dashboard_dark.svg', 'dp001_dashboard_light.svg')
+
+
+def record(status, phase, priority='P0'):
+    return dict(status=status, phase=phase, priority=priority)
 
 
 @pytest.fixture
@@ -18,7 +33,12 @@ def dp():
         source_revision='abc',
         repository='test/repo',
         project_number=1,
-        records=[{}, {}, {}, {}],
+        records=[
+            record('Done', 'LAB 00'),
+            record('Done', 'LAB 00'),
+            record('Todo', 'LAB 00'),
+            record('Todo', 'LAB 01'),
+        ],
         metrics=dict(
             expected_count=4,
             matched_count=4,
@@ -26,11 +46,28 @@ def dp():
             evidence_done_count=1,
             progress_ratio=0.5,
             evidence_ratio=0.5,
-            by_status={'Done': 2, 'Todo': 2},
+            by_status={'Done': 2, 'Todo': 2, 'Blocked': 0},
             by_phase={'LAB 00': 3, 'LAB 01': 1},
-            by_priority={'P0': 4},
+            by_priority={'P0': 4, 'P1': 0},
         ),
     )
+
+
+@pytest.fixture
+def empty(dp):
+    dp['records'] = []
+    dp['metrics'] = dict(
+        expected_count=0,
+        matched_count=0,
+        done_count=0,
+        evidence_done_count=0,
+        progress_ratio=None,
+        evidence_ratio=None,
+        by_status={},
+        by_phase={},
+        by_priority={},
+    )
+    return dp
 
 
 @pytest.fixture
@@ -41,50 +78,133 @@ def files(tmp_path, dp):
     return snapshot, readme
 
 
-# --- rendering ---------------------------------------------------------------------------
+def relabel(dp, key, old, new):
+    """Rename a value consistently in the records and in its breakdown."""
+    for item in dp['records']:
+        if item[key] == old:
+            item[key] = new
+    breakdown = dp['metrics'][f'by_{key}']
+    breakdown[new] = breakdown.pop(old)
 
 
-def test_render_reports_the_figures(dp):
+def texts(svg):
+    return [node.text for node in ET.fromstring(svg).iter('{http://www.w3.org/2000/svg}text')]
+
+
+# --- README section ----------------------------------------------------------------------
+
+
+def test_section_shows_the_dashboard_for_both_github_themes(dp):
     text = render(dp)
-    assert '**Progress: 50.00%**' in text
-    assert '| Matched / expected | 4 / 4 |' in text
-    assert '| Done | 2 |' in text
-    assert '| Evidence coverage | 50.00% (1/2) |' in text
-    assert '| LAB 00 | 3 |' in text
+    assert f'media="(prefers-color-scheme: dark)" srcset="docs/assets/{ASSETS[0]}">' in text
+    assert f'<img src="docs/assets/{ASSETS[1]}" alt="Tableau de bord DP-001 : ' in text
+    assert 'avancement 50 %, 2/4 tickets terminés, Quality Gate PASS' in text
+
+
+def test_section_keeps_the_figures_as_tables(dp):
+    text = render(dp)
+    assert '<details>' in text and '</details>' in text
+    assert '| Avancement global | 50 % |' in text
+    assert '| Tickets rapprochés / attendus | 4 / 4 |' in text
+    assert '| Tickets terminés | 2 |' in text
+    assert '| Evidence coverage | 50 % (1/2) |' in text
+    assert '| LAB 00 | 2 | 3 |' in text
+    assert '| LAB 01 | 0 | 1 |' in text
+    assert '| P1 | 0 |' in text
     assert 'Source: DP-001 · Snapshot: 2026-11-28T00:00:00Z · Schema: 1.0.0' in text
 
 
+def test_statuses_follow_the_workflow_then_the_alphabet(dp):
+    relabel(dp, 'status', 'Todo', 'Zebra')
+    dp['records'][2]['status'] = 'Alpha'
+    dp['metrics']['by_status'].update(Zebra=1, Alpha=1)
+    text = render(dp)
+    order = [text.index(f'| {name} |') for name in ('Blocked', 'Done', 'Alpha', 'Zebra')]
+    assert order == sorted(order)
+
+
 def test_render_is_deterministic_whatever_the_key_order(dp):
-    first = render(dp)
-    dp['metrics']['by_status'] = {'Todo': 2, 'Done': 2}
-    assert render(dp) == first
+    first = render(dp), dashboard(dp, 'dark')
+    dp['metrics']['by_status'] = {'Todo': 2, 'Blocked': 0, 'Done': 2}
+    dp['records'].reverse()
+    assert (render(dp), dashboard(dp, 'dark')) == first
 
 
 def test_render_neutralises_markup_in_labels(dp):
-    dp['metrics']['by_phase'] = {'A|B <!-- x --> `c`\n& d': 4}
-    text = render(dp)
-    assert '| A&#124;B &lt;!-- x --&gt; &#96;c&#96; &amp; d | 4 |' in text
+    relabel(dp, 'phase', 'LAB 01', 'A|B <!-- x --> `c`\n& d')
+    assert '| A&#124;B &lt;!-- x --&gt; &#96;c&#96; &amp; d | 0 | 1 |' in render(dp)
 
 
 def test_render_cannot_inject_a_marker(dp):
-    dp['metrics']['by_phase'] = {END: 4}
+    relabel(dp, 'phase', 'LAB 01', END)
     assert END not in render(dp)
+    assert END not in dashboard(dp, 'light')
 
 
-def test_render_accepts_an_empty_project(dp):
-    dp['records'] = []
-    dp['metrics'] = dict(
-        expected_count=0,
-        matched_count=0,
-        done_count=0,
-        evidence_done_count=0,
-        progress_ratio=0,
-        evidence_ratio=1.0,
-        by_status={},
-        by_phase={},
-        by_priority={},
-    )
-    assert '**Progress: 0.00%**' in render(dp)
+def test_empty_project_shows_no_ratio(empty):
+    text = render(empty)
+    assert '| Avancement global | — |' in text
+    assert '| Evidence coverage | — (0/0) |' in text
+    assert '—' in texts(dashboard(empty, 'light'))
+
+
+@pytest.mark.parametrize(
+    ('ratio', 'expected'),
+    [(None, '—'), (0, '0 %'), (1, '100 %'), (0.5, '50 %'), (1 / 62, '1,61 %'), (0.105, '10,5 %')],
+)
+def test_percent(ratio, expected):
+    assert gp.percent(ratio) == expected
+
+
+# --- dashboard image ---------------------------------------------------------------------
+
+
+@pytest.mark.parametrize('theme', ['light', 'dark'])
+def test_dashboard_is_well_formed_and_carries_the_figures(dp, theme):
+    svg = dashboard(dp, theme)
+    root = ET.fromstring(svg)
+    assert root.get('role') == 'img'
+    found = texts(svg)
+    for expected in ('50 %', 'PASS', '100 %', '2/4 tickets terminés', '2/3', '0/1', 'Blocked'):
+        assert expected in found
+    assert gp.THEMES[theme]['surface'] in svg
+    assert 'Quality Gate PASS' in root.find('{http://www.w3.org/2000/svg}desc').text
+
+
+def test_dashboard_themes_differ_only_by_colour(dp):
+    light, dark = dashboard(dp, 'light'), dashboard(dp, 'dark')
+    assert light != dark
+    assert texts(light) == texts(dark)
+
+
+def test_dashboard_carries_no_timestamp(dp):
+    assert dp['snapshot_at'] not in dashboard(dp, 'light')
+    assert dp['run_id'] not in dashboard(dp, 'light')
+
+
+def test_dashboard_grows_with_the_number_of_rows(dp):
+    short = ET.fromstring(dashboard(dp, 'light')).get('height')
+    for index in range(10):
+        dp['records'].append(record('Todo', f'LAB {index + 10}'))
+        dp['metrics']['by_phase'][f'LAB {index + 10}'] = 1
+    dp['metrics'].update(expected_count=14, matched_count=14, progress_ratio=2 / 14)
+    dp['metrics']['by_status']['Todo'] = 12
+    dp['metrics']['by_priority']['P0'] = 14
+    assert int(ET.fromstring(dashboard(dp, 'light')).get('height')) > int(short)
+
+
+def test_long_labels_are_shortened_and_escaped(dp):
+    relabel(dp, 'status', 'Todo', 'A <very> & long status name')
+    relabel(dp, 'phase', 'LAB 01', 'Phase with a long name')
+    found = texts(dashboard(dp, 'light'))
+    assert 'A <very> & lo…' in found
+    assert 'Phase wi…' in found
+
+
+def test_small_values_stay_visible():
+    assert gp.scaled(0, 100, 300) == 0
+    assert gp.scaled(1, 1000, 300) == 2
+    assert gp.scaled(50, 100, 300) == 150
 
 
 # --- snapshot validation -----------------------------------------------------------------
@@ -97,6 +217,7 @@ def test_render_accepts_an_empty_project(dp):
         ('schema_version', '999', 'Unsupported schema_version'),
         ('records', {}, 'Invalid records'),
         ('records', [], 'Record count mismatch'),
+        ('records', [1, 2, 3, 4], r'Invalid records\[0\]\.status'),
         ('snapshot_at', '', 'Missing snapshot_at'),
         ('run_id', None, 'Missing run_id'),
         ('metrics', [], 'Invalid metrics'),
@@ -118,6 +239,7 @@ def test_invalid_snapshot(dp, key, value, message):
         ('evidence_done_count', 3, 'Inconsistent counts'),
         ('expected_count', 5, 'Inconsistent counts'),
         ('progress_ratio', 'x', 'Invalid progress_ratio'),
+        ('progress_ratio', None, 'Invalid progress_ratio'),
         ('progress_ratio', True, 'Invalid progress_ratio'),
         ('progress_ratio', float('nan'), 'Invalid progress_ratio'),
         ('progress_ratio', 1.5, 'Invalid progress_ratio'),
@@ -127,13 +249,30 @@ def test_invalid_snapshot(dp, key, value, message):
         ('by_phase', {'LAB 00': -4}, 'Invalid by_phase'),
         ('by_priority', {'P0': True}, 'Invalid by_priority'),
         ('by_priority', {'P0': 3}, 'Count mismatch: by_priority'),
-        ('by_status', {'Done': 1, 'Todo': 3}, 'Count mismatch: done_count'),
+        ('by_phase', {'LAB 00': 2, 'LAB 01': 2}, 'Count mismatch: by_phase'),
+        ('done_count', 1, 'Count mismatch: done_count'),
     ],
 )
 def test_invalid_metrics(dp, key, value, message):
+    if (key, value) == ('done_count', 1):
+        dp['metrics'].update(progress_ratio=0.25, evidence_ratio=1.0)
     dp['metrics'][key] = value
     with pytest.raises(ProgressError, match=message):
         render(dp)
+
+
+def test_records_must_carry_every_field(dp):
+    del dp['records'][3]['phase']
+    with pytest.raises(ProgressError, match=r'Invalid records\[3\]\.phase'):
+        render(dp)
+
+
+def test_empty_project_still_rejects_a_wrong_ratio(empty):
+    empty['metrics']['progress_ratio'] = 2
+    with pytest.raises(ProgressError, match='Invalid progress_ratio'):
+        render(empty)
+    empty['metrics']['progress_ratio'] = 0
+    assert '| Avancement global | 0 % |' in render(empty)
 
 
 def test_missing_keys_are_named(dp):
@@ -191,27 +330,43 @@ def test_begin_marker_on_the_last_line_gets_a_line_break(monkeypatch):
 # --- generation --------------------------------------------------------------------------
 
 
-def test_generation_is_idempotent(files):
+def assets(folder):
+    return {name: (folder / 'docs/assets' / name) for name in ASSETS}
+
+
+def test_generation_writes_the_images_and_the_section(files, dp):
     snapshot, readme = files
     assert generate(snapshot, readme)
     written = readme.read_bytes()
-    assert written.startswith(f'head\n{BEGIN}\n### Project Delivery'.encode())
+    assert written.startswith(f'head\n{BEGIN}\n<picture>'.encode())
     assert written.endswith(f'\n{END}\ntail\n'.encode())
+    for name, path in assets(readme.parent).items():
+        theme = name.rsplit('_', 1)[1].removesuffix('.svg')
+        assert path.read_bytes() == dashboard(dp, theme).encode('utf-8')
+        assert b'\r' not in path.read_bytes()
+
+
+def test_generation_is_idempotent(files):
+    snapshot, readme = files
+    generate(snapshot, readme)
+    before = readme.read_bytes()
     assert not generate(snapshot, readme)
-    assert readme.read_bytes() == written
+    assert readme.read_bytes() == before
 
 
-def test_preview_leaves_the_readme_intact(files, tmp_path):
+def test_preview_leaves_the_readme_and_its_images_intact(files, tmp_path):
     snapshot, readme = files
     before = readme.read_bytes()
-    preview = tmp_path / 'preview.md'
+    preview = tmp_path / 'preview' / 'README.md'
     assert generate(snapshot, readme, preview)
     assert readme.read_bytes() == before
-    assert b'**Progress: 50.00%**' in preview.read_bytes()
+    assert not (tmp_path / 'docs').exists()
+    assert b'<picture>' in preview.read_bytes()
+    assert all(path.is_file() for path in assets(preview.parent).values())
     assert not generate(snapshot, readme, preview)
 
 
-def test_a_new_timestamp_alone_does_not_rewrite_the_readme(files, dp):
+def test_a_new_timestamp_alone_rewrites_nothing(files, dp):
     snapshot, readme = files
     generate(snapshot, readme)
     written = readme.read_bytes()
@@ -221,16 +376,30 @@ def test_a_new_timestamp_alone_does_not_rewrite_the_readme(files, dp):
     assert readme.read_bytes() == written
 
 
-def test_changed_figures_rewrite_the_readme(files, dp):
+def test_changed_figures_rewrite_the_readme_and_the_images(files, dp):
     snapshot, readme = files
     generate(snapshot, readme)
+    images = {name: path.read_bytes() for name, path in assets(readme.parent).items()}
     dp['snapshot_at'] = '2026-11-29T00:00:00Z'
     dp['metrics'].update(evidence_done_count=2, evidence_ratio=1.0)
     snapshot.write_text(json.dumps(dp), encoding='utf-8')
     assert generate(snapshot, readme)
     text = readme.read_text(encoding='utf-8')
-    assert '100.00% (2/2)' in text
+    assert '100 % (2/2)' in text
     assert '2026-11-29T00:00:00Z' in text
+    for name, path in assets(readme.parent).items():
+        assert path.read_bytes() != images[name]
+
+
+def test_a_missing_image_is_restored_without_touching_the_readme(files):
+    snapshot, readme = files
+    generate(snapshot, readme)
+    written = readme.read_bytes()
+    lost = assets(readme.parent)[ASSETS[0]]
+    lost.unlink()
+    assert generate(snapshot, readme)
+    assert lost.is_file()
+    assert readme.read_bytes() == written
 
 
 def test_snapshot_with_bom_and_crlf_readme(files, dp):
@@ -242,17 +411,22 @@ def test_snapshot_with_bom_and_crlf_readme(files, dp):
 
 
 @pytest.mark.parametrize('content', [b'{}', b'not json', b'\xff\xfe', b'[]'])
-def test_unusable_snapshot_preserves_the_readme(files, content):
+def test_unusable_snapshot_writes_nothing(files, content):
     snapshot, readme = files
     before = readme.read_bytes()
     snapshot.write_bytes(content)
     with pytest.raises(ProgressError):
         generate(snapshot, readme)
     assert readme.read_bytes() == before
+    assert not (readme.parent / 'docs').exists()
 
 
-def test_readme_must_be_utf8(files):
+def test_bad_readme_writes_nothing(files):
     snapshot, readme = files
+    readme.write_bytes(b'no markers')
+    with pytest.raises(ProgressError, match='exactly one marker pair'):
+        generate(snapshot, readme)
+    assert not (readme.parent / 'docs').exists()
     readme.write_bytes(b'\xff\xfe')
     with pytest.raises(ProgressError, match='not valid UTF-8'):
         generate(snapshot, readme)
@@ -277,7 +451,7 @@ def test_failed_write_leaves_no_partial_file(files, monkeypatch):
     with pytest.raises(OSError, match='disk full'):
         generate(snapshot, readme)
     assert readme.read_bytes() == before
-    assert sorted(p.name for p in readme.parent.iterdir()) == ['README.md', 'dp.json']
+    assert list((readme.parent / 'docs/assets').iterdir()) == []
 
 
 @pytest.mark.skipif(os.name == 'nt', reason='POSIX permissions')

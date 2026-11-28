@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="636" viewBox="0 0 920 636" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Project Delivery &amp; Governance Dashboard</title>
+<desc id="d">Tableau de bord DP-001 : avancement 1,61 %, 1/62 tickets terminés, Quality Gate PASS, evidence coverage 100 %.</desc>
+<rect x="0.5" y="0.5" width="919" height="635" rx="12" fill="#1a1a19" stroke="#383835"/>
+<text x="28" y="46" font-size="18" font-weight="600" fill="#f0efec" text-anchor="start">Project Delivery &amp; Governance Dashboard</text>
+<text x="28" y="68" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">DP-001 · 62 tickets suivis · mis à jour automatiquement</text>
+<rect x="28" y="88" width="204" height="104" rx="8" fill="#232322"/>
+<text x="44" y="114" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">Avancement global</text>
+<text x="44" y="147" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">1,61 %</text>
+<rect x="44" y="158" width="172" height="6" rx="3" fill="#383835"/>
+<rect x="44" y="158" width="2.8" height="6" rx="3" fill="#3987e5"/>
+<text x="44" y="180" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">1/62 tickets terminés</text>
+<rect x="248" y="88" width="204" height="104" rx="8" fill="#232322"/>
+<text x="264" y="114" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">Complétude</text>
+<text x="264" y="147" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">100 %</text>
+<text x="264" y="180" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">62/62 tickets rapprochés</text>
+<rect x="468" y="88" width="204" height="104" rx="8" fill="#232322"/>
+<text x="484" y="114" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">Quality Gate</text>
+<circle cx="494" cy="138" r="10" fill="#0ca30c"/>
+<path d="M489.5 138 l3 3 l6 -6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="512" y="147" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">PASS</text>
+<text x="484" y="180" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">snapshot publié après contrôle</text>
+<rect x="688" y="88" width="204" height="104" rx="8" fill="#232322"/>
+<text x="704" y="114" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">Evidence coverage</text>
+<text x="704" y="147" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">100 %</text>
+<text x="704" y="180" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">1/1 terminés avec preuve</text>
+<text x="28" y="232" font-size="13" font-weight="600" fill="#f0efec" text-anchor="start">Tickets par statut</text>
+<text x="28" y="264" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">Backlog</text>
+<text x="140" y="264" font-size="12" font-weight="600" fill="#f0efec" text-anchor="start">0</text>
+<text x="28" y="288" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">Todo</text>
+<rect x="132" y="278" width="272" height="12" rx="4" fill="#3987e5"/>
+<text x="412" y="288" font-size="12" font-weight="600" fill="#f0efec" text-anchor="start">60</text>
+<text x="28" y="312" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">Ready</text>
+<text x="140" y="312" font-size="12" font-weight="600" fill="#f0efec" text-anchor="start">0</text>
+<text x="28" y="336" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">In Progress</text>
+<rect x="132" y="326" width="4.5" height="12" rx="4" fill="#3987e5"/>
+<text x="144.5" y="336" font-size="12" font-weight="600" fill="#f0efec" text-anchor="start">1</text>
+<text x="28" y="360" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">Review</text>
+<text x="140" y="360" font-size="12" font-weight="600" fill="#f0efec" text-anchor="start">0</text>
+<text x="28" y="384" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">Blocked</text>
+<text x="140" y="384" font-size="12" font-weight="600" fill="#f0efec" text-anchor="start">0</text>
+<text x="28" y="408" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">Done</text>
+<rect x="132" y="398" width="4.5" height="12" rx="4" fill="#3987e5"/>
+<text x="144.5" y="408" font-size="12" font-weight="600" fill="#f0efec" text-anchor="start">1</text>
+<text x="476" y="232" font-size="13" font-weight="600" fill="#f0efec" text-anchor="start">Avancement par phase</text>
+<text x="476" y="264" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">LAB 00</text>
+<rect x="548" y="256" width="292" height="8" rx="4" fill="#383835"/>
+<rect x="548" y="256" width="48.7" height="8" rx="4" fill="#3987e5"/>
+<text x="892" y="264" font-size="12" font-weight="600" fill="#f0efec" text-anchor="end">1/6</text>
+<text x="476" y="288" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">LAB 01</text>
+<rect x="548" y="280" width="292" height="8" rx="4" fill="#383835"/>
+<text x="892" y="288" font-size="12" font-weight="600" fill="#f0efec" text-anchor="end">0/5</text>
+<text x="476" y="312" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">LAB 02</text>
+<rect x="548" y="304" width="292" height="8" rx="4" fill="#383835"/>
+<text x="892" y="312" font-size="12" font-weight="600" fill="#f0efec" text-anchor="end">0/4</text>
+<text x="476" y="336" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">LAB 03</text>
+<rect x="548" y="328" width="292" height="8" rx="4" fill="#383835"/>
+<text x="892" y="336" font-size="12" font-weight="600" fill="#f0efec" text-anchor="end">0/4</text>
+<text x="476" y="360" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">LAB 04</text>
+<rect x="548" y="352" width="292" height="8" rx="4" fill="#383835"/>
+<text x="892" y="360" font-size="12" font-weight="600" fill="#f0efec" text-anchor="end">0/6</text>
+<text x="476" y="384" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">LAB 05</text>
+<rect x="548" y="376" width="292" height="8" rx="4" fill="#383835"/>
+<text x="892" y="384" font-size="12" font-weight="600" fill="#f0efec" text-anchor="end">0/4</text>
+<text x="476" y="408" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">LAB 06</text>
+<rect x="548" y="400" width="292" height="8" rx="4" fill="#383835"/>
+<text x="892" y="408" font-size="12" font-weight="600" fill="#f0efec" text-anchor="end">0/5</text>
+<text x="476" y="432" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">LAB 07</text>
+<rect x="548" y="424" width="292" height="8" rx="4" fill="#383835"/>
+<text x="892" y="432" font-size="12" font-weight="600" fill="#f0efec" text-anchor="end">0/5</text>
+<text x="476" y="456" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">LAB 08</text>
+<rect x="548" y="448" width="292" height="8" rx="4" fill="#383835"/>
+<text x="892" y="456" font-size="12" font-weight="600" fill="#f0efec" text-anchor="end">0/4</text>
+<text x="476" y="480" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">LAB 09</text>
+<rect x="548" y="472" width="292" height="8" rx="4" fill="#383835"/>
+<text x="892" y="480" font-size="12" font-weight="600" fill="#f0efec" text-anchor="end">0/3</text>
+<text x="476" y="504" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">LAB 10</text>
+<rect x="548" y="496" width="292" height="8" rx="4" fill="#383835"/>
+<text x="892" y="504" font-size="12" font-weight="600" fill="#f0efec" text-anchor="end">0/5</text>
+<text x="476" y="528" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">LAB 11</text>
+<rect x="548" y="520" width="292" height="8" rx="4" fill="#383835"/>
+<text x="892" y="528" font-size="12" font-weight="600" fill="#f0efec" text-anchor="end">0/3</text>
+<text x="476" y="552" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">LAB 12</text>
+<rect x="548" y="544" width="292" height="8" rx="4" fill="#383835"/>
+<text x="892" y="552" font-size="12" font-weight="600" fill="#f0efec" text-anchor="end">0/5</text>
+<text x="476" y="576" font-size="12" font-weight="400" fill="#c3c2b7" text-anchor="start">LAB 13</text>
+<rect x="548" y="568" width="292" height="8" rx="4" fill="#383835"/>
+<text x="892" y="576" font-size="12" font-weight="600" fill="#f0efec" text-anchor="end">0/3</text>
+<text x="28" y="616" font-size="12" font-weight="400" fill="#9a988f" text-anchor="start">Source : DP-001 · indicateurs calculés</text>
+</svg>

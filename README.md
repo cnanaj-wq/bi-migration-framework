@@ -80,54 +80,55 @@ de l'avancement et de la qualité du projet.
 ## Project Delivery Dashboard
 
 <!-- BEGIN: GENERATED_PROJECT_PROGRESS -->
-### Project Delivery & Governance Metrics
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dp001_dashboard_dark.svg">
+  <img src="docs/assets/dp001_dashboard_light.svg" alt="Tableau de bord DP-001 : avancement 1,61 %, 1/62 tickets terminés, Quality Gate PASS, evidence coverage 100 %." width="920">
+</picture>
 
-**Progress: 1.61%**
+<details>
+<summary>Données détaillées</summary>
 
-| Indicator | Value |
+| Indicateur | Valeur |
 | --- | ---: |
-| Matched / expected | 62 / 62 |
-| Done | 1 |
-| Evidence coverage | 100.00% (1/1) |
-
-#### Status
+| Avancement global | 1,61 % |
+| Tickets rapprochés / attendus | 62 / 62 |
+| Tickets terminés | 1 |
+| Evidence coverage | 100 % (1/1) |
 
 | Status | Tickets |
 | --- | ---: |
 | Backlog | 0 |
+| Todo | 60 |
+| Ready | 0 |
+| In Progress | 1 |
+| Review | 0 |
 | Blocked | 0 |
 | Done | 1 |
-| In Progress | 1 |
-| Ready | 0 |
-| Review | 0 |
-| Todo | 60 |
 
-#### Phase
-
-| Phase | Tickets |
-| --- | ---: |
-| LAB 00 | 6 |
-| LAB 01 | 5 |
-| LAB 02 | 4 |
-| LAB 03 | 4 |
-| LAB 04 | 6 |
-| LAB 05 | 4 |
-| LAB 06 | 5 |
-| LAB 07 | 5 |
-| LAB 08 | 4 |
-| LAB 09 | 3 |
-| LAB 10 | 5 |
-| LAB 11 | 3 |
-| LAB 12 | 5 |
-| LAB 13 | 3 |
-
-#### Priority
+| Phase | Terminés | Tickets |
+| --- | ---: | ---: |
+| LAB 00 | 1 | 6 |
+| LAB 01 | 0 | 5 |
+| LAB 02 | 0 | 4 |
+| LAB 03 | 0 | 4 |
+| LAB 04 | 0 | 6 |
+| LAB 05 | 0 | 4 |
+| LAB 06 | 0 | 5 |
+| LAB 07 | 0 | 5 |
+| LAB 08 | 0 | 4 |
+| LAB 09 | 0 | 3 |
+| LAB 10 | 0 | 5 |
+| LAB 11 | 0 | 3 |
+| LAB 12 | 0 | 5 |
+| LAB 13 | 0 | 3 |
 
 | Priority | Tickets |
 | --- | ---: |
 | P0 | 14 |
 | P1 | 48 |
 | P2 | 0 |
+
+</details>
 
 Source: DP-001 · Snapshot: 2026-11-27T23:58:05.766718Z · Schema: 1.0.0
 <!-- END: GENERATED_PROJECT_PROGRESS -->
