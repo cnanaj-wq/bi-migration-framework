@@ -130,7 +130,7 @@ de l'avancement et de la qualité du projet.
 
 </details>
 
-Source: DP-001 · Snapshot: 2026-11-28T00:47:57.051860Z · Schema: 1.0.0
+Source: DP-001 · Snapshot: 2026-11-28T00:49:40.506245Z · Schema: 1.0.0
 <!-- END: GENERATED_PROJECT_PROGRESS -->
 
 ## État d'avancement — BI Migration & Data Governance Framework
