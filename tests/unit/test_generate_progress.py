@@ -101,25 +101,50 @@ def test_section_shows_the_dashboard_for_both_github_themes(dp):
     assert 'avancement 50 %, 2/4 tickets terminés, Quality Gate PASS' in text
 
 
-def test_section_keeps_the_figures_as_tables(dp):
+def test_section_keeps_the_tables_in_a_collapsed_drop_down(dp):
     text = render(dp)
-    assert '<details>' in text and '</details>' in text
-    assert '| Avancement global | 50 % |' in text
-    assert '| Tickets rapprochés / attendus | 4 / 4 |' in text
-    assert '| Tickets terminés | 2 |' in text
-    assert '| Evidence coverage | 50 % (1/2) |' in text
-    assert '| LAB 00 | 2 | 3 |' in text
-    assert '| LAB 01 | 0 | 1 |' in text
-    assert '| P1 | 0 |' in text
-    assert 'Source: DP-001 · Snapshot: 2026-11-28T00:00:00Z · Schema: 1.0.0' in text
+    lines = text.split('\n')
+    assert lines[0] == '<picture>' and lines[3] == '</picture>'
+    assert lines[5:7] == ['<details>', '<summary>Voir les données en tableau</summary>']
+    assert '<details open' not in text
+    inside = text[text.index('<details>') : text.index('</details>')]
+    for row in (
+        '| Avancement global | 50 % |',
+        '| Tickets rapprochés / attendus | 4 / 4 |',
+        '| Tickets terminés | 2 |',
+        '| Evidence coverage | 50 % (1/2) |',
+        '| Blocked | 0 |',
+        '| LAB 00 | 2 | 3 |',
+        '| LAB 01 | 0 | 1 |',
+        '| P1 | 0 |',
+    ):
+        assert row in inside
+    assert lines[-3:] == ['', 'Source: DP-001 · Snapshot: 2026-11-28T00:00:00Z · Schema: 1.0.0', '']
+
+
+def test_table_labels_are_neutralised(dp):
+    relabel(dp, 'phase', 'LAB 01', 'A|B <x>')
+    assert '| A&#124;B &lt;x&gt; | 0 | 1 |' in render(dp)
+
+
+def test_dashboard_carries_every_figure_of_the_snapshot(dp):
+    found = texts(dashboard(dp, 'light'))
+    for title in ('Tickets par statut', 'Tickets par priorité', 'Avancement par phase'):
+        assert title in found
+    for name in ('Done', 'Todo', 'Blocked', 'P0', 'P1', 'LAB 00', 'LAB 01'):
+        assert name in found
+    for value in ('50 %', '4/4 tickets rapprochés', '1/2 terminés avec preuve', '2/3', '0/1'):
+        assert value in found
+    # Status in workflow order (Todo=2, Blocked=0, Done=2), then priority (P0=4, P1=0).
+    assert [text for text in found if text.isdigit()] == ['2', '0', '2', '4', '0']
 
 
 def test_statuses_follow_the_workflow_then_the_alphabet(dp):
     relabel(dp, 'status', 'Todo', 'Zebra')
     dp['records'][2]['status'] = 'Alpha'
     dp['metrics']['by_status'].update(Zebra=1, Alpha=1)
-    text = render(dp)
-    order = [text.index(f'| {name} |') for name in ('Blocked', 'Done', 'Alpha', 'Zebra')]
+    found = texts(dashboard(dp, 'light'))
+    order = [found.index(name) for name in ('Blocked', 'Done', 'Alpha', 'Zebra')]
     assert order == sorted(order)
 
 
@@ -131,21 +156,20 @@ def test_render_is_deterministic_whatever_the_key_order(dp):
 
 
 def test_render_neutralises_markup_in_labels(dp):
-    relabel(dp, 'phase', 'LAB 01', 'A|B <!-- x --> `c`\n& d')
-    assert '| A&#124;B &lt;!-- x --&gt; &#96;c&#96; &amp; d | 0 | 1 |' in render(dp)
+    dp['snapshot_at'] = 'A|B <!-- x --> `c`\n& d'
+    assert 'Snapshot: A&#124;B &lt;!-- x --&gt; &#96;c&#96; &amp; d · Schema' in render(dp)
 
 
 def test_render_cannot_inject_a_marker(dp):
     relabel(dp, 'phase', 'LAB 01', END)
+    dp['snapshot_at'] = END
     assert END not in render(dp)
     assert END not in dashboard(dp, 'light')
 
 
 def test_empty_project_shows_no_ratio(empty):
-    text = render(empty)
-    assert '| Avancement global | — |' in text
-    assert '| Evidence coverage | — (0/0) |' in text
-    assert '—' in texts(dashboard(empty, 'light'))
+    assert 'avancement —, 0/0 tickets terminés' in render(empty)
+    assert texts(dashboard(empty, 'light')).count('—') == 2
 
 
 @pytest.mark.parametrize(
@@ -272,7 +296,7 @@ def test_empty_project_still_rejects_a_wrong_ratio(empty):
     with pytest.raises(ProgressError, match='Invalid progress_ratio'):
         render(empty)
     empty['metrics']['progress_ratio'] = 0
-    assert '| Avancement global | 0 % |' in render(empty)
+    assert 'avancement 0 %' in render(empty)
 
 
 def test_missing_keys_are_named(dp):
@@ -385,7 +409,7 @@ def test_changed_figures_rewrite_the_readme_and_the_images(files, dp):
     snapshot.write_text(json.dumps(dp), encoding='utf-8')
     assert generate(snapshot, readme)
     text = readme.read_text(encoding='utf-8')
-    assert '100 % (2/2)' in text
+    assert 'evidence coverage 100 %' in text
     assert '2026-11-29T00:00:00Z' in text
     for name, path in assets(readme.parent).items():
         assert path.read_bytes() != images[name]

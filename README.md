@@ -86,7 +86,7 @@ de l'avancement et de la qualité du projet.
 </picture>
 
 <details>
-<summary>Données détaillées</summary>
+<summary>Voir les données en tableau</summary>
 
 | Indicateur | Valeur |
 | --- | ---: |
@@ -95,7 +95,7 @@ de l'avancement et de la qualité du projet.
 | Tickets terminés | 1 |
 | Evidence coverage | 100 % (1/1) |
 
-| Status | Tickets |
+| Statut | Tickets |
 | --- | ---: |
 | Backlog | 0 |
 | Todo | 59 |
@@ -122,7 +122,7 @@ de l'avancement et de la qualité du projet.
 | LAB 12 | 0 | 5 |
 | LAB 13 | 0 | 3 |
 
-| Priority | Tickets |
+| Priorité | Tickets |
 | --- | ---: |
 | P0 | 14 |
 | P1 | 48 |

@@ -1,9 +1,9 @@
 """Render the published DP-001 snapshot into the README without querying GitHub.
 
-The README section shows a dashboard image (one SVG per GitHub theme) followed by the same
-figures as collapsible tables. Only the text between the two markers is replaced; everything
-else is preserved byte for byte. The snapshot is validated before anything is written, and
-every file is replaced atomically.
+The README section shows a dashboard image (one SVG per GitHub theme) that carries every
+figure, then the same figures as tables inside a collapsed drop-down. Only the text between
+the two markers is replaced; everything else is preserved byte for byte. The snapshot is
+validated before anything is written, and every file is replaced atomically.
 """
 
 import argparse
@@ -84,6 +84,7 @@ TILE_TOP = 88
 TILE_HEIGHT = 104
 CHART_TOP = 232
 ROW = 24
+SECTION_GAP = 20
 COLUMN = 416
 STATUS_LABEL = 104
 STATUS_VALUE = 40
@@ -284,14 +285,14 @@ def tiles(m, c):
     return parts
 
 
-def status_chart(m, c):
-    rows = status_rows(m)
+def count_chart(title, rows, top, c):
+    """Horizontal bars for a list of (name, count), starting at the given height."""
     maximum = max((count for _, count in rows), default=0)
     x = PAD + STATUS_LABEL
     length = COLUMN - STATUS_LABEL - STATUS_VALUE
-    parts = [label(PAD, CHART_TOP, 'Tickets par statut', c['ink'], size=13, weight=600)]
+    parts = [label(PAD, top, title, c['ink'], size=13, weight=600)]
     for index, (name, count) in enumerate(rows):
-        middle = CHART_TOP + 28 + index * ROW
+        middle = top + 28 + index * ROW
         width = scaled(count, maximum, length)
         parts.append(label(PAD, middle + 4, clip(name, STATUS_CHARS), c['secondary']))
         if width:
@@ -331,8 +332,13 @@ def dashboard(dp, theme):
     m = validate(dp)
     c = THEMES[theme]
     phases = phase_rows(dp, m)
-    rows = max(len(m['by_status']), len(phases))
-    height = CHART_TOP + 28 + rows * ROW + 40
+    statuses = status_rows(m)
+    priorities = sorted(m['by_priority'].items())
+    # Left column: statuses, then priorities below; right column: phases.
+    priority_top = CHART_TOP + 28 + len(statuses) * ROW + SECTION_GAP
+    left = priority_top + 28 + len(priorities) * ROW
+    right = CHART_TOP + 28 + len(phases) * ROW
+    height = max(left, right) + 40
     title = 'Project Delivery & Governance Dashboard'
     subtitle = f'{PRODUCT_ID} · {m["matched_count"]} tickets suivis · mis à jour automatiquement'
     parts = [
@@ -345,7 +351,8 @@ def dashboard(dp, theme):
         label(PAD, 46, title, c['ink'], size=18, weight=600),
         label(PAD, 68, subtitle, c['secondary']),
         *tiles(m, c),
-        *status_chart(m, c),
+        *count_chart('Tickets par statut', statuses, CHART_TOP, c),
+        *count_chart('Tickets par priorité', priorities, priority_top, c),
         *phase_chart(phases, c),
         label(PAD, height - 20, f'Source : {PRODUCT_ID} · indicateurs calculés', c['muted']),
         '</svg>',
@@ -357,7 +364,7 @@ def dashboard(dp, theme):
 
 
 def render(dp):
-    """Markdown section for a validated snapshot: dashboard image, then the same data as tables."""
+    """Markdown section: the dashboard image, then the same data in a collapsed drop-down."""
     m = validate(dp)
     done, matched = m['done_count'], m['matched_count']
     evidence = f'{percent(m["evidence_ratio"])} ({m["evidence_done_count"]}/{done})'
@@ -368,7 +375,7 @@ def render(dp):
         '</picture>',
         '',
         '<details>',
-        '<summary>Données détaillées</summary>',
+        '<summary>Voir les données en tableau</summary>',
         '',
         '| Indicateur | Valeur |',
         '| --- | ---: |',
@@ -377,7 +384,7 @@ def render(dp):
         f'| Tickets terminés | {done} |',
         f'| Evidence coverage | {evidence} |',
         '',
-        '| Status | Tickets |',
+        '| Statut | Tickets |',
         '| --- | ---: |',
         *(f'| {safe(name)} | {count} |' for name, count in status_rows(m)),
         '',
@@ -385,7 +392,7 @@ def render(dp):
         '| --- | ---: | ---: |',
         *(f'| {safe(name)} | {ok} | {total} |' for name, ok, total in phase_rows(dp, m)),
         '',
-        '| Priority | Tickets |',
+        '| Priorité | Tickets |',
         '| --- | ---: |',
         *(f'| {safe(name)} | {count} |' for name, count in sorted(m['by_priority'].items())),
         '',
@@ -479,8 +486,8 @@ def generate(snapshot, readme, output=None):
     changed = False
     for theme, payload in images.items():
         changed |= write_if_changed(target.parent / asset_path(theme), payload)
-    if output is None and stable(original[start:stop]) == stable(section):
-        return changed
+    if output is None and not changed and stable(original[start:stop]) == stable(section):
+        return False
     result = replace_section(original, section).encode('utf-8')
     return write_if_changed(target, result) or changed
 
