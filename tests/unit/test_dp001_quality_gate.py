@@ -419,3 +419,20 @@ def test_main_stops_on_remote_preflight_findings(engine, monkeypatch):
     assert dp.main(['--publish']) == 1
     assert '[PF-10] GitHub authentication' in read(engine / 'dp001_quality.json')['reason']
     assert not (engine / 'project_progress.json').exists()
+
+
+def test_outputs_are_announced_and_recorded(engine, capsys):
+    assert dp.main(['--publish']) == 0
+    out = capsys.readouterr().out
+    assert 'Snapshot: reports/project_progress.json' in out
+    assert 'Quality report: reports/dp001_quality.json' in out
+    assert read(engine / 'dp001_quality.json')['snapshot_path'] == dp.SNAPSHOT_PATH
+    assert dp.main([]) == 0
+    assert 'Snapshot: not published' in capsys.readouterr().out
+    assert read(engine / 'dp001_quality.json')['snapshot_path'] is None
+
+
+def test_snapshot_location_matches_product_declaration():
+    product = yaml.safe_load((dp.CONTRACT.parent / 'product.yaml').read_text(encoding='utf-8'))
+    declared = {i['name']: i.get('path') for i in product['interfaces']}
+    assert declared['JSON'] == dp.SNAPSHOT_PATH

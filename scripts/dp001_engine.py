@@ -20,6 +20,9 @@ from jsonschema import Draft202012Validator, FormatChecker
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = ROOT / 'data_products/dp_001_project_delivery/data_contract.yaml'
 BACKLOG = ROOT / 'config/project_backlog.yaml'
+# Output locations, relative to the repository; SNAPSHOT_PATH is declared in product.yaml.
+SNAPSHOT_PATH = 'reports/project_progress.json'
+REPORT_PATH = 'reports/dp001_quality.json'
 REPO = 'cnanaj-wq/bi-migration-framework'
 PROJECT = 2
 MARKER = re.compile(r'<!-- backlog-id:(LAB\d{2}-\d{3}) -->')
@@ -267,7 +270,7 @@ def main(argv=None):
         '--publish', action='store_true', help='Publish local JSON only; never writes GitHub'
     )
     args = parser.parse_args(argv)
-    report = ROOT / 'reports/dp001_quality.json'
+    report = ROOT / REPORT_PATH
     try:
         # Preflight: every prerequisite is checked and reported before any collection.
         preflight.ensure(preflight.local_findings('dp001', backlog=BACKLOG, contract=CONTRACT))
@@ -278,7 +281,7 @@ def main(argv=None):
         issues, items = collect_remote(backlog)
         snapshot, warnings = build_snapshot(backlog, issues, items, schema, revision)
         if args.publish:
-            atomic_json(ROOT / 'reports/project_progress.json', snapshot)
+            atomic_json(ROOT / SNAPSHOT_PATH, snapshot)
         atomic_json(
             report,
             dict(
@@ -287,16 +290,20 @@ def main(argv=None):
                 warnings=warnings,
                 metrics=snapshot['metrics'],
                 published=args.publish,
+                snapshot_path=SNAPSHOT_PATH if args.publish else None,
             ),
         )
         print(json.dumps(snapshot['metrics'], ensure_ascii=False, indent=2))
         print(f'Quality Gate PASS | warnings={len(warnings)} | published={args.publish}')
+        # Say where the outputs are: nobody should have to guess the folder.
+        print(f'Quality report: {REPORT_PATH}')
+        print(f'Snapshot: {SNAPSHOT_PATH}' if args.publish else 'Snapshot: not published')
     except Exception as exc:
         # Avoid leaking arbitrary API payloads or source data.
         known = (QualityError, preflight.PreflightError)
         reason = str(exc) if isinstance(exc, known) else type(exc).__name__
         atomic_json(report, dict(status='FAIL', reason=reason, published=False))
-        LOG.error('Quality Gate FAIL: %s', reason)
+        LOG.error('Quality Gate FAIL: %s (report: %s)', reason, REPORT_PATH)
         return 1
     return 0
 
