@@ -89,10 +89,10 @@ jobs:
           set -o pipefail
           uv run python scripts/generate_progress.py | tee reports/generate.log
 
-      # Only the README and its two dashboard images may be committed by this workflow.
+      # Only the README and its dashboard image may be committed by this workflow.
       - name: Publish README
         run: |
-          git add README.md docs/assets/dp001_dashboard_light.svg docs/assets/dp001_dashboard_dark.svg
+          git add README.md dashboards/project_delivery_dashboard.svg
           if git diff --cached --quiet; then
             echo 'Dashboard unchanged: nothing to commit.'
             exit 0

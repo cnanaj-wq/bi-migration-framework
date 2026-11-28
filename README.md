@@ -77,61 +77,13 @@ de l'avancement et de la qualité du projet.
 
 **Statut :** architecture cible — implémentation en cours.
 
+<!-- BEGIN:DP001_DASHBOARD -->
 ## Project Delivery Dashboard
 
-<!-- BEGIN: GENERATED_PROJECT_PROGRESS -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dp001_dashboard_dark.svg">
-  <img src="docs/assets/dp001_dashboard_light.svg" alt="Tableau de bord DP-001 : avancement 1,61 %, 1/62 tickets terminés, Quality Gate PASS, evidence coverage 100 %." width="920">
-</picture>
-
-<details>
-<summary>Voir les données en tableau</summary>
-
-| Indicateur | Valeur |
-| --- | ---: |
-| Avancement global | 1,61 % |
-| Tickets rapprochés / attendus | 62 / 62 |
-| Tickets terminés | 1 |
-| Evidence coverage | 100 % (1/1) |
-
-| Statut | Tickets |
-| --- | ---: |
-| Backlog | 0 |
-| Todo | 59 |
-| Ready | 0 |
-| In Progress | 2 |
-| Review | 0 |
-| Blocked | 0 |
-| Done | 1 |
-
-| Phase | Terminés | Tickets |
-| --- | ---: | ---: |
-| LAB 00 | 1 | 6 |
-| LAB 01 | 0 | 5 |
-| LAB 02 | 0 | 4 |
-| LAB 03 | 0 | 4 |
-| LAB 04 | 0 | 6 |
-| LAB 05 | 0 | 4 |
-| LAB 06 | 0 | 5 |
-| LAB 07 | 0 | 5 |
-| LAB 08 | 0 | 4 |
-| LAB 09 | 0 | 3 |
-| LAB 10 | 0 | 5 |
-| LAB 11 | 0 | 3 |
-| LAB 12 | 0 | 5 |
-| LAB 13 | 0 | 3 |
-
-| Priorité | Tickets |
-| --- | ---: |
-| P0 | 14 |
-| P1 | 48 |
-| P2 | 0 |
-
-</details>
+![DP-001 — Project Delivery Dashboard](dashboards/project_delivery_dashboard.svg "Tableau de bord DP-001 : avancement 1,61 %, 1/62 tickets terminés, Quality Gate PASS, evidence coverage 100 %.")
 
 Source: DP-001 · Snapshot: 2026-11-28T00:49:40.506245Z · Schema: 1.0.0
-<!-- END: GENERATED_PROJECT_PROGRESS -->
+<!-- END:DP001_DASHBOARD -->
 
 ## État d'avancement — BI Migration & Data Governance Framework
 

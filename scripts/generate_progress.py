@@ -1,9 +1,9 @@
 """Render the published DP-001 snapshot into the README without querying GitHub.
 
-The README section shows a dashboard image (one SVG per GitHub theme) that carries every
-figure, then the same figures as tables inside a collapsed drop-down. Only the text between
-the two markers is replaced; everything else is preserved byte for byte. The snapshot is
-validated before anything is written, and every file is replaced atomically.
+The README block holds its title, a dashboard image that carries every figure, and the
+snapshot line. Only the text between the two markers is replaced; everything else is
+preserved byte for byte. The snapshot is validated before anything is written, and every
+file is replaced atomically.
 """
 
 import argparse
@@ -19,12 +19,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / 'reports/project_progress.json'
 README = ROOT / 'README.md'
-# Relative to the folder of the generated README, so the image links stay valid.
-ASSET_DIR = 'docs/assets'
-ASSET_NAME = 'dp001_dashboard_{theme}.svg'
+# Relative to the folder of the generated README, so the image link stays valid.
+IMAGE = 'dashboards/project_delivery_dashboard.svg'
+# The published image keeps a white background whatever the reader's theme.
+THEME = 'light'
+SECTION_TITLE = '## Project Delivery Dashboard'
+IMAGE_TITLE = 'DP-001 — Project Delivery Dashboard'
 
-BEGIN = '<!-- BEGIN: GENERATED_PROJECT_PROGRESS -->'
-END = '<!-- END: GENERATED_PROJECT_PROGRESS -->'
+BEGIN = '<!-- BEGIN:DP001_DASHBOARD -->'
+END = '<!-- END:DP001_DASHBOARD -->'
 PRODUCT_ID = 'DP-001'
 SCHEMA_VERSIONS = ('1', '1.0', '1.0.0')
 IDENTITY_KEYS = ('snapshot_at', 'run_id', 'source_revision', 'repository', 'project_number')
@@ -210,10 +213,6 @@ def clip(label, limit):
     return label if len(label) <= limit else f'{label[: limit - 1]}…'
 
 
-def asset_path(theme):
-    return f'{ASSET_DIR}/{ASSET_NAME.format(theme=theme)}'
-
-
 # --- dashboard image ---------------------------------------------------------------------
 
 
@@ -327,7 +326,7 @@ def summary(m):
     )
 
 
-def dashboard(dp, theme):
+def dashboard(dp, theme=THEME):
     """Standalone SVG dashboard for one theme; deterministic and free of any timestamp."""
     m = validate(dp)
     c = THEMES[theme]
@@ -364,39 +363,12 @@ def dashboard(dp, theme):
 
 
 def render(dp):
-    """Markdown section: the dashboard image, then the same data in a collapsed drop-down."""
+    """Markdown block: title, dashboard image (its tooltip carries the figures), source line."""
     m = validate(dp)
-    done, matched = m['done_count'], m['matched_count']
-    evidence = f'{percent(m["evidence_ratio"])} ({m["evidence_done_count"]}/{done})'
     lines = [
-        '<picture>',
-        f'  <source media="(prefers-color-scheme: dark)" srcset="{asset_path("dark")}">',
-        f'  <img src="{asset_path("light")}" alt="{xml(summary(m))}" width="{WIDTH}">',
-        '</picture>',
+        SECTION_TITLE,
         '',
-        '<details>',
-        '<summary>Voir les données en tableau</summary>',
-        '',
-        '| Indicateur | Valeur |',
-        '| --- | ---: |',
-        f'| Avancement global | {percent(m["progress_ratio"])} |',
-        f'| Tickets rapprochés / attendus | {matched} / {m["expected_count"]} |',
-        f'| Tickets terminés | {done} |',
-        f'| Evidence coverage | {evidence} |',
-        '',
-        '| Statut | Tickets |',
-        '| --- | ---: |',
-        *(f'| {safe(name)} | {count} |' for name, count in status_rows(m)),
-        '',
-        '| Phase | Terminés | Tickets |',
-        '| --- | ---: | ---: |',
-        *(f'| {safe(name)} | {ok} | {total} |' for name, ok, total in phase_rows(dp, m)),
-        '',
-        '| Priorité | Tickets |',
-        '| --- | ---: |',
-        *(f'| {safe(name)} | {count} |' for name, count in sorted(m['by_priority'].items())),
-        '',
-        '</details>',
+        f'![{IMAGE_TITLE}]({IMAGE} "{xml(summary(m))}")',
         '',
     ]
     source = f'Snapshot: {safe(dp["snapshot_at"])} · Schema: {safe(dp["schema_version"])}'
@@ -463,10 +435,10 @@ def write_if_changed(target, payload):
 
 
 def generate(snapshot, readme, output=None):
-    """Regenerate the images and the section. Returns True when a file was written.
+    """Regenerate the image and the block. Returns True when a file was written.
 
     Nothing is rewritten when only the snapshot timestamp changed: a scheduled run with
-    unchanged figures must not produce a commit. The images are written before the README,
+    unchanged figures must not produce a commit. The image is written before the README,
     so the README never points to a missing image.
     """
     try:
@@ -474,7 +446,7 @@ def generate(snapshot, readme, output=None):
     except ValueError as exc:
         raise ProgressError(f'Snapshot is not valid JSON ({type(exc).__name__})') from exc
     section = render(dp)
-    images = {theme: dashboard(dp, theme).encode('utf-8') for theme in THEMES}
+    image = dashboard(dp).encode('utf-8')
     try:
         original = readme.read_bytes().decode('utf-8')
     except UnicodeDecodeError as exc:
@@ -483,9 +455,7 @@ def generate(snapshot, readme, output=None):
     target = output or readme
     if target.resolve() == snapshot.resolve():
         raise ProgressError('Output cannot overwrite snapshot')
-    changed = False
-    for theme, payload in images.items():
-        changed |= write_if_changed(target.parent / asset_path(theme), payload)
+    changed = write_if_changed(target.parent / IMAGE, image)
     if output is None and not changed and stable(original[start:stop]) == stable(section):
         return False
     result = replace_section(original, section).encode('utf-8')
@@ -499,7 +469,7 @@ def main(argv=None):
     parser.add_argument(
         '--output',
         type=Path,
-        help=f'Preview path; leaves README intact (images go to {ASSET_DIR}/ next to it)',
+        help=f'Preview path; leaves README intact (the image goes to {IMAGE} next to it)',
     )
     args = parser.parse_args(argv)
     try:

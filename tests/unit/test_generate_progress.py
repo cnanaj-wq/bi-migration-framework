@@ -16,7 +16,7 @@ from generate_progress import (
     replace_section,
 )
 
-ASSETS = ('dp001_dashboard_dark.svg', 'dp001_dashboard_light.svg')
+IMAGE = 'dashboards/project_delivery_dashboard.svg'
 
 
 def record(status, phase, priority='P0'):
@@ -94,37 +94,30 @@ def texts(svg):
 # --- README section ----------------------------------------------------------------------
 
 
-def test_section_shows_the_dashboard_for_both_github_themes(dp):
-    text = render(dp)
-    assert f'media="(prefers-color-scheme: dark)" srcset="docs/assets/{ASSETS[0]}">' in text
-    assert f'<img src="docs/assets/{ASSETS[1]}" alt="Tableau de bord DP-001 : ' in text
-    assert 'avancement 50 %, 2/4 tickets terminés, Quality Gate PASS' in text
+def test_markers_are_the_documented_ones():
+    assert BEGIN == '<!-- BEGIN:DP001_DASHBOARD -->'
+    assert END == '<!-- END:DP001_DASHBOARD -->'
+    assert gp.IMAGE == IMAGE
 
 
-def test_section_keeps_the_tables_in_a_collapsed_drop_down(dp):
-    text = render(dp)
-    lines = text.split('\n')
-    assert lines[0] == '<picture>' and lines[3] == '</picture>'
-    assert lines[5:7] == ['<details>', '<summary>Voir les données en tableau</summary>']
-    assert '<details open' not in text
-    inside = text[text.index('<details>') : text.index('</details>')]
-    for row in (
-        '| Avancement global | 50 % |',
-        '| Tickets rapprochés / attendus | 4 / 4 |',
-        '| Tickets terminés | 2 |',
-        '| Evidence coverage | 50 % (1/2) |',
-        '| Blocked | 0 |',
-        '| LAB 00 | 2 | 3 |',
-        '| LAB 01 | 0 | 1 |',
-        '| P1 | 0 |',
-    ):
-        assert row in inside
-    assert lines[-3:] == ['', 'Source: DP-001 · Snapshot: 2026-11-28T00:00:00Z · Schema: 1.0.0', '']
+def test_block_is_the_title_the_image_and_the_source_line(dp):
+    tooltip = (
+        'Tableau de bord DP-001 : avancement 50 %, 2/4 tickets terminés, '
+        'Quality Gate PASS, evidence coverage 50 %.'
+    )
+    assert render(dp).split('\n') == [
+        '## Project Delivery Dashboard',
+        '',
+        f'![DP-001 — Project Delivery Dashboard]({IMAGE} "{tooltip}")',
+        '',
+        'Source: DP-001 · Snapshot: 2026-11-28T00:00:00Z · Schema: 1.0.0',
+        '',
+    ]
 
 
-def test_table_labels_are_neutralised(dp):
-    relabel(dp, 'phase', 'LAB 01', 'A|B <x>')
-    assert '| A&#124;B &lt;x&gt; | 0 | 1 |' in render(dp)
+def test_published_image_has_a_white_background(dp):
+    assert dashboard(dp) == dashboard(dp, 'light')
+    assert gp.THEMES['light']['surface'] in dashboard(dp)
 
 
 def test_dashboard_carries_every_figure_of_the_snapshot(dp):
@@ -354,20 +347,15 @@ def test_begin_marker_on_the_last_line_gets_a_line_break(monkeypatch):
 # --- generation --------------------------------------------------------------------------
 
 
-def assets(folder):
-    return {name: (folder / 'docs/assets' / name) for name in ASSETS}
-
-
-def test_generation_writes_the_images_and_the_section(files, dp):
+def test_generation_writes_the_image_and_the_block(files, dp):
     snapshot, readme = files
     assert generate(snapshot, readme)
     written = readme.read_bytes()
-    assert written.startswith(f'head\n{BEGIN}\n<picture>'.encode())
+    assert written.startswith(f'head\n{BEGIN}\n## Project Delivery Dashboard\n'.encode())
     assert written.endswith(f'\n{END}\ntail\n'.encode())
-    for name, path in assets(readme.parent).items():
-        theme = name.rsplit('_', 1)[1].removesuffix('.svg')
-        assert path.read_bytes() == dashboard(dp, theme).encode('utf-8')
-        assert b'\r' not in path.read_bytes()
+    image = (readme.parent / IMAGE).read_bytes()
+    assert image == dashboard(dp).encode('utf-8')
+    assert b'\r' not in image
 
 
 def test_generation_is_idempotent(files):
@@ -378,15 +366,15 @@ def test_generation_is_idempotent(files):
     assert readme.read_bytes() == before
 
 
-def test_preview_leaves_the_readme_and_its_images_intact(files, tmp_path):
+def test_preview_leaves_the_readme_and_its_image_intact(files, tmp_path):
     snapshot, readme = files
     before = readme.read_bytes()
     preview = tmp_path / 'preview' / 'README.md'
     assert generate(snapshot, readme, preview)
     assert readme.read_bytes() == before
-    assert not (tmp_path / 'docs').exists()
-    assert b'<picture>' in preview.read_bytes()
-    assert all(path.is_file() for path in assets(preview.parent).values())
+    assert not (tmp_path / 'dashboards').exists()
+    assert IMAGE.encode() in preview.read_bytes()
+    assert (preview.parent / IMAGE).is_file()
     assert not generate(snapshot, readme, preview)
 
 
@@ -400,10 +388,10 @@ def test_a_new_timestamp_alone_rewrites_nothing(files, dp):
     assert readme.read_bytes() == written
 
 
-def test_changed_figures_rewrite_the_readme_and_the_images(files, dp):
+def test_changed_figures_rewrite_the_readme_and_the_image(files, dp):
     snapshot, readme = files
     generate(snapshot, readme)
-    images = {name: path.read_bytes() for name, path in assets(readme.parent).items()}
+    image = (readme.parent / IMAGE).read_bytes()
     dp['snapshot_at'] = '2026-11-29T00:00:00Z'
     dp['metrics'].update(evidence_done_count=2, evidence_ratio=1.0)
     snapshot.write_text(json.dumps(dp), encoding='utf-8')
@@ -411,15 +399,14 @@ def test_changed_figures_rewrite_the_readme_and_the_images(files, dp):
     text = readme.read_text(encoding='utf-8')
     assert 'evidence coverage 100 %' in text
     assert '2026-11-29T00:00:00Z' in text
-    for name, path in assets(readme.parent).items():
-        assert path.read_bytes() != images[name]
+    assert (readme.parent / IMAGE).read_bytes() != image
 
 
 def test_a_missing_image_is_restored_without_touching_the_readme(files):
     snapshot, readme = files
     generate(snapshot, readme)
     written = readme.read_bytes()
-    lost = assets(readme.parent)[ASSETS[0]]
+    lost = readme.parent / IMAGE
     lost.unlink()
     assert generate(snapshot, readme)
     assert lost.is_file()
@@ -442,7 +429,7 @@ def test_unusable_snapshot_writes_nothing(files, content):
     with pytest.raises(ProgressError):
         generate(snapshot, readme)
     assert readme.read_bytes() == before
-    assert not (readme.parent / 'docs').exists()
+    assert not (readme.parent / 'dashboards').exists()
 
 
 def test_bad_readme_writes_nothing(files):
@@ -450,7 +437,7 @@ def test_bad_readme_writes_nothing(files):
     readme.write_bytes(b'no markers')
     with pytest.raises(ProgressError, match='exactly one marker pair'):
         generate(snapshot, readme)
-    assert not (readme.parent / 'docs').exists()
+    assert not (readme.parent / 'dashboards').exists()
     readme.write_bytes(b'\xff\xfe')
     with pytest.raises(ProgressError, match='not valid UTF-8'):
         generate(snapshot, readme)
@@ -475,7 +462,7 @@ def test_failed_write_leaves_no_partial_file(files, monkeypatch):
     with pytest.raises(OSError, match='disk full'):
         generate(snapshot, readme)
     assert readme.read_bytes() == before
-    assert list((readme.parent / 'docs/assets').iterdir()) == []
+    assert list((readme.parent / 'dashboards').iterdir()) == []
 
 
 @pytest.mark.skipif(os.name == 'nt', reason='POSIX permissions')
