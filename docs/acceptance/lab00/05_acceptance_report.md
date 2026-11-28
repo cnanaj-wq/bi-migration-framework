@@ -8,12 +8,12 @@
 Section générée par `scripts/run_acceptance.py` : ne pas la modifier à la main. Elle rapporte des faits ; la décision reste celle du validateur.
 
 <!-- BEGIN:LAB00_ACCEPTANCE_SUMMARY -->
-- Baseline : SHA `c6dc3dedac62` · 2026-11-28T08:49:48Z · répertoire de travail modifié
+- Baseline : SHA `a527d0850294` · 2026-11-28T08:51:47Z · répertoire de travail propre
 - Cas exécutés : 4 / 10
 - PASS / FAIL / BLOCKED / NOT RUN : 4 / 0 / 0 / 6
 - Tickets dont tous les cas sont PASS : 1 / 6 (LAB00-001)
 - Anomalies automatiques ouvertes : 0
-- Condition de clôture sans réserve : non remplie (6 cas non exécuté(s) ; exécution automatisée absente ou hors d’un répertoire de travail propre)
+- Condition de clôture sans réserve : non remplie (6 cas non exécuté(s))
 <!-- END:LAB00_ACCEPTANCE_SUMMARY -->
 
 ## Compléments à renseigner par le validateur
