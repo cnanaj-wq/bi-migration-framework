@@ -8,7 +8,7 @@
 Section générée par `scripts/run_acceptance.py` : ne pas la modifier à la main. Elle rapporte des faits ; la décision reste celle du validateur.
 
 <!-- BEGIN:LAB00_ACCEPTANCE_SUMMARY -->
-- Baseline : SHA `a691f78b9169` · 2026-11-28T09:10:53Z · répertoire de travail propre
+- Baseline : SHA `c52510094322` · 2026-11-28T09:13:07Z · répertoire de travail propre
 - Cas exécutés : 4 / 10
 - PASS / FAIL / BLOCKED / NOT RUN : 4 / 0 / 0 / 6
 - Tickets dont tous les cas sont PASS : 1 / 6 (LAB00-001)
