@@ -29,19 +29,19 @@
 <text x="140" y="264" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">0</text>
 <text x="28" y="288" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">Todo</text>
 <rect x="132" y="278" width="272" height="12" rx="4" fill="#2a78d6"/>
-<text x="412" y="288" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">60</text>
+<text x="412" y="288" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">59</text>
 <text x="28" y="312" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">Ready</text>
 <text x="140" y="312" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">0</text>
 <text x="28" y="336" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">In Progress</text>
-<rect x="132" y="326" width="4.5" height="12" rx="4" fill="#2a78d6"/>
-<text x="144.5" y="336" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">1</text>
+<rect x="132" y="326" width="9.2" height="12" rx="4" fill="#2a78d6"/>
+<text x="149.2" y="336" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">2</text>
 <text x="28" y="360" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">Review</text>
 <text x="140" y="360" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">0</text>
 <text x="28" y="384" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">Blocked</text>
 <text x="140" y="384" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">0</text>
 <text x="28" y="408" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">Done</text>
-<rect x="132" y="398" width="4.5" height="12" rx="4" fill="#2a78d6"/>
-<text x="144.5" y="408" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">1</text>
+<rect x="132" y="398" width="4.6" height="12" rx="4" fill="#2a78d6"/>
+<text x="144.6" y="408" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="start">1</text>
 <text x="476" y="232" font-size="13" font-weight="600" fill="#0b0b0b" text-anchor="start">Avancement par phase</text>
 <text x="476" y="264" font-size="12" font-weight="400" fill="#52514e" text-anchor="start">LAB 00</text>
 <rect x="548" y="256" width="292" height="8" rx="4" fill="#e1e0d9"/>

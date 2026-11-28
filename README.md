@@ -98,9 +98,9 @@ de l'avancement et de la qualité du projet.
 | Status | Tickets |
 | --- | ---: |
 | Backlog | 0 |
-| Todo | 60 |
+| Todo | 59 |
 | Ready | 0 |
-| In Progress | 1 |
+| In Progress | 2 |
 | Review | 0 |
 | Blocked | 0 |
 | Done | 1 |
@@ -130,7 +130,7 @@ de l'avancement et de la qualité du projet.
 
 </details>
 
-Source: DP-001 · Snapshot: 2026-11-27T23:58:05.766718Z · Schema: 1.0.0
+Source: DP-001 · Snapshot: 2026-11-28T00:47:57.051860Z · Schema: 1.0.0
 <!-- END: GENERATED_PROJECT_PROGRESS -->
 
 ## État d'avancement — BI Migration & Data Governance Framework
