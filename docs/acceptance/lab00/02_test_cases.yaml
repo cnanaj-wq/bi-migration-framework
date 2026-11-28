@@ -1,0 +1,198 @@
+description: Cas de recette du socle LAB 00; résultats historiques distincts de la
+  recette courante.
+version: 0.1.0
+lab: LAB 00
+cases:
+- id: REC-001
+  title: Python & Git Foundation
+  description: Valider Python & Git Foundation dans le périmètre Foundation.
+  ticket_ids:
+  - LAB00-001
+  requirement_ids:
+  - FR-013-01
+  priority: P0
+  historical_status: PASS_HISTORIQUE
+  historical_evidence: Commit initial 29a7335 et CI Ubuntu réussie
+  steps:
+  - Vérifier git status, git rev-parse HEAD, uv sync --locked puis uv run python --version.
+  acceptance_criteria:
+  - Installation reproductible depuis un checkout propre; commit et configuration
+    identifiés.
+  result: NOT_RUN
+  evidence: []
+- id: REC-002
+  title: Solution Architecture
+  description: Valider Solution Architecture dans le périmètre Foundation.
+  ticket_ids:
+  - LAB00-002
+  requirement_ids:
+  - NFR-MNT-009
+  priority: P0
+  historical_status: A_VALIDER
+  historical_evidence: D0, C1 et C2 présents dans architecture/diagrams; aucune vue
+    C3 dans le dépôt au 28/11/2026 (AN-008)
+  steps:
+  - Relire docs/04_solution_architecture.md; vérifier les liens C1 à C3, les interfaces
+    et les frontières de confiance.
+  acceptance_criteria:
+  - Trois vues intégrées, cohérentes et décisions structurantes documentées.
+  result: NOT_RUN
+  evidence: []
+- id: REC-003
+  title: Requirements Engineering
+  description: Valider Requirements Engineering dans le périmètre Foundation.
+  ticket_ids:
+  - LAB00-003
+  requirement_ids:
+  - NFR-MNT-009
+  priority: P1
+  historical_status: A_VALIDER
+  historical_evidence: BR, FR, NFR et glossaire rédigés
+  steps:
+  - Relire docs/01_business_requirements.md à 03_non_functional_requirements.md et
+    12_glossary.md; enregistrer les incohérences et versions approuvées.
+  acceptance_criteria:
+  - Exigences identifiées, non ambiguës, vérifiables; versions approuvées identifiées.
+  result: NOT_RUN
+  evidence: []
+- id: REC-004
+  title: Architecture Decisions
+  description: Valider Architecture Decisions dans le périmètre Foundation.
+  ticket_ids:
+  - LAB00-004
+  requirement_ids:
+  - NFR-MNT-009
+  priority: P1
+  historical_status: A_VALIDER
+  historical_evidence: ADR-015 est le seul ADR présent dans architecture/adr au 28/11/2026
+    (AN-008)
+  steps:
+  - Inventorier les décisions structurantes et vérifier leur fiche, statut, alternatives
+    et conséquences; contrôler les diagrammes référencés.
+  acceptance_criteria:
+  - ADR individuels et diagrammes référencés disponibles; décisions ouvertes explicitement
+    suivies.
+  result: NOT_RUN
+  evidence: []
+- id: REC-005
+  title: Project Management as Code
+  description: Valider Project Management as Code dans le périmètre Foundation.
+  ticket_ids:
+  - LAB00-005
+  requirement_ids:
+  - FR-013-01
+  priority: P0
+  historical_status: PASS_HISTORIQUE
+  historical_evidence: 62 Issues et 62 items; 59 créés en 709,54 s; run Apply 46073637878
+    sans écriture
+  steps:
+  - Contrôler les identifiants stables du YAML et des Issues/Project; relancer un
+    Dry Run; consulter les preuves de reprise et de réconciliation.
+  acceptance_criteria:
+  - Même ensemble d’identifiants, aucun doublon, statuts préservés, aucune écriture
+    en simulation.
+  result: NOT_RUN
+  evidence: []
+- id: REC-006
+  title: Requirements Traceability & MVP
+  description: Valider Requirements Traceability & MVP dans le périmètre Foundation.
+  ticket_ids:
+  - LAB00-006
+  requirement_ids:
+  - FR-009-01
+  priority: P1
+  historical_status: A_VALIDER
+  historical_evidence: docs/13_requirements_traceability.md et docs/14_acceptance_criteria.md
+    vides (0 octet) au 28/11/2026 (AN-008)
+  steps:
+  - Lire docs/13_requirements_traceability.md et docs/14_acceptance_criteria.md; relier
+    exigences MVP, tickets, tests et preuves.
+  acceptance_criteria:
+  - Toutes les exigences MVP ont un test et un critère; hors périmètre et écarts documentés.
+  result: NOT_RUN
+  evidence: []
+- id: REC-007
+  title: Quality Engineering
+  description: Valider Quality Engineering dans le périmètre Foundation.
+  ticket_ids:
+  - LAB00-005
+  requirement_ids:
+  - FR-013-01
+  priority: P0
+  historical_status: PASS_HISTORIQUE
+  historical_evidence: CI 46091637355 (run n°19) réussie sur le SHA 1076eef; 279 tests,
+    couverture lignes et branches 100 % (artefact pytest.log)
+  notes: Aucun ticket LAB00 dédié à la qualité logicielle; rattachement à LAB00-005
+    à confirmer par le responsable (AN-013).
+  steps:
+  - Exécuter Ruff et Pytest avec couverture de branches sur le SHA de recette; comparer
+    au run 46091637355 si le SHA est 1076eef, sinon relancer la CI.
+  acceptance_criteria:
+  - Lint/format conformes, tous tests verts, couverture lignes et branches à 100 %
+    selon seuil actuel.
+  result: NOT_RUN
+  evidence: []
+- id: REC-008
+  title: Data Product DP-001
+  description: Valider Data Product DP-001 dans le périmètre Foundation.
+  ticket_ids:
+  - LAB00-005
+  requirement_ids:
+  - FR-013-01
+  priority: P0
+  historical_status: PASS_HISTORIQUE
+  historical_evidence: Publication locale PASS, 62/62, zéro avertissement, published=True
+  notes: Aucun ticket LAB00 dédié à DP-001; rattachement à LAB00-005 à confirmer par
+    le responsable (AN-013).
+  steps:
+  - Exécuter le moteur sans publication puis --publish si PASS; contrôler contrat,
+    snapshot, run_id, source_revision et rapports; vérifier un test négatif sans écrasement
+    du dernier snapshot.
+  acceptance_criteria:
+  - Snapshot conforme, 62/62 pour baseline, aucun doublon, blocage sur erreur critique,
+    traçabilité et confidentialité.
+  result: NOT_RUN
+  evidence: []
+- id: REC-009
+  title: Dynamic README
+  description: Valider Dynamic README dans le périmètre Foundation.
+  ticket_ids:
+  - LAB00-005
+  requirement_ids:
+  - FR-013-01
+  priority: P0
+  historical_status: PARTIEL
+  historical_evidence: Trois runs update_progress manuels réussis (46089150877, 46089769214,
+    46090047597); commit automatique 778a3df; aucun run planifié observé au 28/11/2026
+  notes: Aucun ticket LAB00 dédié au README dynamique; rattachement à LAB00-005 à confirmer
+    par le responsable (AN-013).
+  steps:
+  - Vérifier README sur GitHub et commit automatique; comparer snapshot, SVG et données
+    GitHub; contrôler la conservation du texte statique; observer un run planifié.
+  acceptance_criteria:
+  - Changement de statut répercuté, source horodatée, SVG publié, actualisation planifiée
+    confirmée ou réserve acceptée.
+  result: NOT_RUN
+  evidence: []
+- id: REC-010
+  title: Security & Governance
+  description: Valider Security & Governance dans le périmètre Foundation.
+  ticket_ids:
+  - LAB00-004
+  requirement_ids:
+  - NFR-MNT-009
+  priority: P0
+  historical_status: A_VALIDER
+  historical_evidence: PAT classic et secret configurés; risques résiduels connus
+    (AN-004 à AN-007)
+  notes: Aucun ticket LAB00 dédié à la sécurité; rattachement à LAB00-004 à confirmer
+    par le responsable (AN-013).
+  steps:
+  - Vérifier fichiers suivis, permissions, durée du PAT, séparation lecture/écriture,
+    verrouillage des dépendances, actions épinglées et concurrence; ouvrir tickets
+    résiduels.
+  acceptance_criteria:
+  - Aucun secret exposé; risques critiques traités ou décision explicite de non-clôture;
+    risques résiduels acceptés et suivis.
+  result: NOT_RUN
+  evidence: []

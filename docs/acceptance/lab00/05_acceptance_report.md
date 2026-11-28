@@ -1,0 +1,29 @@
+# PV de recette — LAB 00
+
+**Projet :** BI Migration & Data Governance Framework  
+**Statut :** PROJET — NON SIGNÉ  
+**Décision :** EN ATTENTE (aucune clôture autorisée par ce document)
+
+## Baseline de recette
+- SHA : à renseigner
+- Date : à renseigner
+- Exécutant / validateur : à renseigner
+- Runs CI / reporting : à renseigner
+
+## Résultats
+- Cas exécutés : à renseigner / 10
+- PASS / FAIL / BLOCKED / NOT_RUN : à renseigner
+- Tickets LAB00 validés : à renseigner / 6
+- Nombre de tests et couverture lignes/branches : à renseigner sur le SHA de recette
+- Complétude DP-001 et avertissements : à renseigner
+
+## Décision
+Sélectionner après exécution : acceptation / acceptation avec réserves non bloquantes / refus. Les anomalies critiques non résolues, critères MVP non satisfaits et preuves manquantes empêchent une clôture sans réserve. Les risques de sécurité doivent faire l’objet d’une décision explicite ; ne pas assimiler succès CI et conformité production.
+
+## Réserves et suivi
+Référencer les anomalies, responsables, échéances et mesures compensatoires. L’actualisation planifiée et le rendu distant restent à vérifier à la date de préparation.
+
+## Après validation
+Clôturer uniquement les Issues dont les critères sont satisfaits, renseigner Validation Evidence, lancer update_progress.yml et contrôler le nouveau snapshot et README. Basculer ensuite vers LAB 01 selon la décision du responsable.
+
+**Validation humaine :** nom, date, décision et signature à renseigner.
