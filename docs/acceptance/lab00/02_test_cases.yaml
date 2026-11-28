@@ -1,10 +1,27 @@
 # Source de vérité des cas de recette LAB 00.
 #
-# mode: automated -> le verdict est calculé par scripts/run_acceptance.py à partir des
-#                    contrôles nommés dans "checks"; "result" et "evidence" sont ignorés.
-# mode absent     -> cas manuel: le validateur renseigne lui-même "result"
-#                    (NOT_RUN, PASS, FAIL, BLOCKED) et "evidence"; PASS et FAIL exigent
-#                    au moins une preuve.
+# Deux dimensions sont tenues séparées: ce que constatent les contrôles automatiques, et
+# l'acceptation du cas.
+#
+# mode: automated -> le cas est accepté par ses contrôles ("checks"), calculés par
+#                    scripts/run_acceptance.py; "result" et "evidence" sont ignorés.
+# mode absent     -> validation humaine. "checks" (facultatif) nomme les contrôles objectifs
+#                    qui préparent la revue; ils ne valident jamais le cas à votre place.
+#                    Le validateur renseigne:
+#                      result              NOT_RUN, PASS, FAIL ou BLOCKED
+#                      evidence            preuves (obligatoires pour PASS et FAIL)
+#                      validated_by        identité du validateur   (PASS, FAIL, BLOCKED)
+#                      validated_at        date et heure            (PASS, FAIL, BLOCKED)
+#                      source_revision     commit Git validé        (obligatoire pour PASS)
+#                      validation_comment  justification de la décision
+#                    "deliverables" liste les livrables du cas: s'ils changent après
+#                    source_revision, une nouvelle revue est demandée.
+#
+# Acceptation affichée pour un cas humain:
+#   contrôle en échec               -> FAIL ou BLOCKED, un PASS humain est refusé
+#   contrôles réussis, sans verdict -> READY FOR REVIEW
+#   PASS signé, livrables inchangés -> PASS
+# Ce fichier n'est jamais réécrit par le script: une exécution ne remplace pas une décision.
 #
 # Après toute modification:  uv run python scripts/run_acceptance.py --render-only
 description: Cas de recette du socle LAB 00; résultats historiques distincts de la
@@ -44,6 +61,11 @@ cases:
   historical_status: A_VALIDER
   historical_evidence: D0, C1 et C2 présents dans architecture/diagrams; aucune vue
     C3 dans le dépôt au 28/11/2026 (AN-008)
+  checks:
+  - architecture_views
+  deliverables:
+  - docs/04_solution_architecture.md
+  - architecture/diagrams
   steps:
   - Relire docs/04_solution_architecture.md; vérifier les liens C1 à C3, les interfaces
     et les frontières de confiance.
@@ -51,6 +73,10 @@ cases:
   - Trois vues intégrées, cohérentes et décisions structurantes documentées.
   result: NOT_RUN
   evidence: []
+  validated_by: ''
+  validated_at: ''
+  source_revision: ''
+  validation_comment: ''
 - id: REC-003
   title: Requirements Engineering
   description: Valider Requirements Engineering dans le périmètre Foundation.
@@ -61,6 +87,13 @@ cases:
   priority: P1
   historical_status: A_VALIDER
   historical_evidence: BR, FR, NFR et glossaire rédigés
+  checks:
+  - requirements_baseline
+  deliverables:
+  - docs/01_business_requirements.md
+  - docs/02_functional_requirements.md
+  - docs/03_non_functional_requirements.md
+  - docs/12_glossary.md
   steps:
   - Relire docs/01_business_requirements.md à 03_non_functional_requirements.md et
     12_glossary.md; enregistrer les incohérences et versions approuvées.
@@ -68,6 +101,10 @@ cases:
   - Exigences identifiées, non ambiguës, vérifiables; versions approuvées identifiées.
   result: NOT_RUN
   evidence: []
+  validated_by: ''
+  validated_at: ''
+  source_revision: ''
+  validation_comment: ''
 - id: REC-004
   title: Architecture Decisions
   description: Valider Architecture Decisions dans le périmètre Foundation.
@@ -79,6 +116,11 @@ cases:
   historical_status: A_VALIDER
   historical_evidence: ADR-015 est le seul ADR présent dans architecture/adr au 28/11/2026
     (AN-008)
+  checks:
+  - decision_records
+  deliverables:
+  - architecture/adr
+  - architecture/diagrams
   steps:
   - Inventorier les décisions structurantes et vérifier leur fiche, statut, alternatives
     et conséquences; contrôler les diagrammes référencés.
@@ -87,6 +129,10 @@ cases:
     suivies.
   result: NOT_RUN
   evidence: []
+  validated_by: ''
+  validated_at: ''
+  source_revision: ''
+  validation_comment: ''
 - id: REC-005
   title: Project Management as Code
   description: Valider Project Management as Code dans le périmètre Foundation.
@@ -121,6 +167,11 @@ cases:
   historical_status: A_VALIDER
   historical_evidence: docs/13_requirements_traceability.md et docs/14_acceptance_criteria.md
     vides (0 octet) au 28/11/2026 (AN-008)
+  checks:
+  - traceability_matrix
+  deliverables:
+  - docs/13_requirements_traceability.md
+  - docs/14_acceptance_criteria.md
   steps:
   - Lire docs/13_requirements_traceability.md et docs/14_acceptance_criteria.md; relier
     exigences MVP, tickets, tests et preuves.
@@ -128,6 +179,10 @@ cases:
   - Toutes les exigences MVP ont un test et un critère; hors périmètre et écarts documentés.
   result: NOT_RUN
   evidence: []
+  validated_by: ''
+  validated_at: ''
+  source_revision: ''
+  validation_comment: ''
 - id: REC-007
   title: Quality Engineering
   description: Valider Quality Engineering dans le périmètre Foundation.
@@ -169,6 +224,7 @@ cases:
   mode: automated
   checks:
   - dp001
+  - dp001_contract
   steps:
   - Exécuter le moteur sans publication puis --publish si PASS; contrôler contrat,
     snapshot, run_id, source_revision et rapports; vérifier un test négatif sans écrasement
@@ -191,6 +247,11 @@ cases:
     46090047597); commit automatique 778a3df; aucun run planifié observé au 28/11/2026
   notes: Aucun ticket LAB00 dédié au README dynamique; rattachement à LAB00-005 à confirmer
     par le responsable (AN-013).
+  checks:
+  - scheduled_refresh
+  deliverables:
+  - .github/workflows/update_progress.yml
+  - scripts/generate_progress.py
   steps:
   - Vérifier README sur GitHub et commit automatique; comparer snapshot, SVG et données
     GitHub; contrôler la conservation du texte statique; observer un run planifié.
@@ -199,6 +260,10 @@ cases:
     confirmée ou réserve acceptée.
   result: NOT_RUN
   evidence: []
+  validated_by: ''
+  validated_at: ''
+  source_revision: ''
+  validation_comment: ''
 - id: REC-010
   title: Security & Governance
   description: Valider Security & Governance dans le périmètre Foundation.
@@ -212,6 +277,11 @@ cases:
     (AN-004 à AN-007)
   notes: Aucun ticket LAB00 dédié à la sécurité; rattachement à LAB00-004 à confirmer
     par le responsable (AN-013).
+  checks:
+  - security_baseline
+  deliverables:
+  - .github/workflows
+  - .gitignore
   steps:
   - Vérifier fichiers suivis, permissions, durée du PAT, séparation lecture/écriture,
     verrouillage des dépendances, actions épinglées et concurrence; ouvrir tickets
@@ -221,3 +291,7 @@ cases:
     risques résiduels acceptés et suivis.
   result: NOT_RUN
   evidence: []
+  validated_by: ''
+  validated_at: ''
+  source_revision: ''
+  validation_comment: ''

@@ -42,7 +42,12 @@ Les cas automatisés (REC-001, 005, 007, 008) s’exécutent d’une seule comma
 ```powershell
 uv run python scripts/run_acceptance.py
 ```
-Le même traitement se lance depuis GitHub Actions avec le workflow « LAB 00 - Acceptance », sur un répertoire de travail propre. Les cas manuels (REC-002, 003, 004, 006, 009, 010) se saisissent dans `02_test_cases.yaml`, puis `uv run python scripts/run_acceptance.py --render-only` régénère les documents.
+Le même traitement se lance depuis GitHub Actions avec le workflow « LAB 00 - Acceptance », sur un répertoire de travail propre. Les cas à validation humaine (REC-002, 003, 004, 006, 009, 010) tiennent deux dimensions séparées, pour ne pas confondre un contrôle technique réussi avec un livrable accepté :
+
+- **Contrôles automatiques** (`scripts/acceptance_checks.py`) : ils vérifient la partie objective du critère (document présent et non vide, liens valides, statut approuvé, exigences tracées, run planifié observé, aucun motif de secret connu). Un scanner de secrets montre qu’aucun motif connu n’a été détecté ; il ne garantit pas l’absence de tout secret.
+- **Acceptation** : seule la décision du validateur, saisie dans `02_test_cases.yaml` (`result`, `evidence`, `validated_by`, `validated_at`, `source_revision`, `validation_comment`), accepte le cas.
+
+Règles appliquées : un contrôle en échec bloque le cas et refuse un PASS humain ; des contrôles réussis sans décision donnent READY FOR REVIEW ; un livrable modifié après la révision validée redemande une revue ; le script ne réécrit jamais `02_test_cases.yaml`, donc une exécution ne remplace pas une décision. Après saisie, `uv run python scripts/run_acceptance.py --render-only` régénère les documents.
 
 Arrêter en cas d’échec. Ne pas exécuter de synchronisation concurrente (AN-010). La collecte réelle et la publication font l’objet de REC-008/009, après contrôle des droits et des prérequis.
 

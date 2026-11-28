@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.0.0",
+  "lab": "LAB 00",
+  "run": {
+    "started_at": "2026-11-28T09:34:10Z",
+    "sha": "9a9ec373919dde0c85a8baf38db42266bec73a50",
+    "dirty": true
+  },
+  "summary": {
+    "PASS": 4,
+    "FAIL": 6,
+    "BLOCKED": 0,
+    "READY_FOR_REVIEW": 0,
+    "NOT_RUN": 0
+  },
+  "cases": [
+    {
+      "case_id": "REC-001",
+      "title": "Python & Git Foundation",
+      "validation_mode": "AUTOMATED",
+      "acceptance_criteria": [
+        "Installation reproductible depuis un checkout propre; commit et configuration identifiés."
+      ],
+      "automated_checks": [
+        {
+          "name": "lock",
+          "outcome": "PASS",
+          "exit_code": 0
+        },
+        {
+          "name": "preflight_local",
+          "outcome": "PASS",
+          "exit_code": 0
+        }
+      ],
+      "automated_checks_status": "PASS",
+      "human_decision": null,
+      "acceptance_status": "PASS",
+      "validated_by": "",
+      "validated_at": "",
+      "evidence": [
+        "lock: PASS (code 0)",
+        "preflight_local: PASS (code 0)"
+      ],
+      "validation_comment": "",
+      "source_revision": "",
+      "deliverables": [],
+      "deliverables_review": "NOT_REQUIRED",
+      "review_note": ""
+    },
+    {
+      "case_id": "REC-002",
+      "title": "Solution Architecture",
+      "validation_mode": "HUMAN",
+      "acceptance_criteria": [
+        "Trois vues intégrées, cohérentes et décisions structurantes documentées."
+      ],
+      "automated_checks": [
+        {
+          "name": "architecture_views",
+          "outcome": "FAIL",
+          "exit_code": 1,
+          "finding": "Vue C3 : aucun document architecture/diagrams/c3_*.md non vide"
+        }
+      ],
+      "automated_checks_status": "FAIL",
+      "human_decision": "NOT_RUN",
+      "acceptance_status": "FAIL",
+      "validated_by": "",
+      "validated_at": "",
+      "evidence": [],
+      "validation_comment": "",
+      "source_revision": "",
+      "deliverables": [
+        "docs/04_solution_architecture.md",
+        "architecture/diagrams"
+      ],
+      "deliverables_review": "NOT_REQUIRED",
+      "review_note": ""
+    },
+    {
+      "case_id": "REC-003",
+      "title": "Requirements Engineering",
+      "validation_mode": "HUMAN",
+      "acceptance_criteria": [
+        "Exigences identifiées, non ambiguës, vérifiables; versions approuvées identifiées."
+      ],
+      "automated_checks": [
+        {
+          "name": "requirements_baseline",
+          "outcome": "FAIL",
+          "exit_code": 1,
+          "finding": "docs/01_business_requirements.md : statut « Draft », version approuvée attendue (+3)"
+        }
+      ],
+      "automated_checks_status": "FAIL",
+      "human_decision": "NOT_RUN",
+      "acceptance_status": "FAIL",
+      "validated_by": "",
+      "validated_at": "",
+      "evidence": [],
+      "validation_comment": "",
+      "source_revision": "",
+      "deliverables": [
+        "docs/01_business_requirements.md",
+        "docs/02_functional_requirements.md",
+        "docs/03_non_functional_requirements.md",
+        "docs/12_glossary.md"
+      ],
+      "deliverables_review": "NOT_REQUIRED",
+      "review_note": ""
+    },
+    {
+      "case_id": "REC-004",
+      "title": "Architecture Decisions",
+      "validation_mode": "HUMAN",
+      "acceptance_criteria": [
+        "ADR individuels et diagrammes référencés disponibles; décisions ouvertes explicitement suivies."
+      ],
+      "automated_checks": [
+        {
+          "name": "decision_records",
+          "outcome": "FAIL",
+          "exit_code": 1,
+          "finding": "architecture/adr : 13 ADR cité(s) sur 14 absent(s) (ADR-001, ADR-002, ADR-003, ADR-004, ADR-005…) (+1)"
+        }
+      ],
+      "automated_checks_status": "FAIL",
+      "human_decision": "NOT_RUN",
+      "acceptance_status": "FAIL",
+      "validated_by": "",
+      "validated_at": "",
+      "evidence": [],
+      "validation_comment": "",
+      "source_revision": "",
+      "deliverables": [
+        "architecture/adr",
+        "architecture/diagrams"
+      ],
+      "deliverables_review": "NOT_REQUIRED",
+      "review_note": ""
+    },
+    {
+      "case_id": "REC-005",
+      "title": "Project Management as Code",
+      "validation_mode": "AUTOMATED",
+      "acceptance_criteria": [
+        "Même ensemble d’identifiants, aucun doublon, statuts préservés, aucune écriture en simulation."
+      ],
+      "automated_checks": [
+        {
+          "name": "preflight_remote",
+          "outcome": "PASS",
+          "exit_code": 0
+        },
+        {
+          "name": "sync_dry_run",
+          "outcome": "PASS",
+          "exit_code": 0
+        }
+      ],
+      "automated_checks_status": "PASS",
+      "human_decision": null,
+      "acceptance_status": "PASS",
+      "validated_by": "",
+      "validated_at": "",
+      "evidence": [
+        "preflight_remote: PASS (code 0)",
+        "sync_dry_run: PASS (code 0)"
+      ],
+      "validation_comment": "",
+      "source_revision": "",
+      "deliverables": [],
+      "deliverables_review": "NOT_REQUIRED",
+      "review_note": ""
+    },
+    {
+      "case_id": "REC-006",
+      "title": "Requirements Traceability & MVP",
+      "validation_mode": "HUMAN",
+      "acceptance_criteria": [
+        "Toutes les exigences MVP ont un test et un critère; hors périmètre et écarts documentés."
+      ],
+      "automated_checks": [
+        {
+          "name": "traceability_matrix",
+          "outcome": "FAIL",
+          "exit_code": 1,
+          "finding": "docs/13_requirements_traceability.md : absent ou vide (+1)"
+        }
+      ],
+      "automated_checks_status": "FAIL",
+      "human_decision": "NOT_RUN",
+      "acceptance_status": "FAIL",
+      "validated_by": "",
+      "validated_at": "",
+      "evidence": [],
+      "validation_comment": "",
+      "source_revision": "",
+      "deliverables": [
+        "docs/13_requirements_traceability.md",
+        "docs/14_acceptance_criteria.md"
+      ],
+      "deliverables_review": "NOT_REQUIRED",
+      "review_note": ""
+    },
+    {
+      "case_id": "REC-007",
+      "title": "Quality Engineering",
+      "validation_mode": "AUTOMATED",
+      "acceptance_criteria": [
+        "Lint/format conformes, tous tests verts, couverture lignes et branches à 100 % selon seuil actuel."
+      ],
+      "automated_checks": [
+        {
+          "name": "ruff_lint",
+          "outcome": "PASS",
+          "exit_code": 0
+        },
+        {
+          "name": "ruff_format",
+          "outcome": "PASS",
+          "exit_code": 0
+        },
+        {
+          "name": "pytest",
+          "outcome": "PASS",
+          "exit_code": 0
+        }
+      ],
+      "automated_checks_status": "PASS",
+      "human_decision": null,
+      "acceptance_status": "PASS",
+      "validated_by": "",
+      "validated_at": "",
+      "evidence": [
+        "ruff_lint: PASS (code 0)",
+        "ruff_format: PASS (code 0)",
+        "pytest: PASS (code 0)"
+      ],
+      "validation_comment": "",
+      "source_revision": "",
+      "deliverables": [],
+      "deliverables_review": "NOT_REQUIRED",
+      "review_note": ""
+    },
+    {
+      "case_id": "REC-008",
+      "title": "Data Product DP-001",
+      "validation_mode": "AUTOMATED",
+      "acceptance_criteria": [
+        "Snapshot conforme, 62/62 pour baseline, aucun doublon, blocage sur erreur critique, traçabilité et confidentialité."
+      ],
+      "automated_checks": [
+        {
+          "name": "dp001",
+          "outcome": "PASS",
+          "exit_code": 0
+        }
+      ],
+      "automated_checks_status": "PASS",
+      "human_decision": null,
+      "acceptance_status": "PASS",
+      "validated_by": "",
+      "validated_at": "",
+      "evidence": [
+        "dp001: PASS (code 0)"
+      ],
+      "validation_comment": "",
+      "source_revision": "",
+      "deliverables": [],
+      "deliverables_review": "NOT_REQUIRED",
+      "review_note": ""
+    },
+    {
+      "case_id": "REC-009",
+      "title": "Dynamic README",
+      "validation_mode": "HUMAN",
+      "acceptance_criteria": [
+        "Changement de statut répercuté, source horodatée, SVG publié, actualisation planifiée confirmée ou réserve acceptée."
+      ],
+      "automated_checks": [
+        {
+          "name": "scheduled_refresh",
+          "outcome": "FAIL",
+          "exit_code": 1,
+          "finding": "update_progress.yml : aucun run planifié réussi observé"
+        }
+      ],
+      "automated_checks_status": "FAIL",
+      "human_decision": "NOT_RUN",
+      "acceptance_status": "FAIL",
+      "validated_by": "",
+      "validated_at": "",
+      "evidence": [],
+      "validation_comment": "",
+      "source_revision": "",
+      "deliverables": [
+        ".github/workflows/update_progress.yml",
+        "scripts/generate_progress.py"
+      ],
+      "deliverables_review": "NOT_REQUIRED",
+      "review_note": ""
+    },
+    {
+      "case_id": "REC-010",
+      "title": "Security & Governance",
+      "validation_mode": "HUMAN",
+      "acceptance_criteria": [
+        "Aucun secret exposé; risques critiques traités ou décision explicite de non-clôture; risques résiduels acceptés et suivis."
+      ],
+      "automated_checks": [
+        {
+          "name": "security_baseline",
+          "outcome": "FAIL",
+          "exit_code": 1,
+          "finding": "AN-004 : risque P0 sans correction ni acceptation (Ouvert) (+1)"
+        }
+      ],
+      "automated_checks_status": "FAIL",
+      "human_decision": "NOT_RUN",
+      "acceptance_status": "FAIL",
+      "validated_by": "",
+      "validated_at": "",
+      "evidence": [],
+      "validation_comment": "",
+      "source_revision": "",
+      "deliverables": [
+        ".github/workflows",
+        ".gitignore"
+      ],
+      "deliverables_review": "NOT_REQUIRED",
+      "review_note": ""
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "lab": "LAB 00",
-  "started_at": "2026-11-28T09:13:07Z",
-  "sha": "c52510094322fd446eb080e845c4d6c80966d8bd",
-  "dirty": false,
+  "started_at": "2026-11-28T09:34:10Z",
+  "sha": "9a9ec373919dde0c85a8baf38db42266bec73a50",
+  "dirty": true,
   "cases": {
     "REC-001": {
       "verdict": "PASS",
@@ -19,6 +19,39 @@
         }
       ]
     },
+    "REC-002": {
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "name": "architecture_views",
+          "outcome": "FAIL",
+          "exit_code": 1,
+          "finding": "Vue C3 : aucun document architecture/diagrams/c3_*.md non vide"
+        }
+      ]
+    },
+    "REC-003": {
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "name": "requirements_baseline",
+          "outcome": "FAIL",
+          "exit_code": 1,
+          "finding": "docs/01_business_requirements.md : statut « Draft », version approuvée attendue (+3)"
+        }
+      ]
+    },
+    "REC-004": {
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "name": "decision_records",
+          "outcome": "FAIL",
+          "exit_code": 1,
+          "finding": "architecture/adr : 13 ADR cité(s) sur 14 absent(s) (ADR-001, ADR-002, ADR-003, ADR-004, ADR-005…) (+1)"
+        }
+      ]
+    },
     "REC-005": {
       "verdict": "PASS",
       "checks": [
@@ -31,6 +64,17 @@
           "name": "sync_dry_run",
           "outcome": "PASS",
           "exit_code": 0
+        }
+      ]
+    },
+    "REC-006": {
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "name": "traceability_matrix",
+          "outcome": "FAIL",
+          "exit_code": 1,
+          "finding": "docs/13_requirements_traceability.md : absent ou vide (+1)"
         }
       ]
     },
@@ -63,6 +107,29 @@
           "exit_code": 0
         }
       ]
+    },
+    "REC-009": {
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "name": "scheduled_refresh",
+          "outcome": "FAIL",
+          "exit_code": 1,
+          "finding": "update_progress.yml : aucun run planifié réussi observé"
+        }
+      ]
+    },
+    "REC-010": {
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "name": "security_baseline",
+          "outcome": "FAIL",
+          "exit_code": 1,
+          "finding": "AN-004 : risque P0 sans correction ni acceptation (Ouvert) (+1)"
+        }
+      ]
     }
-  }
+  },
+  "reviews": {}
 }

@@ -1,0 +1,42 @@
+contract: acceptance_results
+version: 1.0.0
+description: Règles bloquantes des résultats de recette. Un export qui en viole une
+  n'est pas publié; scripts/acceptance_contract.py les vérifie sur n'importe quel LAB.
+rules:
+- id: DQ-01
+  name: Unicité
+  severity: blocking
+  description: Chaque case_id est unique.
+- id: DQ-02
+  name: Validateur identifié
+  severity: blocking
+  description: Aucun PASS humain sans validated_by et validated_at renseignés.
+- id: DQ-03
+  name: Contrôles satisfaits
+  severity: blocking
+  description: Aucun PASS si un contrôle automatique a échoué, est bloqué ou n'a pas été
+    exécuté; un cas automatisé a le verdict de ses contrôles.
+- id: DQ-04
+  name: Preuve
+  severity: blocking
+  description: Chaque PASS porte au moins une preuve.
+- id: DQ-05
+  name: Décision humaine intacte
+  severity: blocking
+  description: Un cas humain n'est en PASS que si le validateur a écrit PASS; une décision
+    non appliquée l'est avec un motif; la décision exportée est celle du fichier des
+    cas; un cas automatisé ne porte pas de décision humaine.
+- id: DQ-06
+  name: Nouvelle revue
+  severity: blocking
+  description: Aucun PASS humain lorsque les livrables ont changé depuis source_revision
+    ou que ce changement ne peut pas être vérifié.
+- id: DQ-07
+  name: Agrégats
+  severity: blocking
+  description: Les compteurs de summary sont égaux au recalcul depuis cases.
+limits:
+- PENDING signifie qu'une décision a été saisie après la dernière exécution; ses livrables
+  sont comparés à Git à l'exécution suivante.
+- Le contrat atteste la cohérence des résultats publiés, pas la qualité des livrables
+  eux-mêmes, qui reste un jugement humain.

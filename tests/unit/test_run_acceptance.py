@@ -19,8 +19,14 @@ def automated(key, checks, **extra):
     return dict(id=key, title=f'Title {key}', mode='automated', checks=checks, **extra)
 
 
-def manual(key, result='NOT_RUN', evidence=()):
-    return dict(id=key, title=f'Title {key}', result=result, evidence=list(evidence))
+REVISION = 'b' * 40
+SIGNED = dict(validated_by='C. N.', validated_at='2026-11-28T09:00:00Z', source_revision=REVISION)
+
+
+def manual(key, result='NOT_RUN', evidence=(), **extra):
+    signature = SIGNED if result != 'NOT_RUN' else {}
+    case = dict(id=key, title=f'Title {key}', result=result, evidence=list(evidence))
+    return {**case, **signature, **extra}
 
 
 @pytest.fixture
@@ -36,13 +42,19 @@ def cases():
 class FakeRun:
     """Stands in for subprocess.run: exit codes per check, optional launch failures."""
 
-    def __init__(self, codes=None, errors=None, dirty='', git=0):
+    def __init__(self, codes=None, errors=None, dirty='', git=0, diff='', diff_code=0):
         self.codes, self.errors, self.dirty, self.git = codes or {}, errors or {}, dirty, git
+        self.diff, self.diff_code = diff, diff_code
         self.calls = []
 
     def __call__(self, argv, **options):
         self.calls.append(argv)
         assert options['cwd'] == ra.ROOT and options['timeout'] == ra.TIMEOUT
+        if argv[:2] == ['git', 'diff']:
+            if 'diff' in self.errors:
+                raise self.errors['diff']
+            assert argv[2:5] == ['--name-only', REVISION, '--']
+            return SimpleNamespace(returncode=self.diff_code, stdout=self.diff, stderr='')
         if argv[0] == 'git':
             out = f'{SHA}\n' if argv[1] == 'rev-parse' else self.dirty
             return SimpleNamespace(returncode=self.git, stdout=out, stderr='')
@@ -66,6 +78,7 @@ def pack(tmp_path, monkeypatch, cases):
         report=folder / 'report.md',
         record=folder / 'run.json',
         journal=folder / 'journal.json',
+        export=folder / 'results.json',
         image=folder / ra.IMAGE,
         logs=tmp_path / 'logs',
     )
@@ -73,7 +86,7 @@ def pack(tmp_path, monkeypatch, cases):
     paths.results.write_bytes(f'# Head\n\n{ra.BEGIN}\n{ra.END}\n\ntail\n'.encode())
     paths.anomalies.write_bytes(f'# A\n{ra.ANOMALIES_BEGIN}\n{ra.ANOMALIES_END}\nend\n'.encode())
     paths.report.write_bytes(f'# R\n{ra.REPORT_BEGIN}\n{ra.REPORT_END}\nend\n'.encode())
-    for name in ('cases', 'results', 'anomalies', 'report', 'record', 'journal', 'logs'):
+    for name in ('cases', 'results', 'anomalies', 'report', 'record', 'journal', 'export', 'logs'):
         monkeypatch.setattr(ra, name.upper(), getattr(paths, name))
     return paths
 
@@ -116,6 +129,23 @@ def test_valid_cases_are_returned_in_order(pack):
         (dict(cases=[dict(id='A', title='t', result='PASS', evidence='x')]), 'evidence must be'),
         (dict(cases=[manual('A', 'PASS')]), 'A: PASS requires evidence'),
         (dict(cases=[manual('A', 'FAIL')]), 'A: FAIL requires evidence'),
+        (dict(cases=[manual('A', checks='pytest')]), 'A: checks must name'),
+        (dict(cases=[manual('A', checks=['rm -rf'])]), 'A: checks must name'),
+        (dict(cases=[manual('A', 'PASS', ['x'], validated_by=' ')]), 'PASS requires validated_by'),
+        (dict(cases=[manual('A', 'BLOCKED', validated_at=None)]), 'BLOCKED requires validated_at'),
+        (
+            dict(cases=[manual('A', 'PASS', ['x'], source_revision='HEAD')]),
+            'requires source_revision',
+        ),
+        (
+            dict(cases=[manual('A', 'PASS', ['x'], source_revision=None)]),
+            'requires source_revision',
+        ),
+        (dict(cases=[manual('A', deliverables='docs')]), 'A: deliverables must be'),
+        (dict(cases=[manual('A', deliverables=['../secret'])]), 'A: deliverables must be'),
+        (dict(cases=[manual('A', deliverables=['--output=x'])]), 'A: deliverables must be'),
+        (dict(cases=[manual('A', deliverables=['/etc/passwd'])]), 'A: deliverables must be'),
+        (dict(cases=[manual('A', deliverables=[3])]), 'A: deliverables must be'),
     ],
 )
 def test_invalid_cases_are_rejected(pack, content, message):
@@ -140,7 +170,7 @@ def test_a_yaml_file_cannot_inject_a_command(pack):
 
 def test_missing_record_is_an_empty_run(pack):
     assert ra.load_record(pack.record) == dict(
-        lab='LAB 00', started_at=None, sha=None, dirty=None, cases={}
+        lab='LAB 00', started_at=None, sha=None, dirty=None, cases={}, reviews={}
     )
 
 
@@ -242,11 +272,15 @@ def test_rows_merge_the_run_and_the_manual_verdicts(cases, pack):
         ('REC-003', 'automated', 'FAIL'),
         ('REC-004', 'manual', 'PASS'),
     ]
-    assert rows[0]['evidence'] == 'lock: PASS, preflight_local: PASS'
-    assert rows[1]['evidence'] == ''
+    assert rows[0]['detail'] == 'lock: PASS, preflight_local: PASS'
+    assert rows[0]['checks'] == 'PASS' and rows[0]['evidence'] == ''
+    assert rows[1]['evidence'] == '' and rows[1]['checks'] is None
     assert rows[3]['evidence'] == 'PV signé ; revue du 28/11'
-    assert ra.counts(rows) == dict(PASS=2, FAIL=1, BLOCKED=0, NOT_RUN=1)
-    assert ra.summary(rows) == 'Recette LAB 00 : 2 PASS, 1 FAIL, 0 BLOCKED, 1 NOT RUN.'
+    assert ra.counts(rows) == dict(PASS=2, FAIL=1, BLOCKED=0, READY_FOR_REVIEW=0, NOT_RUN=1)
+    assert (
+        ra.summary(rows)
+        == 'Recette LAB 00 : 2 PASS, 1 FAIL, 0 BLOCKED, 0 READY FOR REVIEW, 1 NOT RUN.'
+    )
 
 
 def test_automated_cases_are_not_run_until_a_run_is_recorded(cases):
@@ -304,10 +338,12 @@ def test_dashboard_shows_counters_and_every_case(cases, pack):
     assert found[0] == 'LAB 00 — Acceptance Dashboard'
     assert '4 cas de recette · dernière exécution automatisée : 2026-11-28T01:30:00Z' in found
     # Counter tiles: label then value, in the fixed verdict order.
-    assert found[2:10] == ['PASS', '2', 'FAIL', '0', 'BLOCKED', '1', 'NOT RUN', '1']
+    tiles = ['PASS', '2', 'FAIL', '0', 'BLOCKED', '1', 'READY FOR REVIEW', '0', 'NOT RUN', '1']
+    assert found[2:12] == tiles
     for expected in ('REC-001', 'Title REC-004', 'Automatisée', 'Humaine'):
         assert expected in found
-    assert found.count('BLOCKED') == 2 and found.count('NOT RUN') == 2
+    # Tile, acceptance column, and the automated checks column for the blocked case.
+    assert found.count('BLOCKED') == 3 and found.count('NOT RUN') == 2
     assert ra.STATUS_COLOURS['BLOCKED'] in svg and ra.STATUS_COLOURS['PASS'] in svg
 
 
@@ -332,23 +368,24 @@ def test_section_lists_the_cases_with_safe_cells(cases, pack):
     lines = ra.section(ra.resolve(cases, record), record).split('\n')
     assert lines[0] == (
         '![LAB 00 — Acceptance Dashboard](acceptance_dashboard.svg '
-        '"Recette LAB 00 : 3 PASS, 0 FAIL, 0 BLOCKED, 1 NOT RUN.")'
+        '"Recette LAB 00 : 3 PASS, 0 FAIL, 0 BLOCKED, 0 READY FOR REVIEW, 1 NOT RUN.")'
     )
     assert lines[2].startswith('**Baseline :** SHA `aaaaaaaaaaaa`')
-    assert (
-        lines[6] == '| REC-001 | Title REC-001 | — | Automatisée | PASS | '
-        'lock: PASS, preflight_local: PASS |'
+    assert lines[6] == (
+        '| REC-001 | Title REC-001 | — | Automatisée | PASS (lock: PASS, preflight_local: PASS) '
+        '| PASS | — | — | — | — |'
     )
-    assert lines[7] == '| REC-002 | Title REC-002 | — | Humaine | NOT RUN | — |'
-    assert (
-        lines[9] == '| REC-004 | Title REC-004 | — | Humaine | PASS | a&#124;b ; &lt;script&gt; |'
+    assert lines[7] == '| REC-002 | Title REC-002 | — | Humaine | — | NOT RUN | — | — | — | — |'
+    assert lines[9] == (
+        '| REC-004 | Title REC-004 | — | Humaine | — | PASS | C. N. | 2026-11-28T09:00:00Z '
+        '| bbbbbbbbbbbb | a&#124;b ; &lt;script&gt; |'
     )
 
 
 def test_build_prepares_every_generated_file_and_only_their_blocks(cases, pack):
     rows, outputs = ra.build(cases, ra.empty_record(), [])
     assert len(rows) == 4
-    assert set(outputs) == {pack.image, pack.results, pack.anomalies, pack.report}
+    assert set(outputs) == {pack.image, pack.results, pack.anomalies, pack.report, pack.export}
     results = outputs[pack.results].decode('utf-8')
     assert results.startswith(f'# Head\n\n{ra.BEGIN}\n![LAB 00')
     assert results.endswith(f'|\n{ra.END}\n\ntail\n')
@@ -494,8 +531,8 @@ def test_report_before_any_run(cases, pack):
     cases[0]['ticket_ids'] = ['LAB00-001']
     assert report(cases, pack) == [
         '- Baseline : Aucune exécution automatisée enregistrée.',
-        '- Cas exécutés : 1 / 4',
-        '- PASS / FAIL / BLOCKED / NOT RUN : 1 / 0 / 0 / 3',
+        '- Cas statués : 1 / 4',
+        '- PASS / FAIL / BLOCKED / READY FOR REVIEW / NOT RUN : 1 / 0 / 0 / 0 / 3',
         '- Tickets dont tous les cas sont PASS : 0 / 1',
         '- Anomalies automatiques ouvertes : 0',
         '- Condition de clôture sans réserve : non remplie (3 cas non exécuté(s) ; '
@@ -509,8 +546,8 @@ def test_report_counts_tickets_whose_cases_all_pass(cases, pack):
     cases[1]['ticket_ids'] = ['LAB00-002']
     cases[2]['ticket_ids'] = ['LAB00-001', 'LAB00-005']
     lines = report(cases, pack, FakeRun(codes={'pytest': 1}))
-    assert lines[1] == '- Cas exécutés : 3 / 4'
-    assert lines[2] == '- PASS / FAIL / BLOCKED / NOT RUN : 2 / 1 / 0 / 1'
+    assert lines[1] == '- Cas statués : 3 / 4'
+    assert lines[2] == '- PASS / FAIL / BLOCKED / READY FOR REVIEW / NOT RUN : 2 / 1 / 0 / 0 / 1'
     # LAB00-001 is covered by REC-001 (PASS) and REC-003 (FAIL): not validated.
     assert lines[3] == '- Tickets dont tous les cas sont PASS : 0 / 3'
     assert lines[4] == '- Anomalies automatiques ouvertes : 1'
@@ -534,11 +571,13 @@ def test_main_runs_records_and_renders(pack, capsys):
     assert ra.main([], run=FakeRun()) == 0
     out = capsys.readouterr().out
     assert 'REC-001  lock: PASS' in out
-    assert out.strip().endswith('Recette LAB 00 : 3 PASS, 0 FAIL, 0 BLOCKED, 1 NOT RUN.')
+    assert out.strip().endswith(
+        'Recette LAB 00 : 3 PASS, 0 FAIL, 0 BLOCKED, 0 READY FOR REVIEW, 1 NOT RUN.'
+    )
     record = json.loads(pack.record.read_text(encoding='utf-8'))
     assert record['sha'] == SHA and record['cases']['REC-003']['verdict'] == 'PASS'
     assert (
-        '| REC-003 | Title REC-003 | — | Automatisée | PASS | pytest: PASS |'
+        '| REC-003 | Title REC-003 | — | Automatisée | PASS (pytest: PASS) | PASS | — | — | — | — |'
         in pack.results.read_text(encoding='utf-8')
     )
     assert pack.image.is_file()
@@ -574,12 +613,15 @@ def test_render_only_runs_nothing_and_reuses_the_last_run(pack, capsys):
     )
     assert ra.main(['--render-only'], run=forbidden) == 1
     assert (
-        capsys.readouterr().out.strip() == 'Recette LAB 00 : 3 PASS, 0 FAIL, 1 BLOCKED, 0 NOT RUN.'
+        capsys.readouterr().out.strip()
+        == 'Recette LAB 00 : 3 PASS, 0 FAIL, 1 BLOCKED, 0 READY FOR REVIEW, 0 NOT RUN.'
     )
     assert pack.record.read_bytes() == recorded
-    assert '| REC-002 | Title REC-002 | — | Humaine | BLOCKED | — |' in pack.results.read_text(
-        encoding='utf-8'
+    blocked = (
+        '| REC-002 | Title REC-002 | — | Humaine | — | BLOCKED | C. N. | 2026-11-28T09:00:00Z '
+        '| bbbbbbbbbbbb | — |'
     )
+    assert blocked in pack.results.read_text(encoding='utf-8')
 
 
 def test_each_run_is_journalised_and_failures_reach_the_register(pack, monkeypatch):
@@ -653,9 +695,9 @@ def test_dashboard_separates_automated_and_human_validation(cases, pack):
     found = texts(ra.dashboard(rows, record))
     for expected in (
         'Validation automatisée',
-        '2 / 2 cas avec verdict',
+        '2 / 2 cas statués',
         'Validation humaine',
-        '1 / 2 cas avec verdict',
+        '1 / 2 cas statués',
         'Acceptance criteria',
         'Trois vues intégrées ; décisions documentées',
         ra.NO_CRITERIA,
@@ -674,5 +716,277 @@ def test_wrap_keeps_two_lines_and_shortens_the_overflow():
     assert ra.wrap('', 10) == ['']
     assert ra.wrap('un deux', 10) == ['un deux']
     assert ra.wrap('un deux trois', 8) == ['un deux', 'trois']
-    assert ra.wrap('aaaa bbbb cccc dddd', 4) == ['aaaa', 'bbb…']
+    assert ra.wrap('aaaa bbbb cccc dddd', 4, lines=2) == ['aaaa', 'bbb…']
+    assert len(ra.wrap('a b c d e', 1)) == ra.CRITERIA_LINES
     assert ra.wrap('x' * 12, 10) == ['x' * 9 + '…']
+
+
+# --- human acceptance: non-regression scenarios ------------------------------------------
+
+
+def reviewed(result='NOT_RUN', evidence=(), **extra):
+    """A human case backed by one objective check and one deliverable."""
+    extra = {'checks': ['architecture_views'], 'deliverables': ['docs/a.md'], **extra}
+    return [manual('REC-002', result, evidence, **extra)]
+
+
+def outcome(cases, run, pack):
+    record, _ = execute(cases, run, pack)
+    return ra.resolve(cases, record)[0]
+
+
+@pytest.mark.parametrize('code', [1, 2])
+def test_a_missing_or_empty_deliverable_blocks_the_human_validation(pack, code):
+    # The check exits non-zero for an absent as for an empty document (see the checks' tests).
+    row = outcome(reviewed(), FakeRun(codes={'architecture_views': code}), pack)
+    assert (row['checks'], row['verdict'], row['decision']) == ('FAIL', 'FAIL', 'NOT_RUN')
+
+
+def test_passing_checks_without_a_human_verdict_are_ready_for_review(pack):
+    row = outcome(reviewed(), FakeRun(), pack)
+    assert (row['checks'], row['verdict']) == ('PASS', 'READY_FOR_REVIEW')
+    assert row['validated_by'] == '' and row['evidence'] == ''
+
+
+@pytest.mark.parametrize(
+    ('run', 'expected'),
+    [
+        (FakeRun(codes={'architecture_views': 1}), 'FAIL'),
+        (FakeRun(errors={'architecture_views': FileNotFoundError()}), 'BLOCKED'),
+    ],
+)
+def test_a_human_pass_is_refused_while_a_check_does_not_pass(pack, run, expected):
+    row = outcome(reviewed('PASS', ['revue']), run, pack)
+    assert row['verdict'] == expected
+    # The decision is refused, not erased: it stays visible with its signature.
+    assert row['decision'] == 'PASS' and row['validated_by'] == 'C. N.'
+    assert row['evidence'].startswith(
+        'revue ; décision humaine PASS non appliquée '
+        '(validation humaine refusée : contrôle automatique non satisfait)'
+    )
+
+
+def test_a_human_refusal_stands_whatever_the_checks_say(pack):
+    failing = FakeRun(codes={'architecture_views': 1})
+    assert outcome(reviewed('BLOCKED'), failing, pack)['verdict'] == 'BLOCKED'
+    assert outcome(reviewed('FAIL', ['écart']), FakeRun(), pack)['verdict'] == 'FAIL'
+    row = outcome(reviewed('BLOCKED', validation_comment=' attente accès '), FakeRun(), pack)
+    assert row['verdict'] == 'BLOCKED' and row['evidence'] == 'attente accès'
+
+
+def test_a_signed_pass_on_unchanged_deliverables_is_accepted(pack):
+    run = FakeRun()
+    row = outcome(reviewed('PASS', ['revue']), run, pack)
+    assert row['verdict'] == 'PASS' and row['evidence'] == 'revue'
+    assert row['revision'] == 'b' * 12 and row['validated_at'] == '2026-11-28T09:00:00Z'
+    assert ['git', 'diff', '--name-only', REVISION, '--', 'docs/a.md'] in run.calls
+
+
+def test_a_deliverable_changed_after_validation_requires_a_new_review(pack):
+    run = FakeRun(diff='docs/a.md\n')
+    cases = reviewed('PASS', ['revue'])
+    record, _ = execute(cases, run, pack)
+    assert record['reviews'] == {'REC-002': ['docs/a.md']}
+    row = ra.resolve(cases, record)[0]
+    assert row['verdict'] == 'READY_FOR_REVIEW' and row['decision'] == 'PASS'
+    assert 'nouvelle revue requise : livrable modifié depuis la validation' in row['evidence']
+
+
+@pytest.mark.parametrize('run', [FakeRun(diff_code=128), FakeRun(errors={'diff': OSError()})])
+def test_an_unknown_validated_revision_requires_a_new_review(pack, run):
+    row = outcome(reviewed('PASS', ['revue']), run, pack)
+    assert row['verdict'] == 'READY_FOR_REVIEW'
+    assert 'révision validée introuvable' in row['evidence']
+
+
+def test_a_pass_without_deliverables_is_not_compared_to_git(pack):
+    run = FakeRun()
+    row = outcome(reviewed('PASS', ['revue'], deliverables=[]), run, pack)
+    assert row['verdict'] == 'PASS'
+    assert not any(call[:2] == ['git', 'diff'] for call in run.calls)
+
+
+def test_a_pass_waits_until_its_declared_checks_have_run(pack):
+    row = ra.resolve(reviewed('PASS', ['revue']), ra.empty_record())[0]
+    assert row['verdict'] == 'NOT_RUN' and row['checks'] == 'NOT_RUN'
+    assert 'contrôles automatiques non exécutés' in row['evidence']
+
+
+def test_a_new_run_never_replaces_a_human_decision(pack, capsys):
+    write_cases(pack, dict(cases=reviewed('PASS', ['revue'])))
+    written = pack.cases.read_bytes()
+    assert ra.main([], run=FakeRun()) == 0
+    assert ra.main([], run=FakeRun(codes={'architecture_views': 1})) == 1
+    assert ra.main([], run=FakeRun(diff='docs/a.md\n')) == 0
+    # The decision file is never rewritten, whatever the runs found.
+    assert pack.cases.read_bytes() == written
+    results = pack.results.read_text(encoding='utf-8')
+    assert '| READY FOR REVIEW | C. N. | 2026-11-28T09:00:00Z | bbbbbbbbbbbb |' in results
+    assert 'décision humaine PASS non appliquée' in results
+    assert capsys.readouterr().out.strip().endswith('1 READY FOR REVIEW, 0 NOT RUN.')
+
+
+def test_render_only_accepts_a_fresh_decision_until_the_next_run_reviews_it(pack, capsys):
+    write_cases(pack, dict(cases=reviewed()))
+    assert ra.main([], run=FakeRun()) == 0
+    write_cases(pack, dict(cases=reviewed('PASS', ['revue'])))
+    assert ra.main(['--render-only']) == 0
+    assert (
+        capsys.readouterr()
+        .out.strip()
+        .endswith('Recette LAB 00 : 1 PASS, 0 FAIL, 0 BLOCKED, 0 READY FOR REVIEW, 0 NOT RUN.')
+    )
+
+
+def test_ready_for_review_is_drawn_counted_and_blocks_closing(pack):
+    cases = reviewed()
+    run = FakeRun()
+    record, _ = execute(cases, run, pack)
+    rows = ra.resolve(cases, record)
+    svg = ra.dashboard(rows, record)
+    found = texts(svg)
+    assert found.count('READY FOR REVIEW') == 2 and ra.STATUS_COLOURS['READY_FOR_REVIEW'] in svg
+    assert 'Contrôles auto.' in found and 'Acceptation' in found
+    assert ra.progress(rows, ra.MANUAL) == (0, 1)
+    journal = [ra.journal_entry(record)]
+    lines = ra.report_section(cases, rows, record, journal).split('\n')
+    assert lines[1] == '- Cas statués : 0 / 1'
+    assert lines[5] == (
+        '- Condition de clôture sans réserve : non remplie (1 cas en attente de revue humaine)'
+    )
+
+
+def test_a_record_with_unusable_reviews_is_rejected(pack):
+    pack.record.write_text(json.dumps(dict(cases={}, reviews=[])), encoding='utf-8')
+    with pytest.raises(AcceptanceError, match='unexpected structure'):
+        ra.load_record(pack.record)
+
+
+def test_the_objective_checks_are_registered_as_fixed_commands():
+    for name in ('architecture_views', 'security_baseline'):
+        assert ra.CHECKS[name] == [ra.PY, 'scripts/acceptance_checks.py', name]
+
+
+class Findings(FakeRun):
+    """A criteria check that prints its findings, as acceptance_checks.py does."""
+
+    def __init__(self, stdout):
+        super().__init__(codes={'architecture_views': 1})
+        self.stdout = stdout
+
+    def __call__(self, argv, **options):
+        done = super().__call__(argv, **options)
+        if argv[-1] == 'architecture_views':
+            done.stdout = self.stdout
+        return done
+
+
+@pytest.mark.parametrize(
+    ('stdout', 'expected'),
+    [
+        ('Vue C3 : absente\n', 'constat : Vue C3 : absente'),
+        ('Vue C3 : absente\nlien cassé\nautre\n', 'constat : Vue C3 : absente (+2)'),
+        ('', ''),
+    ],
+)
+def test_the_first_finding_of_a_criteria_check_is_published(pack, stdout, expected):
+    row = outcome(reviewed(), Findings(stdout), pack)
+    assert row['verdict'] == 'FAIL' and row['evidence'] == expected
+
+
+def test_output_of_other_checks_is_never_published(cases, pack):
+    record, _ = execute(cases, FakeRun(codes={'pytest': 1}), pack)
+    assert 'finding' not in record['cases']['REC-003']['checks'][0]
+    assert ra.resolve(cases, record)[2]['evidence'] == ''
+
+
+# --- acceptance results contract ---------------------------------------------------------
+
+
+def exported(pack, record=None):
+    ra.build(ra.load_cases(pack.cases), record or ra.empty_record(), [])
+    payload = ra.export(
+        ra.load_cases(pack.cases),
+        ra.resolve(ra.load_cases(pack.cases), record or ra.empty_record()),
+        record or ra.empty_record(),
+        ra.contract.load_schema(),
+    )
+    return {case['case_id']: case for case in payload['cases']}, payload
+
+
+def test_export_follows_the_contract_and_keeps_the_human_decision(pack):
+    found, payload = exported(pack)
+    assert payload['schema_version'] == '1.0.0'
+    assert payload['lab'] == 'LAB 00'
+    assert payload['run'] == dict(started_at=None, sha=None, dirty=None)
+    assert found['REC-001']['validation_mode'] == 'AUTOMATED'
+    assert found['REC-001']['human_decision'] is None
+    assert found['REC-001']['acceptance_status'] == 'NOT_RUN'
+    human = found['REC-004']
+    assert human['validation_mode'] == 'HUMAN'
+    assert human['human_decision'] == 'PASS'
+    assert human['acceptance_status'] == 'PASS'
+    assert human['evidence'] == ['PV signé', 'revue du 28/11']
+    assert human['source_revision'] == REVISION
+    # Decided after the last run: its deliverables are compared to git at the next run.
+    assert human['deliverables_review'] == 'PENDING'
+    assert found['REC-002']['deliverables_review'] == 'NOT_REQUIRED'
+    assert found['REC-002']['automated_checks_status'] == 'NOT_APPLICABLE'
+
+
+@pytest.mark.parametrize(
+    ('review', 'expected', 'status'),
+    [
+        ([], 'UNCHANGED', 'PASS'),
+        (['docs/a.md'], 'CHANGED', 'READY_FOR_REVIEW'),
+        (None, 'UNVERIFIABLE', 'READY_FOR_REVIEW'),
+    ],
+)
+def test_export_reports_the_state_of_validated_deliverables(pack, review, expected, status):
+    record = {**ra.empty_record(), 'reviews': {'REC-004': review}}
+    found, _ = exported(pack, record)
+    assert found['REC-004']['deliverables_review'] == expected
+    assert found['REC-004']['acceptance_status'] == status
+    assert bool(found['REC-004']['review_note']) == (status != 'PASS')
+
+
+def test_automated_evidence_lists_the_checks(pack):
+    record = {
+        **ra.empty_record(),
+        'cases': {
+            'REC-001': dict(
+                verdict='PASS',
+                checks=[
+                    dict(name='lock', outcome='PASS', exit_code=0),
+                    dict(name='preflight_local', outcome='PASS', exit_code=0),
+                ],
+            )
+        },
+    }
+    found, _ = exported(pack, record)
+    assert found['REC-001']['evidence'] == [
+        'lock: PASS (code 0)',
+        'preflight_local: PASS (code 0)',
+    ]
+
+
+def test_results_breaking_the_contract_are_never_written(pack, monkeypatch):
+    monkeypatch.setattr(ra.contract, 'certify', lambda *args: ['DQ-04 REC-004 : PASS sans preuve'])
+    assert ra.main(['--render-only']) == 2
+    assert not pack.export.exists()
+    assert not pack.image.exists()
+
+
+def test_an_unusable_contract_stops_the_run(pack, monkeypatch, capsys):
+    def missing():
+        raise ra.contract.ContractError('contract schema is missing or invalid')
+
+    monkeypatch.setattr(ra.contract, 'load_schema', missing)
+    assert ra.main(['--render-only']) == 2
+    assert 'contract schema is missing' in capsys.readouterr().err
+    assert not pack.export.exists()
+
+
+def test_the_written_export_is_certified_by_the_command_line(pack):
+    assert ra.main(['--render-only']) == 0
+    assert ra.contract.main([str(pack.export), str(pack.cases)]) == 0

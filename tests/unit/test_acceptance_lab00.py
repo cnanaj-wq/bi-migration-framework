@@ -28,7 +28,16 @@ REQUIRED_KEYS = {
     'result',
     'evidence',
 }
-OPTIONAL_KEYS = {'notes', 'mode', 'checks'}
+OPTIONAL_KEYS = {
+    'notes',
+    'mode',
+    'checks',
+    'deliverables',
+    'validated_by',
+    'validated_at',
+    'source_revision',
+    'validation_comment',
+}
 PRIORITIES = ('P0', 'P1', 'P2')
 HISTORICAL = {'PASS_HISTORIQUE', 'PARTIEL', 'A_VALIDER'}
 RESULTS = {'NOT_RUN', 'PASS', 'FAIL', 'BLOCKED'}

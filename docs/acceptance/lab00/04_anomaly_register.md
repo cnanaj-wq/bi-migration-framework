@@ -24,9 +24,16 @@ Les statuts historiques ci-dessous ne remplacent pas la vérification sur la ver
 Section générée par `scripts/run_acceptance.py` à partir du journal des exécutions (`acceptance_journal.json`) : ne pas la modifier à la main. Chaque contrôle automatisé en échec ou bloqué y est enregistré avec la date et l’heure (UTC) de sa première et de sa dernière détection. Une anomalie n’est marquée résolue que lorsqu’une exécution ultérieure a vu ce même contrôle réussir.
 
 <!-- BEGIN:LAB00_AUTO_ANOMALIES -->
-Journal : 8 exécution(s) automatisée(s), la dernière le 2026-11-28T09:13:07Z.
+Journal : 9 exécution(s) automatisée(s), la dernière le 2026-11-28T09:34:10Z.
 
-Aucune anomalie détectée par les exécutions automatisées.
+| ID | Cas | Contrôle | Constat | Première détection | Dernière détection | Occurrences | État |
+| --- | --- | --- | --- | --- | --- | ---: | --- |
+| AUTO-001 | REC-002 | architecture_views | FAIL (code 1) | 2026-11-28T09:34:10Z | 2026-11-28T09:34:10Z | 1 | Ouverte |
+| AUTO-002 | REC-003 | requirements_baseline | FAIL (code 1) | 2026-11-28T09:34:10Z | 2026-11-28T09:34:10Z | 1 | Ouverte |
+| AUTO-003 | REC-004 | decision_records | FAIL (code 1) | 2026-11-28T09:34:10Z | 2026-11-28T09:34:10Z | 1 | Ouverte |
+| AUTO-004 | REC-006 | traceability_matrix | FAIL (code 1) | 2026-11-28T09:34:10Z | 2026-11-28T09:34:10Z | 1 | Ouverte |
+| AUTO-005 | REC-009 | scheduled_refresh | FAIL (code 1) | 2026-11-28T09:34:10Z | 2026-11-28T09:34:10Z | 1 | Ouverte |
+| AUTO-006 | REC-010 | security_baseline | FAIL (code 1) | 2026-11-28T09:34:10Z | 2026-11-28T09:34:10Z | 1 | Ouverte |
 <!-- END:LAB00_AUTO_ANOMALIES -->
 
 ## Décision de traitement

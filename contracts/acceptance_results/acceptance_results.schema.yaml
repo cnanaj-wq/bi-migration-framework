@@ -1,0 +1,219 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: contracts/acceptance_results/acceptance_results.schema.yaml
+title: Acceptance results
+description: Contrat d'interface des résultats de recette d'un LAB, version 1.0.0. Il
+  sépare ce que constatent les contrôles automatiques et le verdict d'acceptation. La
+  structure est vérifiée par ce schéma; les règles inter-champs DQ-01 à DQ-07 sont
+  dans quality_rules.yaml et appliquées par scripts/acceptance_contract.py.
+type: object
+additionalProperties: false
+required:
+- schema_version
+- lab
+- run
+- summary
+- cases
+properties:
+  schema_version:
+    type: string
+    description: Version du contrat.
+    const: 1.0.0
+  lab:
+    type: string
+    description: LAB recetté.
+    pattern: ^LAB (0\d|1[0-3])$
+  run:
+    type: object
+    description: Dernière exécution automatisée prise en compte.
+    additionalProperties: false
+    required:
+    - started_at
+    - sha
+    - dirty
+    properties:
+      started_at:
+        type:
+        - string
+        - 'null'
+        description: Début UTC de l'exécution; null si aucune exécution.
+        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$
+      sha:
+        type:
+        - string
+        - 'null'
+        description: Commit Git évalué.
+        pattern: ^[0-9a-f]{40}$
+      dirty:
+        type:
+        - boolean
+        - 'null'
+        description: Répertoire de travail différent du commit; null si inconnu.
+  summary:
+    type: object
+    description: Nombre de cas par statut d'acceptation.
+    additionalProperties: false
+    required:
+    - PASS
+    - FAIL
+    - BLOCKED
+    - READY_FOR_REVIEW
+    - NOT_RUN
+    properties:
+      PASS:
+        type: integer
+        minimum: 0
+        description: Cas acceptés.
+      FAIL:
+        type: integer
+        minimum: 0
+        description: Cas refusés.
+      BLOCKED:
+        type: integer
+        minimum: 0
+        description: Cas non évaluables.
+      READY_FOR_REVIEW:
+        type: integer
+        minimum: 0
+        description: Cas prêts pour la revue humaine.
+      NOT_RUN:
+        type: integer
+        minimum: 0
+        description: Cas non exécutés.
+  cases:
+    type: array
+    description: Un élément par cas de recette, dans l'ordre du fichier des cas.
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - case_id
+      - title
+      - validation_mode
+      - acceptance_criteria
+      - automated_checks
+      - automated_checks_status
+      - human_decision
+      - acceptance_status
+      - validated_by
+      - validated_at
+      - evidence
+      - validation_comment
+      - source_revision
+      - deliverables
+      - deliverables_review
+      - review_note
+      properties:
+        case_id:
+          type: string
+          description: Identifiant unique du cas de recette.
+          pattern: ^REC-\d{3}$
+        title:
+          type: string
+          description: Intitulé du cas.
+          minLength: 1
+        validation_mode:
+          type: string
+          description: Qui accepte le cas.
+          enum:
+          - AUTOMATED
+          - HUMAN
+        acceptance_criteria:
+          type: array
+          description: Critères d'acceptation.
+          items:
+            type: string
+        automated_checks:
+          type: array
+          description: Contrôles objectifs exécutés, dans l'ordre.
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - name
+            - outcome
+            - exit_code
+            properties:
+              name:
+                type: string
+                description: Contrôle du registre fixe.
+                pattern: ^[a-z0-9_]+$
+              outcome:
+                type: string
+                description: Résultat du contrôle.
+                enum:
+                - PASS
+                - FAIL
+                - BLOCKED
+                - SKIPPED
+              exit_code:
+                type:
+                - integer
+                - 'null'
+                description: Code de sortie; null si non lancé.
+              finding:
+                type: string
+                description: Premier constat publié.
+        automated_checks_status:
+          type: string
+          description: Résultat des contrôles objectifs.
+          enum:
+          - PASS
+          - FAIL
+          - BLOCKED
+          - NOT_RUN
+          - NOT_APPLICABLE
+        human_decision:
+          type:
+          - string
+          - 'null'
+          description: Décision écrite par le validateur; null pour un cas automatisé.
+          enum:
+          - PASS
+          - FAIL
+          - BLOCKED
+          - NOT_RUN
+          - null
+        acceptance_status:
+          type: string
+          description: Verdict final.
+          enum:
+          - PASS
+          - FAIL
+          - BLOCKED
+          - READY_FOR_REVIEW
+          - NOT_RUN
+        validated_by:
+          type: string
+          description: Responsable de la validation; vide sans décision.
+        validated_at:
+          type: string
+          description: Date de validation; vide sans décision.
+        evidence:
+          type: array
+          description: Preuves associées.
+          items:
+            type: string
+        validation_comment:
+          type: string
+          description: Justification écrite de la décision humaine.
+        source_revision:
+          type: string
+          description: Commit Git validé par le validateur; vide sans décision.
+        deliverables:
+          type: array
+          description: Livrables couverts par la décision humaine.
+          items:
+            type: string
+        deliverables_review:
+          type: string
+          description: État des livrables depuis la révision validée.
+          enum:
+          - NOT_REQUIRED
+          - UNCHANGED
+          - CHANGED
+          - UNVERIFIABLE
+          - PENDING
+        review_note:
+          type: string
+          description: Raison pour laquelle une décision humaine n'est pas appliquée.

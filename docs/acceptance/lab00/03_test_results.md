@@ -3,27 +3,27 @@
 Le tableau de bord et le tableau ci-dessous sont générés : ne pas les modifier à la main, tout ce qui se trouve entre les deux marqueurs est réécrit à chaque exécution.
 
 - Lancer la recette (contrôles automatisés, puis régénération) : `uv run python scripts/run_acceptance.py`
-- Régénérer après avoir saisi un verdict manuel dans `02_test_cases.yaml` : `uv run python scripts/run_acceptance.py --render-only`
+- Régénérer après avoir saisi une décision humaine dans `02_test_cases.yaml` : `uv run python scripts/run_acceptance.py --render-only`
 
-Les cas automatisés tirent leur verdict des contrôles exécutés. Les cas manuels gardent le verdict saisi par le validateur ; le script ne décide jamais à sa place.
+Deux colonnes distinctes : « Contrôles automatiques » rapporte ce que la machine a constaté, « Acceptation » dit si le cas est accepté. Un cas automatisé est accepté par ses contrôles. Un cas à validation humaine n’est accepté que par la décision signée du validateur : des contrôles réussis donnent READY FOR REVIEW, un contrôle en échec refuse un PASS humain, et un livrable modifié après la révision validée redemande une revue.
 
 <!-- BEGIN:LAB00_ACCEPTANCE -->
-![LAB 00 — Acceptance Dashboard](acceptance_dashboard.svg "Recette LAB 00 : 4 PASS, 0 FAIL, 0 BLOCKED, 6 NOT RUN.")
+![LAB 00 — Acceptance Dashboard](acceptance_dashboard.svg "Recette LAB 00 : 4 PASS, 6 FAIL, 0 BLOCKED, 0 READY FOR REVIEW, 0 NOT RUN.")
 
-**Baseline :** SHA `c52510094322` · 2026-11-28T09:13:07Z · répertoire de travail propre
+**Baseline :** SHA `9a9ec373919d` · 2026-11-28T09:34:10Z · répertoire de travail modifié
 
-| Cas | Titre | Acceptance criteria | Validation | Verdict | Preuve |
-| --- | --- | --- | --- | --- | --- |
-| REC-001 | Python &amp; Git Foundation | Installation reproductible depuis un checkout propre; commit et configuration identifiés. | Automatisée | PASS | lock: PASS, preflight_local: PASS |
-| REC-002 | Solution Architecture | Trois vues intégrées, cohérentes et décisions structurantes documentées. | Humaine | NOT RUN | — |
-| REC-003 | Requirements Engineering | Exigences identifiées, non ambiguës, vérifiables; versions approuvées identifiées. | Humaine | NOT RUN | — |
-| REC-004 | Architecture Decisions | ADR individuels et diagrammes référencés disponibles; décisions ouvertes explicitement suivies. | Humaine | NOT RUN | — |
-| REC-005 | Project Management as Code | Même ensemble d’identifiants, aucun doublon, statuts préservés, aucune écriture en simulation. | Automatisée | PASS | preflight_remote: PASS, sync_dry_run: PASS |
-| REC-006 | Requirements Traceability &amp; MVP | Toutes les exigences MVP ont un test et un critère; hors périmètre et écarts documentés. | Humaine | NOT RUN | — |
-| REC-007 | Quality Engineering | Lint/format conformes, tous tests verts, couverture lignes et branches à 100 % selon seuil actuel. | Automatisée | PASS | ruff_lint: PASS, ruff_format: PASS, pytest: PASS |
-| REC-008 | Data Product DP-001 | Snapshot conforme, 62/62 pour baseline, aucun doublon, blocage sur erreur critique, traçabilité et confidentialité. | Automatisée | PASS | dp001: PASS |
-| REC-009 | Dynamic README | Changement de statut répercuté, source horodatée, SVG publié, actualisation planifiée confirmée ou réserve acceptée. | Humaine | NOT RUN | — |
-| REC-010 | Security &amp; Governance | Aucun secret exposé; risques critiques traités ou décision explicite de non-clôture; risques résiduels acceptés et suivis. | Humaine | NOT RUN | — |
+| Cas | Titre | Acceptance criteria | Validation | Contrôles automatiques | Acceptation | Validé par | Validé le | Révision | Preuves et justification |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| REC-001 | Python &amp; Git Foundation | Installation reproductible depuis un checkout propre; commit et configuration identifiés. | Automatisée | PASS (lock: PASS, preflight_local: PASS) | PASS | — | — | — | — |
+| REC-002 | Solution Architecture | Trois vues intégrées, cohérentes et décisions structurantes documentées. | Humaine | FAIL (architecture_views: FAIL) | FAIL | — | — | — | constat : Vue C3 : aucun document architecture/diagrams/c3_*.md non vide |
+| REC-003 | Requirements Engineering | Exigences identifiées, non ambiguës, vérifiables; versions approuvées identifiées. | Humaine | FAIL (requirements_baseline: FAIL) | FAIL | — | — | — | constat : docs/01_business_requirements.md : statut « Draft », version approuvée attendue (+3) |
+| REC-004 | Architecture Decisions | ADR individuels et diagrammes référencés disponibles; décisions ouvertes explicitement suivies. | Humaine | FAIL (decision_records: FAIL) | FAIL | — | — | — | constat : architecture/adr : 13 ADR cité(s) sur 14 absent(s) (ADR-001, ADR-002, ADR-003, ADR-004, ADR-005…) (+1) |
+| REC-005 | Project Management as Code | Même ensemble d’identifiants, aucun doublon, statuts préservés, aucune écriture en simulation. | Automatisée | PASS (preflight_remote: PASS, sync_dry_run: PASS) | PASS | — | — | — | — |
+| REC-006 | Requirements Traceability &amp; MVP | Toutes les exigences MVP ont un test et un critère; hors périmètre et écarts documentés. | Humaine | FAIL (traceability_matrix: FAIL) | FAIL | — | — | — | constat : docs/13_requirements_traceability.md : absent ou vide (+1) |
+| REC-007 | Quality Engineering | Lint/format conformes, tous tests verts, couverture lignes et branches à 100 % selon seuil actuel. | Automatisée | PASS (ruff_lint: PASS, ruff_format: PASS, pytest: PASS) | PASS | — | — | — | — |
+| REC-008 | Data Product DP-001 | Snapshot conforme, 62/62 pour baseline, aucun doublon, blocage sur erreur critique, traçabilité et confidentialité. | Automatisée | PASS (dp001: PASS) | PASS | — | — | — | — |
+| REC-009 | Dynamic README | Changement de statut répercuté, source horodatée, SVG publié, actualisation planifiée confirmée ou réserve acceptée. | Humaine | FAIL (scheduled_refresh: FAIL) | FAIL | — | — | — | constat : update_progress.yml : aucun run planifié réussi observé |
+| REC-010 | Security &amp; Governance | Aucun secret exposé; risques critiques traités ou décision explicite de non-clôture; risques résiduels acceptés et suivis. | Humaine | FAIL (security_baseline: FAIL) | FAIL | — | — | — | constat : AN-004 : risque P0 sans correction ni acceptation (Ouvert) (+1) |
 <!-- END:LAB00_ACCEPTANCE -->
 
 ## État avant recette

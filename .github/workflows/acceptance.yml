@@ -31,8 +31,11 @@ jobs:
         shell: bash
 
     steps:
+      # Full history: a validated revision must be reachable to detect changed deliverables.
       - name: Checkout main
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Setup uv
         uses: astral-sh/setup-uv@v7
@@ -64,13 +67,18 @@ jobs:
             exit "$code"
           fi
 
+      # The results are published only if they honour their interface contract.
+      - name: Certify acceptance results contract
+        run: |
+          uv run python scripts/acceptance_contract.py             docs/acceptance/lab00/acceptance_results.json             docs/acceptance/lab00/02_test_cases.yaml
+
       # Only the generated acceptance files may be committed by this workflow.
       - name: Publish acceptance results
         run: |
           pack=docs/acceptance/lab00
           git add "$pack/03_test_results.md" "$pack/04_anomaly_register.md" \
             "$pack/05_acceptance_report.md" "$pack/acceptance_dashboard.svg" \
-            "$pack/acceptance_run.json" "$pack/acceptance_journal.json"
+            "$pack/acceptance_run.json" "$pack/acceptance_journal.json"             "$pack/acceptance_results.json"
           if git diff --cached --quiet; then
             echo 'Acceptance results unchanged: nothing to commit.'
             exit 0

@@ -84,6 +84,10 @@ jobs:
           raise SystemExit(1 if problems else 0)
           PY
 
+      # Re-read the published snapshot and attest every requirement of its data contract.
+      - name: Certify DP-001 data contract
+        run: uv run python scripts/dp001_contract_check.py
+
       - name: Generate README section
         run: |
           set -o pipefail
