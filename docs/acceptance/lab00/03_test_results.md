@@ -10,7 +10,7 @@ Deux colonnes distinctes : « Contrôles automatiques » rapporte ce que la mach
 <!-- BEGIN:LAB00_ACCEPTANCE -->
 ![LAB 00 — Acceptance Dashboard](acceptance_dashboard.svg "Recette LAB 00 : 4 PASS, 6 FAIL, 0 BLOCKED, 0 READY FOR REVIEW, 0 NOT RUN.")
 
-**Baseline :** SHA `9a9ec373919d` · 2026-11-28T09:34:10Z · répertoire de travail modifié
+**Baseline :** SHA `e026f0e28edc` · 2026-11-28T11:13:19Z · répertoire de travail propre
 
 | Cas | Titre | Acceptance criteria | Validation | Contrôles automatiques | Acceptation | Validé par | Validé le | Révision | Preuves et justification |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ Deux colonnes distinctes : « Contrôles automatiques » rapporte ce que la mach
 | REC-005 | Project Management as Code | Même ensemble d’identifiants, aucun doublon, statuts préservés, aucune écriture en simulation. | Automatisée | PASS (preflight_remote: PASS, sync_dry_run: PASS) | PASS | — | — | — | — |
 | REC-006 | Requirements Traceability &amp; MVP | Toutes les exigences MVP ont un test et un critère; hors périmètre et écarts documentés. | Humaine | FAIL (traceability_matrix: FAIL) | FAIL | — | — | — | constat : docs/13_requirements_traceability.md : absent ou vide (+1) |
 | REC-007 | Quality Engineering | Lint/format conformes, tous tests verts, couverture lignes et branches à 100 % selon seuil actuel. | Automatisée | PASS (ruff_lint: PASS, ruff_format: PASS, pytest: PASS) | PASS | — | — | — | — |
-| REC-008 | Data Product DP-001 | Snapshot conforme, 62/62 pour baseline, aucun doublon, blocage sur erreur critique, traçabilité et confidentialité. | Automatisée | PASS (dp001: PASS) | PASS | — | — | — | — |
+| REC-008 | Data Product DP-001 | Snapshot conforme, 62/62 pour baseline, aucun doublon, blocage sur erreur critique, traçabilité et confidentialité. | Automatisée | PASS (dp001: PASS, dp001_contract: PASS) | PASS | — | — | — | — |
 | REC-009 | Dynamic README | Changement de statut répercuté, source horodatée, SVG publié, actualisation planifiée confirmée ou réserve acceptée. | Humaine | FAIL (scheduled_refresh: FAIL) | FAIL | — | — | — | constat : update_progress.yml : aucun run planifié réussi observé |
 | REC-010 | Security &amp; Governance | Aucun secret exposé; risques critiques traités ou décision explicite de non-clôture; risques résiduels acceptés et suivis. | Humaine | FAIL (security_baseline: FAIL) | FAIL | — | — | — | constat : AN-004 : risque P0 sans correction ni acceptation (Ouvert) (+1) |
 <!-- END:LAB00_ACCEPTANCE -->

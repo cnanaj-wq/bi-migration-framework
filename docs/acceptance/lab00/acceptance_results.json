@@ -2,9 +2,9 @@
   "schema_version": "1.0.0",
   "lab": "LAB 00",
   "run": {
-    "started_at": "2026-11-28T09:34:10Z",
-    "sha": "9a9ec373919dde0c85a8baf38db42266bec73a50",
-    "dirty": true
+    "started_at": "2026-11-28T11:13:19Z",
+    "sha": "e026f0e28edcfd2a6eb667f5aef61ef2f3dc9d0e",
+    "dirty": false
   },
   "summary": {
     "PASS": 4,
@@ -256,6 +256,11 @@
           "name": "dp001",
           "outcome": "PASS",
           "exit_code": 0
+        },
+        {
+          "name": "dp001_contract",
+          "outcome": "PASS",
+          "exit_code": 0
         }
       ],
       "automated_checks_status": "PASS",
@@ -264,7 +269,8 @@
       "validated_by": "",
       "validated_at": "",
       "evidence": [
-        "dp001: PASS (code 0)"
+        "dp001: PASS (code 0)",
+        "dp001_contract: PASS (code 0)"
       ],
       "validation_comment": "",
       "source_revision": "",

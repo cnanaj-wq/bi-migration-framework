@@ -1,8 +1,8 @@
 {
   "lab": "LAB 00",
-  "started_at": "2026-11-28T09:34:10Z",
-  "sha": "9a9ec373919dde0c85a8baf38db42266bec73a50",
-  "dirty": true,
+  "started_at": "2026-11-28T11:13:19Z",
+  "sha": "e026f0e28edcfd2a6eb667f5aef61ef2f3dc9d0e",
+  "dirty": false,
   "cases": {
     "REC-001": {
       "verdict": "PASS",
@@ -103,6 +103,11 @@
       "checks": [
         {
           "name": "dp001",
+          "outcome": "PASS",
+          "exit_code": 0
+        },
+        {
+          "name": "dp001_contract",
           "outcome": "PASS",
           "exit_code": 0
         }

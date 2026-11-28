@@ -401,5 +401,92 @@
         "finding": "AN-004 : risque P0 sans correction ni acceptation (Ouvert) (+1)"
       }
     ]
+  },
+  {
+    "started_at": "2026-11-28T11:13:19Z",
+    "sha": "e026f0e28edcfd2a6eb667f5aef61ef2f3dc9d0e",
+    "dirty": false,
+    "passed": [
+      [
+        "REC-001",
+        "lock"
+      ],
+      [
+        "REC-001",
+        "preflight_local"
+      ],
+      [
+        "REC-005",
+        "preflight_remote"
+      ],
+      [
+        "REC-005",
+        "sync_dry_run"
+      ],
+      [
+        "REC-007",
+        "ruff_lint"
+      ],
+      [
+        "REC-007",
+        "ruff_format"
+      ],
+      [
+        "REC-007",
+        "pytest"
+      ],
+      [
+        "REC-008",
+        "dp001"
+      ],
+      [
+        "REC-008",
+        "dp001_contract"
+      ]
+    ],
+    "failures": [
+      {
+        "case": "REC-002",
+        "name": "architecture_views",
+        "outcome": "FAIL",
+        "exit_code": 1,
+        "finding": "Vue C3 : aucun document architecture/diagrams/c3_*.md non vide"
+      },
+      {
+        "case": "REC-003",
+        "name": "requirements_baseline",
+        "outcome": "FAIL",
+        "exit_code": 1,
+        "finding": "docs/01_business_requirements.md : statut « Draft », version approuvée attendue (+3)"
+      },
+      {
+        "case": "REC-004",
+        "name": "decision_records",
+        "outcome": "FAIL",
+        "exit_code": 1,
+        "finding": "architecture/adr : 13 ADR cité(s) sur 14 absent(s) (ADR-001, ADR-002, ADR-003, ADR-004, ADR-005…) (+1)"
+      },
+      {
+        "case": "REC-006",
+        "name": "traceability_matrix",
+        "outcome": "FAIL",
+        "exit_code": 1,
+        "finding": "docs/13_requirements_traceability.md : absent ou vide (+1)"
+      },
+      {
+        "case": "REC-009",
+        "name": "scheduled_refresh",
+        "outcome": "FAIL",
+        "exit_code": 1,
+        "finding": "update_progress.yml : aucun run planifié réussi observé"
+      },
+      {
+        "case": "REC-010",
+        "name": "security_baseline",
+        "outcome": "FAIL",
+        "exit_code": 1,
+        "finding": "AN-004 : risque P0 sans correction ni acceptation (Ouvert) (+1)"
+      }
+    ]
   }
 ]
