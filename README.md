@@ -77,6 +77,61 @@ de l'avancement et de la qualité du projet.
 
 **Statut :** architecture cible — implémentation en cours.
 
+## Project Delivery Dashboard
+
+<!-- BEGIN: GENERATED_PROJECT_PROGRESS -->
+### Project Delivery & Governance Metrics
+
+**Progress: 1.61%**
+
+| Indicator | Value |
+| --- | ---: |
+| Matched / expected | 62 / 62 |
+| Done | 1 |
+| Evidence coverage | 100.00% (1/1) |
+
+#### Status
+
+| Status | Tickets |
+| --- | ---: |
+| Backlog | 0 |
+| Blocked | 0 |
+| Done | 1 |
+| In Progress | 1 |
+| Ready | 0 |
+| Review | 0 |
+| Todo | 60 |
+
+#### Phase
+
+| Phase | Tickets |
+| --- | ---: |
+| LAB 00 | 6 |
+| LAB 01 | 5 |
+| LAB 02 | 4 |
+| LAB 03 | 4 |
+| LAB 04 | 6 |
+| LAB 05 | 4 |
+| LAB 06 | 5 |
+| LAB 07 | 5 |
+| LAB 08 | 4 |
+| LAB 09 | 3 |
+| LAB 10 | 5 |
+| LAB 11 | 3 |
+| LAB 12 | 5 |
+| LAB 13 | 3 |
+
+#### Priority
+
+| Priority | Tickets |
+| --- | ---: |
+| P0 | 14 |
+| P1 | 48 |
+| P2 | 0 |
+
+Source: DP-001 · Snapshot: 2026-11-27T23:58:05.766718Z · Schema: 1.0.0
+<!-- END: GENERATED_PROJECT_PROGRESS -->
+
 ## État d'avancement — BI Migration & Data Governance Framework
 
 Le projet est organisé en plusieurs phases couvrant

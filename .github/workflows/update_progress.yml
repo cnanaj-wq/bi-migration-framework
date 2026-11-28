@@ -1,0 +1,121 @@
+name: Update project progress
+
+# Collect DP-001, pass its Quality Gate, then refresh the generated README section.
+# The README is committed only when the published figures changed.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 6 * * *'
+
+# The native token only pushes the README; GitHub Projects is read with a dedicated secret.
+permissions:
+  contents: write
+
+concurrency:
+  group: dp001-progress
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Collect DP-001 and refresh README
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      PYTHONUTF8: '1'
+      PYTHONUNBUFFERED: '1'
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+          enable-cache: true
+
+      # The test tools live in the "dev" extra; without it pytest is not installed.
+      - name: Install locked dependencies
+        run: |
+          uv sync --locked --extra dev
+          mkdir -p reports
+
+      - name: Pytest - Quality Gate
+        run: |
+          set -o pipefail
+          uv run python -m pytest tests/unit/ --cov | tee reports/pytest.log
+
+      - name: Collect and publish DP-001
+        env:
+          GH_TOKEN: ${{ secrets.PROJECT_AUTOMATION_TOKEN }}
+        run: |
+          set -o pipefail
+          if [ -z "$GH_TOKEN" ]; then
+            echo '::error::Secret PROJECT_AUTOMATION_TOKEN is missing or empty.'
+            exit 1
+          fi
+          uv run python scripts/dp001_engine.py --publish | tee reports/dp001.log
+
+      # Never render a snapshot that the Quality Gate of this very run did not approve.
+      - name: Verify the snapshot belongs to this run
+        run: |
+          uv run python - <<'PY'
+          import json
+          from pathlib import Path
+
+          quality = json.loads(Path('reports/dp001_quality.json').read_text(encoding='utf-8'))
+          snapshot = json.loads(Path('reports/project_progress.json').read_text(encoding='utf-8'))
+          problems = []
+          if quality.get('status') != 'PASS':
+              problems.append('Quality Gate status is not PASS')
+          if quality.get('published') is not True:
+              problems.append('snapshot was not published')
+          if quality.get('run_id') != snapshot.get('run_id'):
+              problems.append('snapshot and quality report come from different runs')
+          for problem in problems:
+              print(f'::error::{problem}')
+          raise SystemExit(1 if problems else 0)
+          PY
+
+      - name: Generate README section
+        run: |
+          set -o pipefail
+          uv run python scripts/generate_progress.py | tee reports/generate.log
+
+      # Only README.md may be committed by this workflow.
+      - name: Publish README
+        run: |
+          if git diff --quiet -- README.md; then
+            echo 'README unchanged: nothing to commit.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md
+          git commit -m 'docs: refresh project delivery metrics'
+          # main may have moved while the job was running.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt): rebasing on main."
+            git pull --rebase origin main
+          done
+          echo '::error::README could not be pushed after 3 attempts.'
+          exit 1
+
+      - name: Preserve execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-progress-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14

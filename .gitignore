@@ -28,3 +28,7 @@ reports/
 build/
 dist/
 *.egg-info/
+
+# Aperçus locaux du README généré
+README.before.md
+README.after.md
